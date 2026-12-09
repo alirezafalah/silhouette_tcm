@@ -1,0 +1,116 @@
+tool_id,type,diameter_mm,flute_number,condition,coating,color,symmetrical,asymmetry_type,mean_dsi_pct,max_dsi_pct,num_frames,notes
+tool001,endmill,10.0,6,new,Yes,dark gray,paired_symmetrical,paired,0.32,0.46,364,Weldon shank.
+tool002,drill,10.0,2,new,Yes,dark gray,symmetrical,,0.24,0.59,365,Solid carbide drill without internal coolant channels.
+tool003,endmill,10.0,4,new,Yes,dark gray,asymmetrical,paired_wavy,3.32,3.48,364,Roughing end mill with wavy knuckle profile for chip breaking.
+tool004,endmill,10.0,3,new,Yes,dark gray,asymmetrical,three_flute,1.84,3.15,364,Internal coolant channels.
+tool005,endmill,10.0,4,new,Yes,silver,paired_symmetrical,paired,0.13,0.47,364,Corner-radius end mill for 3D free-form surface finishing.
+tool006,endmill,7.0,4,fractured,Yes,dark gray,paired_symmetrical,paired,4.02,5.86,282,Severe corner-radius fracture on Flute 1.
+tool007,endmill,8.0,4,new,No,light silver,paired_symmetrical,paired,0.43,1.14,364,
+tool008,endmill,4.0,3,new,Yes,silver,asymmetrical,three_flute,3.04,4.77,365,6 mm shank (stepped to 4 mm cutting diameter).
+tool009,endmill,10.0,4,fractured,Yes,silver,paired_symmetrical,paired,2.16,3.07,365,Peripheral and face cutting end mill; Weldon shank.
+tool010,drill,5.5,2,used,Yes,silver,symmetrical,,0.55,1.31,364,Internal coolant channels; Weldon shank; minor coating discoloration.
+tool011,endmill,4.8,4,new,Yes,dark gray,paired_symmetrical,paired,0.69,1.24,365,6 mm shank (stepped to 4.8 mm cutting diameter).
+tool012,endmill,7.0,2,new,No,silver,symmetrical,,0.11,0.29,364,Weldon shank.
+tool013,endmill,10.0,4,used,Yes,dark gray,paired_symmetrical,paired,0.87,1.41,364,
+tool014,endmill,10.0,4,fractured,Yes,light gold,not_applicable,,15.76,27.95,401,Head fractured; symmetry cannot be determined.
+tool015,endmill,12.0,4,fractured,Yes,dark gray,undetermined,,2.69,3.46,365,
+tool016,endmill,2.0,2,fractured,Yes,dark gray,symmetrical,,8.69,16.11,365,Micro-diameter end mill (2.0 mm); fine tip fracture.
+tool017,endmill,14.0,4,fractured,Yes,light silver,paired_symmetrical,paired,4.96,5.47,364,
+tool018,endmill,11.6,4,fractured,Yes,dark gray,paired_symmetrical,paired,16.68,26.36,365,12 mm shank (11.6 mm cutting diameter).
+tool019,endmill,10.0,4,fractured,Yes,dark gray,asymmetrical,paired_wavy,1.76,3.25,365,Roughing profile.
+tool020,endmill,8.0,6,fractured,Yes,brown,not_applicable,,38.3,42.42,364,Head fractured; symmetry cannot be determined.
+tool021,endmill,8.0,6,fractured,Yes,brown,not_applicable,,92.66,100.2,365,Head fractured; symmetry cannot be determined.
+tool022,endmill,10.0,4,fractured,Yes,light gold,not_applicable,,8.74,13.27,400,Face cutting edges fractured; peripheral edges intact (similar to tool101). Head fractured; symmetry cannot be determined.
+tool023,endmill,8.0,4,deposit,Yes,dark gray,paired_symmetrical,paired,2.44,8.66,365,Melted workpiece material deposit (BUE) on cutting tooth.
+tool024,endmill,10.0,4,deposit,Yes,golden but burned,paired_symmetrical,paired,4.36,5.8,364,Melted workpiece deposit (BUE) with thermal discoloration and tip material loss.
+tool025,endmill,12.0,4,fractured,Yes,dark gray,paired_symmetrical,paired,5.68,8.65,401,12 mm shank; very fine edge fracture.
+tool026,endmill,10.0,3,fractured,No,silver,asymmetrical,three_flute,4.09,6.26,401,
+tool027,endmill,16.0,6,used,Yes,brown,paired_symmetrical,paired,0.25,0.42,400,
+tool028,drill,8.5,2,new,Yes,"dark gray, brown",symmetrical,,0.37,0.59,365,Internal coolant channels; dual-tone coating.
+tool029,endmill,10.0,3,fractured,No,silver,asymmetrical,three_flute,12.81,22.11,400,
+tool030,endmill,10.0,4,fractured,Yes,dark gray,asymmetrical,paired_wavy,1.99,2.25,400,Roughing profile.
+tool031,endmill,4.0,3,used,Yes,brown,asymmetrical,three_flute,1.69,3.12,401,6 mm shank (stepped to 4 mm cutting diameter).
+tool032,endmill,12.0,4,fractured,Yes,brown,paired_symmetrical,paired,3.02,3.48,400,
+tool033,endmill,7.0,2,worn,No,silver,symmetrical,,1.62,2.1,400,"Functionally worn woodworking HSS cutter (requires high edge sharpness for wood), but exhibits no visible macroscopic material loss in images/masks (closer to 'used' in silhouette geometry). 8 mm shank."
+tool034,endmill,10.0,2,fractured,No,silver,symmetrical,,0.89,1.74,401,
+tool035,endmill,4.0,2,worn,Yes,silver,symmetrical,,4.77,38.71,400,"Functionally worn woodworking HSS cutter, but exhibits no visible macroscopic edge chipping in images/masks (closer to 'used' in silhouette geometry)."
+tool036,endmill,8.0,3,fractured,No,silver,asymmetrical,three_flute,2.88,7.28,400,
+tool037,endmill,4.0,4,fractured,Yes,dark gray,paired_symmetrical,paired,2.26,3.68,401,6 mm shank (stepped to 4 mm cutting diameter).
+tool038,taper,13.2,4,fractured,No,silver,asymmetrical,wavy,9.35,12.24,365,"Spiral flute tap (G 1/4 BSPP, diameter 13.16 mm, pitch 1.34 mm); ground top surface; one leading edge fractured."
+tool039,taper,6.0,3,deposit,No,silver,asymmetrical,wavy,14.85,17.9,364,Spiral flute tap (M6 6H); factory conical tip; attached chip deposit on flutes with smooth cutting edges.
+tool040,taper,5.0,3,fractured,Yes,golden,asymmetrical,wavy,7.46,9.21,364,Spiral flute tap; partially ground top surface (conical tip partially visible).
+tool041,taper,4.0,3,used,Yes,golden,asymmetrical,wavy,9.7,12.0,365,Straight flute tap with factory-ground conical tip and clearly defined cutting edges.
+tool042,taper,6.0,3,used,Yes,gold,asymmetrical,wavy,33.5,102.2,401,Manually re-ground top surface.
+tool043,taper,5.0,3,worn,Yes,gold,asymmetrical,wavy,12.42,14.5,364,Worn tap with thermal coating discoloration on ground top surface; no macroscopic material loss in silhouette (closer to 'used' for silhouette analysis).
+tool044,taper,6.0,3,used,Yes,dark gray,asymmetrical,wavy,16.61,20.45,364,Spiral flute tap; manually ground top surface.
+tool045,taper,5.0,3,used,No,silver,asymmetrical,wavy,21.17,28.14,364,
+tool046,taper,4.0,3,used,Yes,silver,asymmetrical,wavy,8.62,12.15,364,Straight flute tap; non-fractured grinding profile.
+tool047,taper,4.0,3,fractured,Yes,gold,asymmetrical,wavy,77.73,112.03,364,Thermal discoloration on fractured tip. Fractured; symmetry label inferred from intact design.
+tool048,taper,5.0,3,fractured,Yes,dark gray,asymmetrical,wavy,35.81,82.27,364,Spiral flute tap. Fractured; symmetry label inferred from intact design.
+tool049,taper,6.0,3,fractured,Yes,dark gray,asymmetrical,wavy,97.93,105.28,364,Straight flute tap.
+tool050,taper,15.0,3,fractured,Yes,silver,asymmetrical,wavy,20.32,22.67,365,Straight flute tap.
+tool051,taper,10.0,3,fractured,Yes,golden,asymmetrical,wavy,62.23,70.13,365,Straight flute tap.
+tool052,taper,12.0,3,fractured,Yes,silver,not_applicable,,40.37,73.86,364,Spiral flute tap; severely fractured/broken tip. Head fractured; symmetry cannot be determined.
+tool053,taper,8.0,3,fractured,Yes,gold,asymmetrical,wavy,61.76,99.71,401,
+tool054,taper,12.0,4,fractured,No,silver,asymmetrical,paired_wavy,19.24,20.49,365,Manually ground top surface.
+tool055,chamfer,10.0,4,fractured,Yes,dark gray,symmetrical,,2.46,4.15,400,
+tool056,chamfer,10.0,4,worn,Yes,dark gray,symmetrical,,0.7,1.56,365,Borderline worn/fractured chamfer tool: exhibits coating discoloration and fine edge roughness/micro-chipping (closer to 'fractured' due to localized edge defects).
+tool057,chamfer,10.0,4,worn,Yes,dark gray,symmetrical,,0.45,0.82,364,"Worn chamfer tool with coating wear/discoloration along the first 5 mm of the tip, but no macroscopic material loss in silhouette (closer to 'used' for silhouette analysis). Weldon shank."
+tool058,chamfer,10.0,4,fractured,Yes,dark gray,symmetrical,,6.31,6.83,364,Weldon shank.
+tool059,chamfer,8.0,4,fractured,Yes,silver,symmetrical,,3.95,4.31,364,Weldon shank.
+tool060,chamfer,6.0,4,fractured,Yes,dark gray,symmetrical,,2.43,3.88,365,Weldon shank.
+tool061,chamfer,6.0,4,fractured,Yes,dark gray,symmetrical,,2.57,3.1,365,Weldon shank.
+tool062,drill,9.0,2,fractured,Yes,dark gray,symmetrical,,4.14,4.36,365,Solid carbide drill with internal coolant channels.
+tool063,drill,8.4,2,fractured,No,silver,symmetrical,,2.47,4.11,365,
+tool064,central_drill,8.0,2,fractured,Yes,silver,symmetrical,,8.66,20.94,365,Rigid spot/centering drill.
+tool065,central_drill,10.0,2,fractured,No,dark gray,symmetrical,,4.3,9.52,402,Rigid spot/centering drill.
+tool066,drill,5.0,2,fractured,Yes,dark gray,symmetrical,,1.71,3.3,364,HSS drill.
+tool067,drill,4.2,2,used,Yes,dark gray,symmetrical,,0.19,0.57,364,Solid carbide drill without internal coolant channels.
+tool068,drill,3.5,2,used,Yes,golden,symmetrical,,0.87,2.68,364,HSS drill.
+tool069,drill,5.1,2,deposit,Yes,gold,symmetrical,,0.45,1.71,364,HSS drill with melted material deposit on tip. Deposit; symmetry label inferred from intact design.
+tool070,drill,3.0,2,fractured,No,silver,symmetrical,,47.91,53.5,366,Fractured; symmetry label inferred from intact design.
+tool071,drill,2.8,2,used,Yes,gold,symmetrical,,0.82,1.27,365,HSS drill.
+tool072,drill,2.8,2,fractured,Yes,gold,symmetrical,,6.96,12.92,364,HSS drill.
+tool073,drill,2.8,2,used,Yes,gold,symmetrical,,0.43,1.08,365,HSS drill.
+tool074,drill,5.3,2,fractured,Yes,golden,symmetrical,,91.86,100.08,364,Solid carbide drill with internal coolant channels. Fractured; symmetry label inferred from intact design.
+tool075,reamer,8.0,6,fractured,Yes,silver,symmetrical,,1.37,1.76,364,Spiral flute reamer.
+tool076,reamer,8.0,8,worn,Yes,dark gray,symmetrical,,0.95,1.37,365,"Functionally worn spiral flute precision reamer (minor edge wear exceeds tight reaming tolerance), but exhibits no macroscopic material loss in silhouette (closer to 'used' for silhouette analysis)."
+tool077,t_slot,13.5,6,fractured,No,silver,Unassigned,,,,401,"Woodruff keyseat / T-slot cutter (DIN 850, HSS); Weldon shank; one cutting tooth completely missing."
+tool078,taper,20.0,4,used,Yes,silver,asymmetrical,paired_wavy,6.13,7.66,364,M20 thread tap (C-M20).
+tool079,endmill,8.0,4,fractured,Yes,light silver,Unassigned,,2.96,3.68,400,
+tool080,endmill,8.0,4,fractured,Yes,dark gray,paired_symmetrical,paired,2.62,3.6,400,
+tool081,endmill,8.0,4,fractured,Yes,light silver,paired_symmetrical,paired,3.66,6.46,400,
+tool082,endmill,8.0,4,fractured,Yes,dark gray,paired_symmetrical,paired,4.68,5.81,401,
+tool083,endmill,8.0,3,fractured,No,silver,asymmetrical,three_flute,1.67,3.28,400,
+tool084,endmill,8.0,4,fractured,Yes,dark gray,paired_symmetrical,paired,1.27,1.8,401,
+tool085,endmill,8.0,4,used,Yes,brown,paired_symmetrical,paired,1.19,2.7,400,
+tool086,endmill,8.0,4,used,Yes,brown,paired_symmetrical,paired,0.37,1.55,400,
+tool087,endmill,8.0,4,used,Yes,brown,paired_symmetrical,paired,0.65,1.53,400,
+tool088,endmill,11.6,4,fractured,Yes,dark gray,paired_symmetrical,paired,2.44,3.17,400,Nominal 12 mm shank; measured 11.6 mm cutting tip diameter.
+tool089,endmill,12.0,5,used,Yes,dark gray,asymmetrical,five_flute,2.68,2.92,400,
+tool090,endmill,10.0,4,used,Yes,dark gray,paired_symmetrical,paired,1.57,2.78,400,Factory edge chamfer with very minor micro-chipping along cutting edges; 12 mm shank.
+tool091,endmill,12.0,4,fractured,Yes,dark gray,paired_symmetrical,paired,2.22,2.62,400,Very fine edge fracture.
+tool092,endmill,12.0,6,fractured,Yes,dark gray,paired_symmetrical,paired,0.76,1.6,401,Micro-chipping localized near cutting tip.
+tool093,endmill,12.0,4,used,Yes,gold,paired_symmetrical,paired,1.63,3.23,401,Visible thermal coating discoloration with minimal micro-chipping on one cutting edge.
+tool094,endmill,12.0,4,fractured,Yes,light silver,paired_symmetrical,paired,1.82,3.65,401,
+tool095,endmill,10.0,3,fractured,Yes,light golden,asymmetrical,three_flute,2.62,5.77,400,
+tool096,endmill,10.0,4,fractured,Yes,dark gray,paired_symmetrical,paired,1.7,3.29,401,Graduated surface color along flutes.
+tool097,endmill,10.0,4,fractured,Yes,gold,paired_symmetrical,paired,1.52,2.95,401,
+tool098,endmill,10.0,4,fractured,Yes,light silver,paired_symmetrical,paired,3.11,4.7,400,
+tool099,endmill,10.0,4,used,Yes,dark gray,asymmetrical,paired_wavy,1.68,1.99,401,Roughing profile.
+tool100,endmill,10.0,4,fractured,Yes,light gold,paired_symmetrical,paired,6.12,8.08,401,
+tool101,endmill,10.0,4,fractured,Yes,light gold,paired_symmetrical,paired,5.3,6.52,401,Very fine fracture along peripheral cutting edges.
+tool102,endmill,10.0,3,fractured,No,silver,asymmetrical,three_flute,6.8,9.43,401,
+tool103,endmill,9.0,3,fractured,No,silver,asymmetrical,three_flute,5.07,6.43,401,
+tool104,endmill,10.0,4,fractured,Yes,dark gray,paired_symmetrical,paired,3.65,7.72,401,
+tool105,endmill,10.0,4,used,Yes,dark gray,paired_symmetrical,paired,1.38,2.38,401,Used end mill with remaining tool life (distinct from end-of-life worn state).
+tool106,endmill,10.0,4,used,Yes,dark gray,paired_symmetrical,paired,0.24,0.41,401,
+tool107,endmill,6.0,4,used,Yes,dark gray,paired_symmetrical,paired,1.64,2.24,402,
+tool108,taper,4.0,3,fractured,Yes,golden,asymmetrical,wavy,65.1,84.11,401,Fractured; symmetry label inferred from intact design.
+tool109,endmill,12.0,4,fractured,Yes,dark gray,paired_symmetrical,paired,2.04,2.66,401,
+tool110,endmill,12.0,4,fractured,Yes,dark gray,undetermined,,3.32,5.21,401,14 mm shank; very fine fracture along cutting edges.
+tool111,endmill,14.0,4,used,Yes,silver,symmetrical,,0.19,0.37,401,16 mm Weldon shank (14 mm cutting diameter).
+tool112,endmill,7.0,2,new,No,silver,symmetrical,,0.14,0.29,365,Weldon shank.
+tool113,endmill,7.0,2,new,No,silver,symmetrical,,0.22,0.48,365,Weldon shank.
+tool114,endmill,7.0,2,new,No,silver,symmetrical,,0.34,0.75,365,Weldon shank.
+tool115,endmill,7.0,2,new,No,silver,symmetrical,,0.16,0.57,364,Weldon shank.

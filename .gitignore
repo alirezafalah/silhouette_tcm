@@ -1,0 +1,24 @@
+# Large binary data & archives (synced via Hugging Face, NOT GitHub)
+data/raw/*
+data/processed/
+data/colab_pack/
+data/signals/
+qa/centerline_debug/
+qa/*.png
+*.tar
+*.tar.gz
+*.npz
+*.pt
+*.pth
+*.ckpt
+
+# Keep metadata CSVs, splits, QA summary CSV, docs, code, notebooks, and results JSONs!
+!data/raw/tool_condition_summary.csv
+!data/raw/applied_per_tool_rotations.json
+!qa/tool_qa_summary.csv
+!qa/scout_geometry.csv
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
