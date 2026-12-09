@@ -335,3 +335,55 @@ class SinogramConvAE(nn.Module):
         hd = self.from_z(z).view(-1, self.base_ch * 4, 6, 8)
         recon = self.dec(hd)
         return recon, z
+
+
+# ---------------------------------------------------------------------------
+# Track G: Circular 1D Blue-Curve Masked-Window Inpainting ConvAE (360 deg)
+# ---------------------------------------------------------------------------
+
+class CircConv1d(nn.Module):
+    def __init__(self, c_in: int, c_out: int, k: int = 5, stride: int = 1):
+        super().__init__()
+        self.pad = k // 2
+        self.conv = nn.Conv1d(c_in, c_out, kernel_size=k, stride=stride, padding=0, bias=False)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.conv(F.pad(x, (self.pad, self.pad), mode="circular"))
+
+
+class BlueCurve1DMaskedAE(nn.Module):
+    """
+    Circular 1D Convolutional Autoencoder operating on a tool's full 360-deg
+    centerline-stabilized rotational signals: (B, C=3, L=360) -> [right_b10, left_b10, whole_roi]
+    plus a 1-channel binary mask indicator (input C=4).
+    """
+
+    def __init__(self, in_channels: int = 4, out_channels: int = 3, base_ch: int = 32, latent_dim: int = 48):
+        super().__init__()
+        # 360 -> 180 -> 90 -> 45 -> 15
+        self.enc = nn.Sequential(
+            CircConv1d(in_channels, base_ch, 7, 2), nn.BatchNorm1d(base_ch), nn.SiLU(True),
+            CircConv1d(base_ch, base_ch * 2, 5, 2), nn.BatchNorm1d(base_ch * 2), nn.SiLU(True),
+            CircConv1d(base_ch * 2, base_ch * 4, 5, 2), nn.BatchNorm1d(base_ch * 4), nn.SiLU(True),
+            CircConv1d(base_ch * 4, base_ch * 4, 3, 3), nn.BatchNorm1d(base_ch * 4), nn.SiLU(True),
+        )
+        self.base_ch = base_ch
+        self.to_z = nn.Linear(base_ch * 4 * 15, latent_dim)
+        self.from_z = nn.Sequential(nn.Linear(latent_dim, base_ch * 4 * 15), nn.SiLU(True))
+        self.dec = nn.Sequential(
+            nn.Upsample(size=45, mode="linear", align_corners=False),
+            CircConv1d(base_ch * 4, base_ch * 4, 3, 1), nn.BatchNorm1d(base_ch * 4), nn.SiLU(True),
+            nn.Upsample(size=90, mode="linear", align_corners=False),
+            CircConv1d(base_ch * 4, base_ch * 2, 5, 1), nn.BatchNorm1d(base_ch * 2), nn.SiLU(True),
+            nn.Upsample(size=180, mode="linear", align_corners=False),
+            CircConv1d(base_ch * 2, base_ch, 5, 1), nn.BatchNorm1d(base_ch), nn.SiLU(True),
+            nn.Upsample(size=360, mode="linear", align_corners=False),
+            CircConv1d(base_ch, base_ch, 7, 1), nn.BatchNorm1d(base_ch), nn.SiLU(True),
+            nn.Conv1d(base_ch, out_channels, kernel_size=1),
+        )
+
+    def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        h = self.enc(x)
+        z = self.to_z(h.flatten(1))
+        hd = self.from_z(z).view(-1, self.base_ch * 4, 15)
+        return self.dec(hd), z

@@ -207,7 +207,7 @@ def main():
     args = p.parse_args()
 
     meta_csv = os.path.join(ROOT, "data/raw/tool_condition_summary.csv")
-    splits_path = os.path.join(ROOT, "splits/outer_5fold_v1.json")
+    splits_path = os.path.join(ROOT, "splits/outer_5fold_v2_clean84.json")
     meta = pd.read_csv(meta_csv).set_index("tool_id")
     qa = pd.read_csv(os.path.join(ROOT, "qa/tool_qa_summary.csv")).set_index("tool_id")
     with open(splits_path, "r", encoding="utf-8") as f:

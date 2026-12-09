@@ -26,7 +26,7 @@ sys.path.insert(0, ROOT)
 
 from src.eval.protocol import aggregate_frame_scores, evaluate_outer_5fold
 
-SPLITS_PATH = os.path.join(ROOT, "splits/outer_5fold_v1.json")
+SPLITS_PATH = os.path.join(ROOT, "splits/outer_5fold_v2_clean84.json")
 META_CSV = os.path.join(ROOT, "data/raw/tool_condition_summary.csv")
 QA_CSV = os.path.join(ROOT, "qa/tool_qa_summary.csv")
 SINO_DIR = os.path.join(ROOT, "data/processed/sinograms")
@@ -180,18 +180,18 @@ def compute_sinogram_periodicity_features(sino: dict, flutes: int | None = None)
 def print_result_table(name: str, res: dict):
     print(f"\n================ {name} ================")
     for v, vdict in res["summary"].items():
-        m105 = vdict["all_primary_105"]
-        m96 = vdict["geometry_matched_96"]
+        m105 = vdict["all_primary"]
+        m96 = vdict["geometry_matched"]
         ci_b = m105["bootstrap_95ci"]["balanced_accuracy"]
         ci_f = m105["bootstrap_95ci"]["macro_f1"]
         worn_r = vdict["supplementary"]["worn"]["mean_flagged_rate"]
         dep_r = vdict["supplementary"]["deposit"]["mean_flagged_rate"]
         print(
-            f"  [{v:6s}] ALL-105: BalAcc={m105['balanced_accuracy']*100:5.2f}% "
+            f"  [{v:6s}] CLEAN-84: BalAcc={m105['balanced_accuracy']*100:5.2f}% "
             f"[{ci_b[0]*100:4.1f}-{ci_b[1]*100:4.1f}] | MacroF1={m105['macro_f1']*100:5.2f}% "
             f"[{ci_f[0]*100:4.1f}-{ci_f[1]*100:4.1f}] | Rec={m105['recall']*100:5.1f}% | "
             f"FPR={m105['fpr']*100:5.1f}% | AUC={m105['roc_auc']:.3f} | PR={m105['pr_auc']:.3f} "
-            f"|| MATCH-96: BalAcc={m96['balanced_accuracy']*100:5.2f}% MF1={m96['macro_f1']*100:5.2f}% "
+            f"|| MATCH-75: BalAcc={m96['balanced_accuracy']*100:5.2f}% MF1={m96['macro_f1']*100:5.2f}% "
             f"|| worn={worn_r*100:4.0f}% dep={dep_r*100:4.0f}%"
         )
 

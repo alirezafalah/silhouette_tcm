@@ -33,6 +33,7 @@ if ROOT not in sys.path:
 
 from src.eval.protocol import aggregate_frame_scores, evaluate_outer_5fold
 from src.models.architectures import (
+    BlueCurve1DMaskedAE,
     SilhouetteConvAE,
     SinogramConvAE,
     bce_dice_loss_per_sample,
@@ -375,7 +376,7 @@ def run_track_a_or_b(args, splits: dict, meta: pd.DataFrame, qa: pd.DataFrame):
 
     # Evaluate primary score + ablations via locked protocol.py
     meta_csv = os.path.join(ROOT, "data/raw/tool_condition_summary.csv")
-    splits_path = os.path.join(ROOT, "splits/outer_5fold_v1.json")
+    splits_path = os.path.join(ROOT, "splits/outer_5fold_v2_clean84.json")
 
     res_main = evaluate_outer_5fold(
         splits_path, meta_csv,
@@ -536,7 +537,139 @@ def run_track_c_sino(args, splits: dict, meta: pd.DataFrame, qa: pd.DataFrame):
         print(f"  Fold {fidx} done (last ep loss={ep_loss / 8:.5f})")
 
     meta_csv = os.path.join(ROOT, "data/raw/tool_condition_summary.csv")
-    splits_path = os.path.join(ROOT, "splits/outer_5fold_v1.json")
+    splits_path = os.path.join(ROOT, "splits/outer_5fold_v2_clean84.json")
+    res_main = evaluate_outer_5fold(splits_path, meta_csv, fold_scores, fold_feats)
+    res_dsi = evaluate_outer_5fold(splits_path, meta_csv, fold_scores, fold_feats_dsi)
+    return {
+        "exp_name": args.exp_name,
+        "config": vars(args),
+        "primary_recon_latent": res_main,
+        "primary_plus_dsi_v3": res_dsi["summary"]["V3"],
+    }
+
+
+# ---------------------------------------------------------------------------
+# Track G Runner: Circular 1D Blue-Curve Masked-Window Inpainting ConvAE
+# ---------------------------------------------------------------------------
+
+def run_track_g_1d_ae(args, splits: dict, meta: pd.DataFrame, qa: pd.DataFrame):
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"[{args.exp_name}] Track G Circular 1D Blue-Curve Masked-Window AE | Device={device}")
+
+    npz = np.load(os.path.join(ROOT, "data/colab_pack/blue_curves_4x360.npz"))
+    curves_all = npz["curves"][:, :3, :]  # (115, 3, 360): [right_b10, left_b10, whole_roi]
+    tids_list = [str(t) for t in npz["tool_ids"]]
+
+    # Per-tool mean-centering (keep relative % deviation around 1.0 -> scale-invariant across 2mm..20mm!)
+    curves_dev = (curves_all - 1.0) * 100.0  # percent deviation from each tool's mean!
+    tid_to_c = {tid: curves_dev[i] for i, tid in enumerate(tids_list)}
+
+    win_deg = args.wedge_bins * 2  # e.g. wedge_bins=20 -> 40 deg window
+    fold_scores, fold_feats, fold_feats_dsi = [], [], []
+
+    for fold_obj in splits["folds"]:
+        fidx = fold_obj["fold"]
+        set_seed(args.seed + fidx)
+        tr_tids = fold_obj["ae_train_normal"]
+
+        tr_stack = np.stack([tid_to_c[t] for t in tr_tids], axis=0)  # (N_tr, 3, 360)
+        ch_std = tr_stack.std(axis=(0, 2), keepdims=True) + 1e-4
+        tr_t = torch.from_numpy(tr_stack / ch_std).float().to(device)
+
+        model = BlueCurve1DMaskedAE(in_channels=4, out_channels=3, base_ch=args.base_ch, latent_dim=args.latent_dim).to(device)
+        opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
+        sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=args.epochs, eta_min=args.lr * 0.05)
+
+        model.train()
+        for ep in range(1, args.epochs + 1):
+            for _ in range(12):
+                # Circular roll along 360 deg + random amplitude jitter + random masked window!
+                shifts = torch.randint(0, 360, (len(tr_tids),), device=device)
+                x = torch.stack([torch.roll(tr_t[i], int(shifts[i].item()), dims=-1) for i in range(len(tr_tids))], dim=0)
+                if args.hflip:
+                    fl = torch.rand(len(tr_tids), device=device) < 0.5
+                    for i in range(len(tr_tids)):
+                        if fl[i]:
+                            x[i] = torch.flip(x[i], dims=[-1])
+                            x[i, 0], x[i, 1] = x[i, 1].clone(), x[i, 0].clone()
+                scale_j = (0.9 + 0.2 * torch.rand((len(tr_tids), 1, 1), device=device))
+                x = x * scale_j
+
+                x_masked = x.clone()
+                mask = torch.zeros((len(tr_tids), 1, 360), device=device)
+                for i in range(len(tr_tids)):
+                    a0 = int(torch.randint(0, 360, (1,), device=device).item())
+                    idxs = [(a0 + d) % 360 for d in range(win_deg)]
+                    x_masked[i, :, idxs] = 0.0
+                    mask[i, 0, idxs] = 1.0
+                inp = torch.cat([x_masked, mask], dim=1)
+
+                opt.zero_grad(set_to_none=True)
+                rec, _ = model(inp)
+                wt = 1.0 + 4.0 * mask
+                loss = (wt * F.smooth_l1_loss(rec, x, reduction="none")).mean()
+                loss.backward()
+                opt.step()
+            sched.step()
+
+        model.eval()
+        s_fold, f_fold, f_dsi_fold = {}, {}, {}
+        with torch.no_grad():
+            z_zero_m = torch.zeros((len(tr_tids), 1, 360), device=device)
+            _, z_tr = model(torch.cat([tr_t, z_zero_m], dim=1))
+            z_tr_np = z_tr.cpu().numpy()
+
+            step = max(10, win_deg // 2)
+            for tid in tids_list:
+                x_raw = tid_to_c[tid][None, ...] / ch_std
+                x_t = torch.from_numpy(x_raw).float().to(device)
+                m0 = torch.zeros((1, 1, 360), device=device)
+                rec_c, z_c = model(torch.cat([x_t, m0], dim=1))
+
+                # Sliding masked-window inpainting error (in % deviation units!)
+                err_accum = np.zeros(360, dtype=np.float64)
+                err_cnt = np.zeros(360, dtype=np.float64)
+                for a0 in range(0, 360, step):
+                    idxs = [(a0 + d) % 360 for d in range(win_deg)]
+                    xm = x_t.clone()
+                    mm = torch.zeros((1, 1, 360), device=device)
+                    xm[0, :, idxs] = 0.0
+                    mm[0, 0, idxs] = 1.0
+                    rec_w, _ = model(torch.cat([xm, mm], dim=1))
+                    # Focus on right_b10 & left_b10 (ch 0 & 1) in original % units!
+                    diff_pct = ((rec_w[0, :2, idxs] - x_t[0, :2, idxs]).cpu().numpy() * ch_std[0, :2, :])
+                    e_seg = np.mean(np.abs(diff_pct), axis=0)
+                    for p_i, ang_i in enumerate(idxs):
+                        err_accum[ang_i] += e_seg[p_i]
+                        err_cnt[ang_i] += 1.0
+                win_err = err_accum / np.maximum(1.0, err_cnt)
+
+                diff_c = ((rec_c[0, :2, :] - x_t[0, :2, :]).cpu().numpy() * ch_std[0, :2, :])
+                clean_err = np.mean(np.abs(diff_c), axis=0)
+
+                agg_w = aggregate_frame_scores(win_err)
+                agg_c = aggregate_frame_scores(clean_err)
+                dz_c, dz_k = compute_latent_distances(z_tr_np, z_c.cpu().numpy(), k_nn=min(5, len(tr_tids)))
+
+                s_fold[tid] = agg_w["p95"]
+                v_base = np.array([
+                    np.log1p(agg_w["mean"]), np.log1p(agg_w["p95"]), np.log1p(agg_w["max"]), np.log1p(agg_w["std"]),
+                    np.log1p(agg_c["mean"]), np.log1p(agg_c["p95"]), dz_c, dz_k,
+                ], dtype=float)
+                f_fold[tid] = v_base
+                f_dsi_fold[tid] = np.r_[
+                    v_base,
+                    np.log1p(max(0.0, float(qa.loc[tid, "dsi_b10_mean"]))),
+                    np.log1p(max(0.0, float(qa.loc[tid, "dsi_b10_max"]))),
+                ]
+
+        fold_scores.append(s_fold)
+        fold_feats.append(f_fold)
+        fold_feats_dsi.append(f_dsi_fold)
+        print(f"  Fold {fidx} done.")
+
+    meta_csv = os.path.join(ROOT, "data/raw/tool_condition_summary.csv")
+    splits_path = os.path.join(ROOT, "splits/outer_5fold_v2_clean84.json")
     res_main = evaluate_outer_5fold(splits_path, meta_csv, fold_scores, fold_feats)
     res_dsi = evaluate_outer_5fold(splits_path, meta_csv, fold_scores, fold_feats_dsi)
     return {
@@ -671,7 +804,139 @@ def run_track_d_patchcore(args, splits: dict, meta: pd.DataFrame, qa: pd.DataFra
         print(f"  Fold {fidx} memory-bank scoring done.")
 
     meta_csv = os.path.join(ROOT, "data/raw/tool_condition_summary.csv")
-    splits_path = os.path.join(ROOT, "splits/outer_5fold_v1.json")
+    splits_path = os.path.join(ROOT, "splits/outer_5fold_v2_clean84.json")
+    res_main = evaluate_outer_5fold(splits_path, meta_csv, fold_scores, fold_feats)
+    res_dsi = evaluate_outer_5fold(splits_path, meta_csv, fold_scores, fold_feats_dsi)
+    return {
+        "exp_name": args.exp_name,
+        "config": vars(args),
+        "primary_recon_latent": res_main,
+        "primary_plus_dsi_v3": res_dsi["summary"]["V3"],
+    }
+
+
+# ---------------------------------------------------------------------------
+# Track G Runner: Circular 1D Blue-Curve Masked-Window Inpainting ConvAE
+# ---------------------------------------------------------------------------
+
+def run_track_g_1d_ae(args, splits: dict, meta: pd.DataFrame, qa: pd.DataFrame):
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"[{args.exp_name}] Track G Circular 1D Blue-Curve Masked-Window AE | Device={device}")
+
+    npz = np.load(os.path.join(ROOT, "data/colab_pack/blue_curves_4x360.npz"))
+    curves_all = npz["curves"][:, :3, :]  # (115, 3, 360): [right_b10, left_b10, whole_roi]
+    tids_list = [str(t) for t in npz["tool_ids"]]
+
+    # Per-tool mean-centering (keep relative % deviation around 1.0 -> scale-invariant across 2mm..20mm!)
+    curves_dev = (curves_all - 1.0) * 100.0  # percent deviation from each tool's mean!
+    tid_to_c = {tid: curves_dev[i] for i, tid in enumerate(tids_list)}
+
+    win_deg = args.wedge_bins * 2  # e.g. wedge_bins=20 -> 40 deg window
+    fold_scores, fold_feats, fold_feats_dsi = [], [], []
+
+    for fold_obj in splits["folds"]:
+        fidx = fold_obj["fold"]
+        set_seed(args.seed + fidx)
+        tr_tids = fold_obj["ae_train_normal"]
+
+        tr_stack = np.stack([tid_to_c[t] for t in tr_tids], axis=0)  # (N_tr, 3, 360)
+        ch_std = tr_stack.std(axis=(0, 2), keepdims=True) + 1e-4
+        tr_t = torch.from_numpy(tr_stack / ch_std).float().to(device)
+
+        model = BlueCurve1DMaskedAE(in_channels=4, out_channels=3, base_ch=args.base_ch, latent_dim=args.latent_dim).to(device)
+        opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
+        sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=args.epochs, eta_min=args.lr * 0.05)
+
+        model.train()
+        for ep in range(1, args.epochs + 1):
+            for _ in range(12):
+                # Circular roll along 360 deg + random amplitude jitter + random masked window!
+                shifts = torch.randint(0, 360, (len(tr_tids),), device=device)
+                x = torch.stack([torch.roll(tr_t[i], int(shifts[i].item()), dims=-1) for i in range(len(tr_tids))], dim=0)
+                if args.hflip:
+                    fl = torch.rand(len(tr_tids), device=device) < 0.5
+                    for i in range(len(tr_tids)):
+                        if fl[i]:
+                            x[i] = torch.flip(x[i], dims=[-1])
+                            x[i, 0], x[i, 1] = x[i, 1].clone(), x[i, 0].clone()
+                scale_j = (0.9 + 0.2 * torch.rand((len(tr_tids), 1, 1), device=device))
+                x = x * scale_j
+
+                x_masked = x.clone()
+                mask = torch.zeros((len(tr_tids), 1, 360), device=device)
+                for i in range(len(tr_tids)):
+                    a0 = int(torch.randint(0, 360, (1,), device=device).item())
+                    idxs = [(a0 + d) % 360 for d in range(win_deg)]
+                    x_masked[i, :, idxs] = 0.0
+                    mask[i, 0, idxs] = 1.0
+                inp = torch.cat([x_masked, mask], dim=1)
+
+                opt.zero_grad(set_to_none=True)
+                rec, _ = model(inp)
+                wt = 1.0 + 4.0 * mask
+                loss = (wt * F.smooth_l1_loss(rec, x, reduction="none")).mean()
+                loss.backward()
+                opt.step()
+            sched.step()
+
+        model.eval()
+        s_fold, f_fold, f_dsi_fold = {}, {}, {}
+        with torch.no_grad():
+            z_zero_m = torch.zeros((len(tr_tids), 1, 360), device=device)
+            _, z_tr = model(torch.cat([tr_t, z_zero_m], dim=1))
+            z_tr_np = z_tr.cpu().numpy()
+
+            step = max(10, win_deg // 2)
+            for tid in tids_list:
+                x_raw = tid_to_c[tid][None, ...] / ch_std
+                x_t = torch.from_numpy(x_raw).float().to(device)
+                m0 = torch.zeros((1, 1, 360), device=device)
+                rec_c, z_c = model(torch.cat([x_t, m0], dim=1))
+
+                # Sliding masked-window inpainting error (in % deviation units!)
+                err_accum = np.zeros(360, dtype=np.float64)
+                err_cnt = np.zeros(360, dtype=np.float64)
+                for a0 in range(0, 360, step):
+                    idxs = [(a0 + d) % 360 for d in range(win_deg)]
+                    xm = x_t.clone()
+                    mm = torch.zeros((1, 1, 360), device=device)
+                    xm[0, :, idxs] = 0.0
+                    mm[0, 0, idxs] = 1.0
+                    rec_w, _ = model(torch.cat([xm, mm], dim=1))
+                    # Focus on right_b10 & left_b10 (ch 0 & 1) in original % units!
+                    diff_pct = ((rec_w[0, :2, idxs] - x_t[0, :2, idxs]).cpu().numpy() * ch_std[0, :2, :])
+                    e_seg = np.mean(np.abs(diff_pct), axis=0)
+                    for p_i, ang_i in enumerate(idxs):
+                        err_accum[ang_i] += e_seg[p_i]
+                        err_cnt[ang_i] += 1.0
+                win_err = err_accum / np.maximum(1.0, err_cnt)
+
+                diff_c = ((rec_c[0, :2, :] - x_t[0, :2, :]).cpu().numpy() * ch_std[0, :2, :])
+                clean_err = np.mean(np.abs(diff_c), axis=0)
+
+                agg_w = aggregate_frame_scores(win_err)
+                agg_c = aggregate_frame_scores(clean_err)
+                dz_c, dz_k = compute_latent_distances(z_tr_np, z_c.cpu().numpy(), k_nn=min(5, len(tr_tids)))
+
+                s_fold[tid] = agg_w["p95"]
+                v_base = np.array([
+                    np.log1p(agg_w["mean"]), np.log1p(agg_w["p95"]), np.log1p(agg_w["max"]), np.log1p(agg_w["std"]),
+                    np.log1p(agg_c["mean"]), np.log1p(agg_c["p95"]), dz_c, dz_k,
+                ], dtype=float)
+                f_fold[tid] = v_base
+                f_dsi_fold[tid] = np.r_[
+                    v_base,
+                    np.log1p(max(0.0, float(qa.loc[tid, "dsi_b10_mean"]))),
+                    np.log1p(max(0.0, float(qa.loc[tid, "dsi_b10_max"]))),
+                ]
+
+        fold_scores.append(s_fold)
+        fold_feats.append(f_fold)
+        fold_feats_dsi.append(f_dsi_fold)
+        print(f"  Fold {fidx} done.")
+
+    meta_csv = os.path.join(ROOT, "data/raw/tool_condition_summary.csv")
+    splits_path = os.path.join(ROOT, "splits/outer_5fold_v2_clean84.json")
     res_main = evaluate_outer_5fold(splits_path, meta_csv, fold_scores, fold_feats)
     res_dsi = evaluate_outer_5fold(splits_path, meta_csv, fold_scores, fold_feats_dsi)
     return {
@@ -686,31 +951,31 @@ def print_summary(payload: dict):
     print(f"\n================ SUMMARY: {payload['exp_name']} ================")
     res = payload["primary_recon_latent"]
     for v, vd in res["summary"].items():
-        m105 = vd["all_primary_105"]
-        m96 = vd["geometry_matched_96"]
+        m105 = vd["all_primary"]
+        m96 = vd["geometry_matched"]
         w_r = vd["supplementary"]["worn"]["mean_flagged_rate"]
         d_r = vd["supplementary"]["deposit"]["mean_flagged_rate"]
         print(
-            f"  [{v:6s}] ALL-105: BalAcc={m105['balanced_accuracy']*100:5.2f}% | "
+            f"  [{v:6s}] CLEAN-84: BalAcc={m105['balanced_accuracy']*100:5.2f}% | "
             f"MacroF1={m105['macro_f1']*100:5.2f}% | Rec={m105['recall']*100:5.1f}% | "
             f"FPR={m105['fpr']*100:5.1f}% | AUC={m105['roc_auc']:.3f} || "
-            f"MATCH-96: BalAcc={m96['balanced_accuracy']*100:5.2f}% MF1={m96['macro_f1']*100:5.2f}% || "
+            f"MATCH-75: BalAcc={m96['balanced_accuracy']*100:5.2f}% MF1={m96['macro_f1']*100:5.2f}% || "
             f"worn={w_r*100:3.0f}% dep={d_r*100:3.0f}%"
         )
     if "primary_plus_dsi_v3" in payload:
-        m105 = payload["primary_plus_dsi_v3"]["all_primary_105"]
-        m96 = payload["primary_plus_dsi_v3"]["geometry_matched_96"]
+        m105 = payload["primary_plus_dsi_v3"]["all_primary"]
+        m96 = payload["primary_plus_dsi_v3"]["geometry_matched"]
         print(
-            f"  [V3+DSI] ALL-105: BalAcc={m105['balanced_accuracy']*100:5.2f}% | "
+            f"  [V3+DSI] CLEAN-84: BalAcc={m105['balanced_accuracy']*100:5.2f}% | "
             f"MacroF1={m105['macro_f1']*100:5.2f}% | Rec={m105['recall']*100:5.1f}% | "
             f"FPR={m105['fpr']*100:5.1f}% | AUC={m105['roc_auc']:.3f} || "
-            f"MATCH-96: BalAcc={m96['balanced_accuracy']*100:5.2f}% MF1={m96['macro_f1']*100:5.2f}%"
+            f"MATCH-75: BalAcc={m96['balanced_accuracy']*100:5.2f}% MF1={m96['macro_f1']*100:5.2f}%"
         )
 
 
 def parse_args():
     p = argparse.ArgumentParser()
-    p.add_argument("--track", required=True, choices=["track_a_ae", "track_b_cross_angle", "track_c_sino_ae", "track_d_patchcore"])
+    p.add_argument("--track", required=True, choices=["track_a_ae", "track_b_cross_angle", "track_c_sino_ae", "track_d_patchcore", "track_g_1d_ae"])
     p.add_argument("--exp_name", required=True)
     p.add_argument("--img_size", type=int, default=256)
     p.add_argument("--base_ch", type=int, default=32)
@@ -741,7 +1006,7 @@ def parse_args():
 
 def main():
     args = parse_args()
-    with open(os.path.join(ROOT, "splits/outer_5fold_v1.json"), "r", encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "splits/outer_5fold_v2_clean84.json"), "r", encoding="utf-8") as f:
         splits = json.load(f)
     meta = pd.read_csv(os.path.join(ROOT, "data/raw/tool_condition_summary.csv")).set_index("tool_id")
     qa = pd.read_csv(os.path.join(ROOT, "qa/tool_qa_summary.csv")).set_index("tool_id")
@@ -752,6 +1017,8 @@ def main():
         payload = run_track_c_sino(args, splits, meta, qa)
     elif args.track == "track_d_patchcore":
         payload = run_track_d_patchcore(args, splits, meta, qa)
+    elif args.track == "track_g_1d_ae":
+        payload = run_track_g_1d_ae(args, splits, meta, qa)
     else:
         raise ValueError(args.track)
 

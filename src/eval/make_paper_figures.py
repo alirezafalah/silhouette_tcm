@@ -46,7 +46,7 @@ def main():
         for var in ["V2", "V3"]:
             if var not in summary:
                 continue
-            m105 = summary[var]["all_primary_105"]
+            m105 = summary[var].get("all_primary", summary[var].get("all_primary_105"))
             ci_b = m105["bootstrap_95ci"]["balanced_accuracy"]
             ci_f = m105["bootstrap_95ci"]["macro_f1"]
             best_per_exp.append({
@@ -76,7 +76,7 @@ def main():
     ax.set_yticklabels(df["label"], fontsize=8)
     ax.set_xlim(40, 102)
     ax.set_xlabel("Tool-Level Outer 5-Fold CV Score (%)")
-    ax.set_title("ELTE-TCM-46k Silhouette Anomaly Detection — Method Leaderboard (All 105 Tools)")
+    ax.set_title("ELTE-TCM-46k Silhouette Anomaly Detection — Method Leaderboard (Clean 84-Tool Cohort)")
     ax.legend(loc="lower right", fontsize=8)
     ax.grid(axis="x", alpha=0.3)
     plt.tight_layout()

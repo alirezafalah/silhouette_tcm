@@ -34,7 +34,7 @@ if ROOT not in sys.path:
 
 from src.eval.protocol import aggregate_frame_scores, evaluate_outer_5fold
 
-SPLITS_PATH = os.path.join(ROOT, "splits/outer_5fold_v1.json")
+SPLITS_PATH = os.path.join(ROOT, "splits/outer_5fold_v2_clean84.json")
 META_CSV = os.path.join(ROOT, "data/raw/tool_condition_summary.csv")
 QA_CSV = os.path.join(ROOT, "qa/tool_qa_summary.csv")
 PROC_256_DIR = os.path.join(ROOT, "data/processed/per_tool_256")
@@ -219,30 +219,30 @@ def run_mode(meta: pd.DataFrame, qa: pd.DataFrame, use_flute_hint: bool, exp_nam
 
     print(f"\n================ {exp_name} ({time.time() - t0:.1f}s) ================")
     for v, vd in res["summary"].items():
-        m105 = vd["all_primary_105"]
-        m96 = vd["geometry_matched_96"]
+        m105 = vd["all_primary"]
+        m96 = vd["geometry_matched"]
         w_r = vd["supplementary"]["worn"]["mean_flagged_rate"]
         d_r = vd["supplementary"]["deposit"]["mean_flagged_rate"]
         print(
-            f"  [{v:6s}] ALL-105: BalAcc={m105['balanced_accuracy']*100:5.2f}% | "
+            f"  [{v:6s}] CLEAN-84: BalAcc={m105['balanced_accuracy']*100:5.2f}% | "
             f"MacroF1={m105['macro_f1']*100:5.2f}% | Rec={m105['recall']*100:5.1f}% | "
             f"FPR={m105['fpr']*100:5.1f}% | AUC={m105['roc_auc']:.3f} | PR={m105['pr_auc']:.3f} || "
-            f"MATCH-96: BalAcc={m96['balanced_accuracy']*100:5.2f}% MF1={m96['macro_f1']*100:5.2f}% || "
+            f"MATCH-75: BalAcc={m96['balanced_accuracy']*100:5.2f}% MF1={m96['macro_f1']*100:5.2f}% || "
             f"worn={w_r*100:3.0f}% dep={d_r*100:3.0f}%"
         )
-    m_d = res_dsi["summary"]["V3"]["all_primary_105"]
-    m_d96 = res_dsi["summary"]["V3"]["geometry_matched_96"]
+    m_d = res_dsi["summary"]["V3"]["all_primary"]
+    m_d96 = res_dsi["summary"]["V3"]["geometry_matched"]
     print(
-        f"  [V3+DSI] ALL-105: BalAcc={m_d['balanced_accuracy']*100:5.2f}% | "
+        f"  [V3+DSI] CLEAN-84: BalAcc={m_d['balanced_accuracy']*100:5.2f}% | "
         f"MacroF1={m_d['macro_f1']*100:5.2f}% | Rec={m_d['recall']*100:5.1f}% | "
         f"FPR={m_d['fpr']*100:5.1f}% | AUC={m_d['roc_auc']:.3f} || "
-        f"MATCH-96: BalAcc={m_d96['balanced_accuracy']*100:5.2f}% MF1={m_d96['macro_f1']*100:5.2f}%"
+        f"MATCH-75: BalAcc={m_d96['balanced_accuracy']*100:5.2f}% MF1={m_d96['macro_f1']*100:5.2f}%"
     )
     print(
-        f"  (Ablations V2 ALL-105: open3 BalAcc={res_op3['summary']['V2']['all_primary_105']['balanced_accuracy']*100:.2f}% "
-        f"MF1={res_op3['summary']['V2']['all_primary_105']['macro_f1']*100:.2f}% | "
-        f"blob BalAcc={res_blob['summary']['V2']['all_primary_105']['balanced_accuracy']*100:.2f}% "
-        f"MF1={res_blob['summary']['V2']['all_primary_105']['macro_f1']*100:.2f}%)"
+        f"  (Ablations V2 CLEAN-84: open3 BalAcc={res_op3['summary']['V2']['all_primary']['balanced_accuracy']*100:.2f}% "
+        f"MF1={res_op3['summary']['V2']['all_primary']['macro_f1']*100:.2f}% | "
+        f"blob BalAcc={res_blob['summary']['V2']['all_primary']['balanced_accuracy']*100:.2f}% "
+        f"MF1={res_blob['summary']['V2']['all_primary']['macro_f1']*100:.2f}%)"
     )
 
     # Error breakdown for V2 and V3

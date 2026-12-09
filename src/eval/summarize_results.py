@@ -24,44 +24,48 @@ def extract_rows(path: str) -> list[dict]:
     # Handle both local baseline format (top-level 'summary') and GPU runner format ('primary_recon_latent')
     summary_block = data.get("primary_recon_latent", data).get("summary", {})
     for variant, vd in summary_block.items():
-        m105 = vd["all_primary_105"]
-        m96 = vd["geometry_matched_96"]
-        worn = vd["supplementary"]["worn"]["mean_flagged_rate"]
-        dep = vd["supplementary"]["deposit"]["mean_flagged_rate"]
+        m_all = vd.get("all_primary", vd.get("all_primary_105"))
+        m_mat = vd.get("geometry_matched", vd.get("geometry_matched_96"))
+        supp = vd["supplementary"]
         rows.append({
             "experiment": name,
             "variant": variant,
-            "bal_acc_105": m105["balanced_accuracy"] * 100,
-            "macro_f1_105": m105["macro_f1"] * 100,
-            "recall_105": m105["recall"] * 100,
-            "fpr_105": m105["fpr"] * 100,
-            "roc_auc_105": m105["roc_auc"],
-            "pr_auc_105": m105["pr_auc"],
-            "bal_acc_96": m96["balanced_accuracy"] * 100,
-            "macro_f1_96": m96["macro_f1"] * 100,
-            "worn_flag_pct": worn * 100,
-            "dep_flag_pct": dep * 100,
+            "bal_acc": m_all["balanced_accuracy"] * 100,
+            "macro_f1": m_all["macro_f1"] * 100,
+            "recall": m_all["recall"] * 100,
+            "fpr": m_all["fpr"] * 100,
+            "roc_auc": m_all["roc_auc"],
+            "pr_auc": m_all["pr_auc"],
+            "bal_acc_match": m_mat["balanced_accuracy"] * 100,
+            "macro_f1_match": m_mat["macro_f1"] * 100,
+            "worn_pct": supp["worn"]["mean_flagged_rate"] * 100,
+            "dep_pct": supp["deposit"]["mean_flagged_rate"] * 100,
+            "art_pct": supp.get("excluded_artifacts", {}).get("mean_flagged_rate", float("nan")) * 100,
+            "tapN_pct": supp.get("excluded_taper_normal", {}).get("mean_flagged_rate", float("nan")) * 100,
+            "tapF_pct": supp.get("excluded_taper_fractured", {}).get("mean_flagged_rate", float("nan")) * 100,
         })
 
     if "primary_plus_dsi_v3" in data:
         vd = data["primary_plus_dsi_v3"]
-        m105 = vd["all_primary_105"]
-        m96 = vd["geometry_matched_96"]
-        worn = vd["supplementary"]["worn"]["mean_flagged_rate"]
-        dep = vd["supplementary"]["deposit"]["mean_flagged_rate"]
+        m_all = vd.get("all_primary", vd.get("all_primary_105"))
+        m_mat = vd.get("geometry_matched", vd.get("geometry_matched_96"))
+        supp = vd["supplementary"]
         rows.append({
             "experiment": name,
             "variant": "V3+DSI",
-            "bal_acc_105": m105["balanced_accuracy"] * 100,
-            "macro_f1_105": m105["macro_f1"] * 100,
-            "recall_105": m105["recall"] * 100,
-            "fpr_105": m105["fpr"] * 100,
-            "roc_auc_105": m105["roc_auc"],
-            "pr_auc_105": m105["pr_auc"],
-            "bal_acc_96": m96["balanced_accuracy"] * 100,
-            "macro_f1_96": m96["macro_f1"] * 100,
-            "worn_flag_pct": worn * 100,
-            "dep_flag_pct": dep * 100,
+            "bal_acc": m_all["balanced_accuracy"] * 100,
+            "macro_f1": m_all["macro_f1"] * 100,
+            "recall": m_all["recall"] * 100,
+            "fpr": m_all["fpr"] * 100,
+            "roc_auc": m_all["roc_auc"],
+            "pr_auc": m_all["pr_auc"],
+            "bal_acc_match": m_mat["balanced_accuracy"] * 100,
+            "macro_f1_match": m_mat["macro_f1"] * 100,
+            "worn_pct": supp["worn"]["mean_flagged_rate"] * 100,
+            "dep_pct": supp["deposit"]["mean_flagged_rate"] * 100,
+            "art_pct": supp.get("excluded_artifacts", {}).get("mean_flagged_rate", float("nan")) * 100,
+            "tapN_pct": supp.get("excluded_taper_normal", {}).get("mean_flagged_rate", float("nan")) * 100,
+            "tapF_pct": supp.get("excluded_taper_fractured", {}).get("mean_flagged_rate", float("nan")) * 100,
         })
     return rows
 
@@ -76,11 +80,11 @@ def main():
     for p in files:
         all_rows.extend(extract_rows(p))
     df = pd.DataFrame(all_rows)
-    df = df.sort_values(["macro_f1_105", "bal_acc_105"], ascending=False).reset_index(drop=True)
+    df = df.sort_values(["macro_f1", "bal_acc"], ascending=False).reset_index(drop=True)
 
-    pd.set_option("display.max_columns", 20)
-    pd.set_option("display.width", 200)
-    print("\n================ EXPERIMENT LEADERBOARD (sorted by Macro-F1 ALL-105) ================")
+    pd.set_option("display.max_columns", 25)
+    pd.set_option("display.width", 240)
+    print("\n================ EXPERIMENT LEADERBOARD — CLEAN 84-TOOL COHORT (sorted by Macro-F1) ================")
     print(df.round(2).to_string(index=False))
 
     out_csv = os.path.join(RESULTS_DIR, "leaderboard.csv")

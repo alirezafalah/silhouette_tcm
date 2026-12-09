@@ -1,20 +1,18 @@
 #!/usr/bin/env python3
 """
 Deterministic 5-fold tool-level outer cross-validation split generator
-strictly following ali_sil_v0_en_AM.pdf (Figure 1 & Section 1/5).
+(v2_clean84) following ali_sil_v0_en_AM.pdf with domain-verified exclusions:
 
-Rules enforced:
-1. Unit of partitioning = entire tool (zero frame-level leakage).
-2. Primary binary task: normal (new + used, y=0) vs fractured (y=1).
-3. Supplementary classes: worn and deposit are EXCLUDED from all train/val/test
-   primary splits and stored separately for post-hoc supplementary evaluation.
-4. Outer 5-fold CV is stratified by (binary_label, condition, type) via deterministic
-   round-robin assignment within each stratum so both condition and geometry are
-   as balanced as possible across all 5 folds.
-5. Inner split inside each outer fold's development set:
-   - ae_train_tools: ~75% of dev normal tools ONLY (new/used). Never sees any defect.
-   - val_normal_tools: remaining ~25% of dev normal tools (used by V1, V2, V3).
-   - val_fractured_tools: all dev fractured tools (used ONLY by V2 and V3).
+Excluded from ALL primary training, validation, and testing (reported separately
+in supplementary evaluation tables):
+- All taper tools (19 tools: 6 used, 11 fractured, 1 worn, 1 deposit)
+- Artifact / micro-chipped normal tools: tool085, tool086, tool090, tool093 (4 tools)
+- Non-taper worn (5 tools) and deposit (3 tools)
+
+Primary evaluation cohort (84 tools):
+- Normal (new + used, y=0): 29 tools (22 endmill, 7 drill)
+- Fractured (y=1): 55 tools (40 endmill, 6 drill, 5 chamfer, 2 central_drill, 1 reamer, 1 t_slot)
+- Geometry-matched subset (endmill + drill): 75 tools (29 normal + 46 fractured)
 """
 
 import json
@@ -23,28 +21,29 @@ from collections import Counter, defaultdict
 import numpy as np
 import pandas as pd
 
-META_CSV = "/home/alifalah/Projects/silhouette_tcm/data/raw/tool_condition_summary.csv"
-OUT_JSON = "/home/alifalah/Projects/silhouette_tcm/splits/outer_5fold_v1.json"
+ROOT = "/home/alifalah/Projects/silhouette_tcm"
+META_CSV = os.path.join(ROOT, "data/raw/tool_condition_summary.csv")
+OUT_JSON = os.path.join(ROOT, "splits/outer_5fold_v2_clean84.json")
+
+EXCLUDED_TYPES = {"taper"}
+EXCLUDED_ARTIFACT_IDS = {"tool085", "tool086", "tool090", "tool093"}
 
 
 def stratified_k_folds(df: pd.DataFrame, k: int = 5, seed: int = 42):
     rng = np.random.default_rng(seed)
     folds = [[] for _ in range(k)]
 
-    # Group by (binary_label, condition, type) for maximal balance
     strata = defaultdict(list)
     for _, row in df.iterrows():
         key = (row["binary_label"], row["condition"], row["type"])
         strata[key].append(row["tool_id"])
 
-    # Assign largest strata first, balancing fold sizes within each binary class
     fold_class_counts = [{0: 0, 1: 0} for _ in range(k)]
     for key in sorted(strata.keys(), key=lambda x: (-len(strata[x]), x)):
         tids = list(strata[key])
         rng.shuffle(tids)
         cls = key[0]
         for tid in tids:
-            # Pick fold with smallest count for this class (tie-break by total size, then rng)
             best_f = min(
                 range(k),
                 key=lambda f: (fold_class_counts[f][cls], len(folds[f]), rng.random()),
@@ -56,21 +55,16 @@ def stratified_k_folds(df: pd.DataFrame, k: int = 5, seed: int = 42):
 
 
 def split_dev_normal(dev_normal_df: pd.DataFrame, val_frac: float = 0.25, seed: int = 100):
-    """Stratified split of development normal tools into ae_train and val_normal."""
     rng = np.random.default_rng(seed)
     n_total = len(dev_normal_df)
     n_val_target = max(6, int(round(n_total * val_frac)))
 
-    # Group by (condition, type)
     strata = defaultdict(list)
     for _, row in dev_normal_df.iterrows():
         strata[(row["condition"], row["type"])].append(row["tool_id"])
 
-    val_tools = []
-    train_tools = []
-    # Allocate proportional count per stratum using Hamilton largest-remainder method
-    quotas = {}
-    remainders = []
+    val_tools, train_tools = [], []
+    quotas, remainders = {}, []
     for k, tids in strata.items():
         q = len(tids) * (n_val_target / n_total)
         quotas[k] = int(np.floor(q))
@@ -92,22 +86,32 @@ def split_dev_normal(dev_normal_df: pd.DataFrame, val_frac: float = 0.25, seed: 
 
 def main():
     df = pd.read_csv(META_CSV)
-    primary = df[df["condition"].isin(["new", "used", "fractured"])].copy()
+
+    is_taper = df["type"].isin(EXCLUDED_TYPES)
+    is_artifact = df["tool_id"].isin(EXCLUDED_ARTIFACT_IDS)
+    is_excl = is_taper | is_artifact
+
+    clean_df = df[~is_excl].copy()
+    primary = clean_df[clean_df["condition"].isin(["new", "used", "fractured"])].copy()
     primary["binary_label"] = (primary["condition"] == "fractured").astype(int)
 
-    worn_tools = sorted(df[df["condition"] == "worn"]["tool_id"].tolist())
-    deposit_tools = sorted(df[df["condition"] == "deposit"]["tool_id"].tolist())
+    worn_tools = sorted(clean_df[clean_df["condition"] == "worn"]["tool_id"].tolist())
+    deposit_tools = sorted(clean_df[clean_df["condition"] == "deposit"]["tool_id"].tolist())
+    taper_used = sorted(df[is_taper & df["condition"].isin(["new", "used"])]["tool_id"].tolist())
+    taper_frac = sorted(df[is_taper & (df["condition"] == "fractured")]["tool_id"].tolist())
+    taper_other = sorted(df[is_taper & df["condition"].isin(["worn", "deposit"])]["tool_id"].tolist())
+    artifact_tools = sorted(df[is_artifact]["tool_id"].tolist())
 
-    # Geometry-matched subset: tool types that have BOTH normal and fractured instances
     type_cond = primary.groupby("type")["binary_label"].nunique()
     matched_types = sorted(type_cond[type_cond == 2].index.tolist())
     unmatched_types = sorted(type_cond[type_cond < 2].index.tolist())
 
     outer_test_folds = stratified_k_folds(primary, k=5, seed=42)
-
-    folds_payload = []
     id_to_row = primary.set_index("tool_id").to_dict(orient="index")
 
+    s_all_supp = set(worn_tools + deposit_tools + taper_used + taper_frac + taper_other + artifact_tools)
+
+    folds_payload = []
     for fold_idx in range(5):
         test_tools = outer_test_folds[fold_idx]
         test_set = set(test_tools)
@@ -120,17 +124,15 @@ def main():
             dev_normal_df, val_frac=0.25, seed=100 + fold_idx
         )
 
-        # Strict disjointness assertions
         s_train = set(ae_train_tools)
         s_val_n = set(val_normal_tools)
         s_val_f = set(dev_fractured_tools)
-        s_supp = set(worn_tools + deposit_tools)
         assert not (s_train & s_val_n)
         assert not (s_train & s_val_f)
         assert not (s_train & test_set)
         assert not (s_val_n & test_set)
         assert not (s_val_f & test_set)
-        assert not ((s_train | s_val_n | s_val_f | test_set) & s_supp)
+        assert not ((s_train | s_val_n | s_val_f | test_set) & s_all_supp)
         assert all(id_to_row[t]["binary_label"] == 0 for t in ae_train_tools)
         assert all(id_to_row[t]["binary_label"] == 0 for t in val_normal_tools)
         assert all(id_to_row[t]["binary_label"] == 1 for t in dev_fractured_tools)
@@ -156,8 +158,13 @@ def main():
         )
 
     payload = {
-        "version": "outer_5fold_v1",
+        "version": "outer_5fold_v2_clean84",
         "seed": 42,
+        "exclusions": {
+            "excluded_types": sorted(EXCLUDED_TYPES),
+            "excluded_tool_ids": sorted(EXCLUDED_ARTIFACT_IDS),
+            "reason": "Taper tools excluded due to helical thread geometry confounding; tool085/tool086 excluded due to mask/signal artifacts; tool090/tool093 excluded due to documented micro-chipping in used state.",
+        },
         "primary_total": len(primary),
         "normal_total": int((primary["binary_label"] == 0).sum()),
         "fractured_total": int((primary["binary_label"] == 1).sum()),
@@ -166,6 +173,10 @@ def main():
         "supplementary": {
             "worn": worn_tools,
             "deposit": deposit_tools,
+            "excluded_artifacts": artifact_tools,
+            "excluded_taper_normal": taper_used,
+            "excluded_taper_fractured": taper_frac,
+            "excluded_taper_other": taper_other,
         },
         "folds": folds_payload,
     }
@@ -173,10 +184,14 @@ def main():
     os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
     with open(OUT_JSON, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
-    print(f"\nSaved locked splits to {OUT_JSON}")
-    print(f"Geometry-matched types ({matched_types}): {primary['type'].isin(matched_types).sum()} tools")
-    print(f"Geometry-unmatched types ({unmatched_types}): {primary['type'].isin(unmatched_types).sum()} tools")
-    print(f"Supplementary: worn={len(worn_tools)}, deposit={len(deposit_tools)}")
+    print(f"\nSaved locked clean splits -> {OUT_JSON}")
+    print(f"Primary cohort: {len(primary)} tools ({payload['normal_total']}N + {payload['fractured_total']}F)")
+    print(f"Geometry-matched ({matched_types}): {int(primary['type'].isin(matched_types).sum())} tools")
+    print(f"Geometry-unmatched ({unmatched_types}): {int(primary['type'].isin(unmatched_types).sum())} tools")
+    print(
+        f"Supplementary: worn={len(worn_tools)}, deposit={len(deposit_tools)}, "
+        f"excluded_artifacts={len(artifact_tools)}, excluded_tapers={len(taper_used)+len(taper_frac)+len(taper_other)}"
+    )
 
 
 if __name__ == "__main__":

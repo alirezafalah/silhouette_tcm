@@ -332,16 +332,18 @@ def evaluate_outer_5fold(
         splits = json.load(f)
     meta = pd.read_csv(meta_csv).set_index("tool_id")
     matched_types = set(splits["geometry_matched_types"])
-    worn_ids = splits["supplementary"]["worn"]
-    deposit_ids = splits["supplementary"]["deposit"]
+    supp_groups = {k: list(v) for k, v in splits["supplementary"].items()}
+    all_supp_ids = []
+    for tids in supp_groups.values():
+        all_supp_ids.extend(tids)
 
     variants = ["V1_p95", "V1_p99", "V2"]
     if fold_tool_features is not None:
         variants.append("V3")
 
     oof_records = {v: [] for v in variants}
-    supp_votes = {v: {tid: [] for tid in worn_ids + deposit_ids} for v in variants}
-    supp_scores = {v: {tid: [] for tid in worn_ids + deposit_ids} for v in variants}
+    supp_votes = {v: {tid: [] for tid in all_supp_ids} for v in variants}
+    supp_scores = {v: {tid: [] for tid in all_supp_ids} for v in variants}
     fold_details = []
 
     for fold_obj in splits["folds"]:
@@ -407,8 +409,8 @@ def evaluate_outer_5fold(
                     "score": float(sc_i),
                 })
 
-            # Supplementary worn & deposit
-            for tid in worn_ids + deposit_ids:
+            # Supplementary groups (worn, deposit, excluded artifacts, excluded tapers)
+            for tid in all_supp_ids:
                 if tid not in s_map:
                     continue
                 if v == "V3":
@@ -422,13 +424,13 @@ def evaluate_outer_5fold(
 
         fold_details.append(fold_row)
 
-    # Aggregate OOF metrics across all 105 tools and 96 geometry-matched tools
+    # Aggregate OOF metrics across all primary tools and geometry-matched tools
     summary = {}
     for v in variants:
         odf = pd.DataFrame(oof_records[v])
         subsets = {
-            "all_primary_105": odf,
-            "geometry_matched_96": odf[odf["geometry_matched"]],
+            "all_primary": odf,
+            "geometry_matched": odf[odf["geometry_matched"]],
         }
         summary[v] = {}
         for sname, sub in subsets.items():
@@ -439,19 +441,18 @@ def evaluate_outer_5fold(
             m["roc_auc"] = roc_auc_score_np(yt, sc)
             m["pr_auc"] = pr_auc_score_np(yt, sc)
             m["bootstrap_95ci"] = bootstrap_ci(yt, yp, sc, n_boot=2000, seed=42)
-            # Fold mean +/- std for key metrics
             f_bal = [fd["metrics"][v]["balanced_accuracy"] for fd in fold_details]
             f_mf1 = [fd["metrics"][v]["macro_f1"] for fd in fold_details]
-            if sname == "all_primary_105":
+            if sname == "all_primary":
                 m["fold_bal_acc_mean"] = float(np.mean(f_bal))
                 m["fold_bal_acc_std"] = float(np.std(f_bal))
                 m["fold_macro_f1_mean"] = float(np.mean(f_mf1))
                 m["fold_macro_f1_std"] = float(np.std(f_mf1))
             summary[v][sname] = m
 
-        # Supplementary summary
+        # Supplementary summary for every excluded/supplementary cohort
         supp_summary = {}
-        for grp_name, tids in [("worn", worn_ids), ("deposit", deposit_ids)]:
+        for grp_name, tids in supp_groups.items():
             per_tool = {}
             flagged_rates = []
             for tid in tids:
@@ -462,11 +463,13 @@ def evaluate_outer_5fold(
                 flagged_rates.append(rate)
                 per_tool[tid] = {
                     "type": str(meta.loc[tid, "type"]),
+                    "condition": str(meta.loc[tid, "condition"]),
                     "flagged_folds": int(np.sum(votes)),
                     "total_folds": len(votes),
                     "mean_score": float(np.mean(supp_scores[v][tid])),
                 }
             supp_summary[grp_name] = {
+                "n_tools": len(per_tool),
                 "mean_flagged_rate": float(np.mean(flagged_rates)) if flagged_rates else 0.0,
                 "per_tool": per_tool,
             }
