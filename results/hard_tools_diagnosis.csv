@@ -1,78 +1,78 @@
-tool_id,exp00_dsi_baseline_csv_max_V2,exp00_dsi_baseline_csv_max_V3,exp01_dsi_refined_masks_b10_V2,exp01_dsi_refined_masks_b10_V3,exp02_sino_2d_periodicity_metadata_free_V2,exp02_sino_2d_periodicity_metadata_free_V3,exp03_sino_2d_periodicity_flute_aware_V2,exp03_sino_2d_periodicity_flute_aware_V3,exp04_sino_pca_ae_normal_only_V2,exp04_sino_pca_ae_normal_only_V3,exp05_sino_pca_plus_periodicity_hybrid_V2,exp05_sino_pca_plus_periodicity_hybrid_V3,exp06_trackE_2d_self_consistency_metadata_free_V2,exp06_trackE_2d_self_consistency_metadata_free_V3,exp07_trackE_2d_self_consistency_flute_aware_V2,exp07_trackE_2d_self_consistency_flute_aware_V3,exp08_trackG_blue_curve_multiscale_dsi_V2,exp08_trackG_blue_curve_multiscale_dsi_V3,exp09_trackG_blue_curve_mod_normalized_V2,exp09_trackG_blue_curve_mod_normalized_V3,exp10_trackG_blue_curve_1d_ae_V2,exp10_trackG_blue_curve_1d_ae_V3,exp11_trackC_sino_wedge_ae_V2,exp11_trackC_sino_wedge_ae_V3,exp12_trackD_patchcore_resnet50_V2,exp12_trackD_patchcore_resnet50_V3,exp13_trackD_patchcore_convnext_V2,exp13_trackD_patchcore_convnext_V3,exp14_trackA_convae256_std_z64_V2,exp14_trackA_convae256_std_z64_V3,exp15_trackA_masked_ae256_bnd_z64_V2,exp15_trackA_masked_ae256_bnd_z64_V3,exp16_trackB_cross_angle_mv256_V2,exp16_trackB_cross_angle_mv256_V3,error_count,type,condition,symmetrical,diameter_mm,flute_number,max_dsi_pct,notes
-tool092,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,1,1,1,1,0,31,endmill,fractured,paired_symmetrical,12.0,6,1.6,Micro-chipping localized near cutting tip.
-tool030,1,1,0,1,1,1,1,1,1,0,1,1,1,1,1,1,0,1,0,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,29,endmill,fractured,asymmetrical,10.0,4,2.25,Roughing profile.
-tool084,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,0,1,1,1,1,1,1,0,28,endmill,fractured,paired_symmetrical,8.0,4,1.8,
-tool009,1,0,1,0,1,1,1,1,1,0,1,1,1,1,1,1,0,1,0,1,1,0,1,0,1,1,0,1,1,1,1,1,1,1,26,endmill,fractured,paired_symmetrical,10.0,4,3.07,Peripheral and face cutting end mill; Weldon shank.
-tool034,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,26,endmill,fractured,symmetrical,10.0,2,1.74,
-tool096,0,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,1,1,0,1,1,0,1,1,1,1,1,1,1,1,26,endmill,fractured,paired_symmetrical,10.0,4,3.29,Graduated surface color along flutes.
-tool089,1,0,1,0,1,1,1,1,0,1,1,1,1,1,1,1,0,0,0,0,1,1,1,1,0,1,1,1,1,1,0,1,1,1,25,endmill,used,asymmetrical,12.0,5,2.92,
-tool080,0,1,0,1,1,0,1,0,1,1,1,0,1,1,1,1,0,0,0,0,1,1,1,1,1,0,1,1,1,1,1,1,1,1,24,endmill,fractured,paired_symmetrical,8.0,4,3.6,
-tool075,1,1,1,1,0,1,0,1,1,1,0,1,1,1,1,1,1,1,1,1,0,0,1,1,0,0,0,0,1,1,1,1,0,0,23,reamer,fractured,symmetrical,8.0,6,1.76,Spiral flute reamer.
-tool091,0,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,0,1,1,0,1,1,0,0,0,0,0,1,0,1,0,22,endmill,fractured,paired_symmetrical,12.0,4,2.62,Very fine edge fracture.
-tool097,0,0,0,0,1,1,1,1,1,0,1,1,1,1,1,1,0,0,0,0,1,1,1,0,1,1,1,0,0,1,1,0,0,1,20,endmill,fractured,paired_symmetrical,10.0,4,2.95,
-tool082,0,0,0,0,0,1,0,1,1,1,0,1,0,0,0,0,0,0,0,0,1,1,1,1,1,0,1,1,1,1,1,1,1,1,18,endmill,fractured,paired_symmetrical,8.0,4,5.81,
-tool101,0,0,0,0,1,0,1,0,1,0,1,1,1,1,1,1,0,0,0,0,1,0,1,0,1,1,1,1,0,1,0,1,0,1,18,endmill,fractured,paired_symmetrical,10.0,4,6.52,Very fine fracture along peripheral cutting edges.
-tool104,0,0,0,0,1,0,1,0,1,0,1,0,1,1,1,1,0,0,0,0,1,0,1,1,1,1,1,1,0,0,1,1,1,0,18,endmill,fractured,paired_symmetrical,10.0,4,7.72,
-tool079,0,0,0,0,1,1,1,1,1,0,1,0,1,1,1,1,0,0,0,0,1,1,0,0,1,1,1,1,0,0,1,0,1,0,18,endmill,fractured,Unassigned,8.0,4,3.68,
-tool073,0,1,1,1,1,0,1,0,1,0,1,0,1,1,1,1,1,1,1,1,0,0,0,1,0,1,0,0,0,0,0,0,0,0,17,drill,used,symmetrical,2.8,2,1.08,HSS drill.
-tool037,0,1,0,1,0,1,0,1,1,0,0,1,0,1,0,1,0,0,0,0,0,1,1,0,1,1,0,0,1,1,1,1,1,0,17,endmill,fractured,paired_symmetrical,4.0,4,3.68,6 mm shank (stepped to 4 mm cutting diameter).
-tool032,0,0,0,0,1,1,1,1,1,0,1,1,1,1,1,1,0,0,0,0,1,0,0,0,1,0,0,0,0,1,1,1,1,0,17,endmill,fractured,paired_symmetrical,12.0,4,3.48,
-tool110,0,0,0,0,1,1,1,1,1,0,1,1,0,1,0,1,0,0,0,0,1,0,0,0,1,1,0,0,0,1,1,1,1,0,16,endmill,fractured,undetermined,12.0,4,5.21,14 mm shank; very fine fracture along cutting edges.
-tool008,1,1,1,1,1,0,1,0,0,0,1,0,1,1,1,1,1,0,1,0,1,0,0,1,0,1,0,0,0,0,0,0,0,0,16,endmill,new,asymmetrical,4.0,3,4.77,6 mm shank (stepped to 4 mm cutting diameter).
-tool055,0,1,0,1,1,1,1,1,1,0,1,1,1,0,1,1,0,0,0,0,1,1,0,0,0,1,0,0,0,0,0,0,0,0,15,chamfer,fractured,symmetrical,10.0,4,4.15,
-tool088,0,0,0,0,1,0,1,0,1,0,1,1,1,1,1,1,0,0,0,0,1,1,1,0,1,1,0,0,0,0,1,0,0,0,15,endmill,fractured,paired_symmetrical,11.6,4,3.17,Nominal 12 mm shank; measured 11.6 mm cutting tip diameter.
-tool019,0,1,0,1,1,0,1,0,1,0,1,1,0,0,0,0,0,0,0,0,1,1,1,0,0,1,1,1,0,1,0,0,0,0,14,endmill,fractured,asymmetrical,10.0,4,3.25,Roughing profile.
-tool094,0,0,0,0,0,1,0,1,1,0,0,1,1,1,1,1,0,0,0,0,0,1,1,1,1,0,0,0,0,0,1,1,0,0,14,endmill,fractured,paired_symmetrical,12.0,4,3.65,
-tool098,0,0,0,0,0,1,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,14,endmill,fractured,paired_symmetrical,10.0,4,4.7,
-tool003,1,1,1,1,0,0,0,0,0,1,0,0,0,0,0,0,1,1,1,1,0,1,0,0,0,0,0,0,1,1,0,1,0,1,14,endmill,new,asymmetrical,10.0,4,3.48,Roughing end mill with wavy knuckle profile for chip breaking.
-tool111,0,0,0,0,1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1,1,0,1,1,1,1,1,1,1,0,1,14,endmill,used,symmetrical,14.0,4,0.37,16 mm Weldon shank (14 mm cutting diameter).
-tool025,0,0,0,0,0,1,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,1,1,0,1,1,0,0,1,1,1,1,1,0,13,endmill,fractured,paired_symmetrical,12.0,4,8.65,12 mm shank; very fine edge fracture.
-tool081,0,0,0,0,0,1,0,1,1,0,0,1,0,1,0,1,0,0,0,0,1,1,0,0,1,1,0,0,1,0,1,1,0,0,13,endmill,fractured,paired_symmetrical,8.0,4,6.46,
-tool071,0,1,0,1,1,0,1,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,1,0,1,0,1,1,13,drill,used,symmetrical,2.8,2,1.27,HSS drill.
-tool066,0,0,0,0,1,1,1,1,1,0,1,1,0,0,0,0,0,0,1,0,0,0,1,0,0,1,0,1,0,0,0,1,0,1,13,drill,fractured,symmetrical,5.0,2,3.3,HSS drill.
-tool100,0,0,0,0,1,0,1,0,1,0,1,1,0,0,0,0,0,0,0,0,1,0,1,0,1,1,1,1,0,1,0,1,0,0,13,endmill,fractured,paired_symmetrical,10.0,4,8.08,
-tool083,0,1,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,1,1,1,1,0,0,0,0,1,1,1,0,0,1,1,13,endmill,fractured,asymmetrical,8.0,3,3.28,
-tool005,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,1,1,1,1,1,1,0,1,1,1,0,13,endmill,new,paired_symmetrical,10.0,4,0.47,Corner-radius end mill for 3D free-form surface finishing.
-tool004,1,0,1,0,1,0,1,0,0,0,1,0,1,0,1,0,1,0,0,0,0,1,1,0,0,0,0,0,1,0,1,0,0,1,13,endmill,new,asymmetrical,10.0,3,3.15,Internal coolant channels.
-tool006,0,0,0,0,0,1,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,1,1,0,1,0,0,0,1,1,1,1,1,0,12,endmill,fractured,paired_symmetrical,7.0,4,5.86,Severe corner-radius fracture on Flute 1.
-tool107,0,0,0,0,1,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,1,1,1,1,0,1,0,0,1,1,12,endmill,used,paired_symmetrical,6.0,4,2.24,
-tool067,0,1,0,1,1,1,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,1,11,drill,used,symmetrical,4.2,2,0.57,Solid carbide drill without internal coolant channels.
-tool103,0,0,0,0,0,1,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,1,0,1,0,1,1,0,11,endmill,fractured,asymmetrical,9.0,3,6.43,
-tool109,0,0,1,0,0,1,0,1,0,1,0,0,0,0,0,0,0,1,0,1,1,1,0,0,1,0,0,0,0,0,0,0,1,0,10,endmill,fractured,paired_symmetrical,12.0,4,2.66,
-tool011,0,0,0,0,1,0,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,1,10,endmill,new,paired_symmetrical,4.8,4,1.24,6 mm shank (stepped to 4.8 mm cutting diameter).
-tool061,0,1,0,1,0,1,0,1,1,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,10,chamfer,fractured,symmetrical,6.0,4,3.1,Weldon shank.
-tool099,0,0,0,0,1,0,1,0,0,1,1,0,1,0,1,0,0,1,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,10,endmill,used,asymmetrical,10.0,4,1.99,Roughing profile.
-tool068,0,1,0,1,1,1,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,10,drill,used,symmetrical,3.5,2,2.68,HSS drill.
-tool102,0,0,0,0,1,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,1,0,1,0,0,0,0,10,endmill,fractured,asymmetrical,10.0,3,9.43,
-tool095,0,0,0,0,1,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,0,1,1,1,0,0,0,0,0,0,9,endmill,fractured,asymmetrical,10.0,3,5.77,
-tool015,0,0,0,0,1,1,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,9,endmill,fractured,undetermined,12.0,4,3.46,
-tool026,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,1,0,9,endmill,fractured,asymmetrical,10.0,3,6.26,
-tool105,0,0,0,0,1,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,8,endmill,used,paired_symmetrical,10.0,4,2.38,Used end mill with remaining tool life (distinct from end-of-life worn state).
-tool028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,1,1,1,1,1,8,drill,new,symmetrical,8.5,2,0.59,Internal coolant channels; dual-tone coating.
-tool115,0,0,0,0,1,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,8,endmill,new,symmetrical,7.0,2,0.57,Weldon shank.
-tool010,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,1,0,1,0,7,drill,used,symmetrical,5.5,2,1.31,Internal coolant channels; Weldon shank; minor coating discoloration.
-tool060,0,0,0,0,0,1,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,0,7,chamfer,fractured,symmetrical,6.0,4,3.88,Weldon shank.
-tool065,0,0,0,0,1,1,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,central_drill,fractured,symmetrical,10.0,2,9.52,Rigid spot/centering drill.
-tool106,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,1,1,1,7,endmill,used,paired_symmetrical,10.0,4,0.41,
-tool001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,1,1,1,0,0,0,1,6,endmill,new,paired_symmetrical,10.0,6,0.46,Weldon shank.
-tool036,0,0,0,0,0,1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,1,0,0,6,endmill,fractured,asymmetrical,8.0,3,7.28,
-tool013,0,0,0,0,1,0,1,0,0,0,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,6,endmill,used,paired_symmetrical,10.0,4,1.41,
-tool031,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,1,0,0,0,0,0,0,1,6,endmill,used,asymmetrical,4.0,3,3.12,6 mm shank (stepped to 4 mm cutting diameter).
-tool063,0,0,0,0,0,1,0,1,0,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,6,drill,fractured,symmetrical,8.4,2,4.11,
-tool017,0,0,0,0,0,1,0,1,1,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,6,endmill,fractured,paired_symmetrical,14.0,4,5.47,
-tool059,0,0,0,0,1,0,1,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,6,chamfer,fractured,symmetrical,8.0,4,4.31,Weldon shank.
-tool027,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,0,1,0,0,0,0,0,6,endmill,used,paired_symmetrical,16.0,6,0.42,
-tool058,0,0,0,0,1,0,1,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,chamfer,fractured,symmetrical,10.0,4,6.83,Weldon shank.
-tool002,0,0,0,0,1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,4,drill,new,symmetrical,10.0,2,0.59,Solid carbide drill without internal coolant channels.
-tool007,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,0,4,endmill,new,paired_symmetrical,8.0,4,1.14,
-tool016,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,3,endmill,fractured,symmetrical,2.0,2,16.11,Micro-diameter end mill (2.0 mm); fine tip fracture.
-tool087,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,3,endmill,used,paired_symmetrical,8.0,4,1.53,
-tool062,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,3,drill,fractured,symmetrical,9.0,2,4.36,Solid carbide drill with internal coolant channels.
-tool012,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,2,endmill,new,symmetrical,7.0,2,0.29,Weldon shank.
-tool014,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,2,endmill,fractured,not_applicable,10.0,4,27.95,Head fractured; symmetry cannot be determined.
-tool077,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,2,t_slot,fractured,Unassigned,13.5,6,,"Woodruff keyseat / T-slot cutter (DIN 850, HSS); Weldon shank; one cutting tooth completely missing."
-tool113,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,endmill,new,symmetrical,7.0,2,0.48,Weldon shank.
-tool114,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,endmill,new,symmetrical,7.0,2,0.75,Weldon shank.
-tool112,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,endmill,new,symmetrical,7.0,2,0.29,Weldon shank.
-tool022,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,endmill,fractured,not_applicable,10.0,4,13.27,Face cutting edges fractured; peripheral edges intact (similar to tool101). Head fractured; symmetry cannot be determined.
-tool072,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,drill,fractured,symmetrical,2.8,2,12.92,HSS drill.
+tool_id,exp00_dsi_baseline_csv_max_V2,exp00_dsi_baseline_csv_max_V3,exp01_dsi_refined_masks_b10_V2,exp01_dsi_refined_masks_b10_V3,exp02_sino_2d_periodicity_metadata_free_V2,exp02_sino_2d_periodicity_metadata_free_V3,exp03_sino_2d_periodicity_flute_aware_V2,exp03_sino_2d_periodicity_flute_aware_V3,exp04_sino_pca_ae_normal_only_V2,exp04_sino_pca_ae_normal_only_V3,exp05_sino_pca_plus_periodicity_hybrid_V2,exp05_sino_pca_plus_periodicity_hybrid_V3,exp06_trackE_2d_self_consistency_metadata_free_V2,exp06_trackE_2d_self_consistency_metadata_free_V3,exp07_trackE_2d_self_consistency_flute_aware_V2,exp07_trackE_2d_self_consistency_flute_aware_V3,exp08_trackG_blue_curve_multiscale_dsi_V2,exp08_trackG_blue_curve_multiscale_dsi_V3,exp09_trackG_blue_curve_mod_normalized_V2,exp09_trackG_blue_curve_mod_normalized_V3,exp10_trackG_blue_curve_1d_ae_V2,exp10_trackG_blue_curve_1d_ae_V3,exp11_trackC_sino_wedge_ae_V2,exp11_trackC_sino_wedge_ae_V3,exp12_trackD_patchcore_resnet50_V2,exp12_trackD_patchcore_resnet50_V3,exp13_trackD_patchcore_convnext_V2,exp13_trackD_patchcore_convnext_V3,exp14_trackA_convae256_std_z64_V2,exp14_trackA_convae256_std_z64_V3,exp15_trackA_masked_ae256_bnd_z64_V2,exp15_trackA_masked_ae256_bnd_z64_V3,exp16_trackB_cross_angle_mv256_V2,exp16_trackB_cross_angle_mv256_V3,exp17a_trackG2_aligned_full_dsi_V2,exp17a_trackG2_aligned_full_dsi_V3,exp17b_trackG2_multiband_blend_V2,exp17b_trackG2_multiband_blend_V3,exp17c_trackG2_multiband_max_norm_V2,exp17c_trackG2_multiband_max_norm_V3,exp17d_trackG2_tip_excess_hybrid_V2,exp17d_trackG2_tip_excess_hybrid_V3,error_count,type,condition,symmetrical,diameter_mm,flute_number,max_dsi_pct,notes
+tool092,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,0,1,1,1,1,0,1,1,1,1,1,1,1,1,39,endmill,fractured,paired_symmetrical,12.0,6,1.6,Micro-chipping localized near cutting tip.
+tool034,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,34,endmill,fractured,symmetrical,10.0,2,1.74,
+tool084,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,1,0,1,1,1,1,1,1,0,1,1,0,1,0,1,0,1,33,endmill,fractured,paired_symmetrical,8.0,4,1.8,
+tool009,1,0,1,0,1,1,1,1,1,0,1,1,1,1,1,1,0,1,0,1,1,0,1,0,1,1,0,1,1,1,1,1,1,1,0,1,0,1,0,1,0,1,30,endmill,fractured,paired_symmetrical,10.0,4,3.07,Peripheral and face cutting end mill; Weldon shank.
+tool096,0,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,1,1,0,1,1,0,1,1,1,1,1,1,1,1,0,1,0,1,0,1,0,1,30,endmill,fractured,paired_symmetrical,10.0,4,3.29,Graduated surface color along flutes.
+tool030,1,1,0,1,1,1,1,1,1,0,1,1,1,1,1,1,0,1,0,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,29,endmill,fractured,asymmetrical,10.0,4,2.25,Roughing profile.
+tool073,0,1,1,1,1,0,1,0,1,0,1,0,1,1,1,1,1,1,1,1,0,0,0,1,0,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,25,drill,used,symmetrical,2.8,2,1.08,HSS drill.
+tool089,1,0,1,0,1,1,1,1,0,1,1,1,1,1,1,1,0,0,0,0,1,1,1,1,0,1,1,1,1,1,0,1,1,1,0,0,0,0,0,0,0,0,25,endmill,used,asymmetrical,12.0,5,2.92,
+tool080,0,1,0,1,1,0,1,0,1,1,1,0,1,1,1,1,0,0,0,0,1,1,1,1,1,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,24,endmill,fractured,paired_symmetrical,8.0,4,3.6,
+tool008,1,1,1,1,1,0,1,0,0,0,1,0,1,1,1,1,1,0,1,0,1,0,0,1,0,1,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,24,endmill,new,asymmetrical,4.0,3,4.77,6 mm shank (stepped to 4 mm cutting diameter).
+tool091,0,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,1,0,1,1,0,1,1,0,0,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,23,endmill,fractured,paired_symmetrical,12.0,4,2.62,Very fine edge fracture.
+tool075,1,1,1,1,0,1,0,1,1,1,0,1,1,1,1,1,1,1,1,1,0,0,1,1,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,23,reamer,fractured,symmetrical,8.0,6,1.76,Spiral flute reamer.
+tool097,0,0,0,0,1,1,1,1,1,0,1,1,1,1,1,1,0,0,0,0,1,1,1,0,1,1,1,0,0,1,1,0,0,1,0,0,0,0,1,0,1,0,22,endmill,fractured,paired_symmetrical,10.0,4,2.95,
+tool003,1,1,1,1,0,0,0,0,0,1,0,0,0,0,0,0,1,1,1,1,0,1,0,0,0,0,0,0,1,1,0,1,0,1,1,1,1,1,1,1,1,1,22,endmill,new,asymmetrical,10.0,4,3.48,Roughing end mill with wavy knuckle profile for chip breaking.
+tool068,0,1,0,1,1,1,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,18,drill,used,symmetrical,3.5,2,2.68,HSS drill.
+tool082,0,0,0,0,0,1,0,1,1,1,0,1,0,0,0,0,0,0,0,0,1,1,1,1,1,0,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,18,endmill,fractured,paired_symmetrical,8.0,4,5.81,
+tool004,1,0,1,0,1,0,1,0,0,0,1,0,1,0,1,0,1,0,0,0,0,1,1,0,0,0,0,0,1,0,1,0,0,1,0,1,0,1,0,1,1,1,18,endmill,new,asymmetrical,10.0,3,3.15,Internal coolant channels.
+tool101,0,0,0,0,1,0,1,0,1,0,1,1,1,1,1,1,0,0,0,0,1,0,1,0,1,1,1,1,0,1,0,1,0,1,0,0,0,0,0,0,0,0,18,endmill,fractured,paired_symmetrical,10.0,4,6.52,Very fine fracture along peripheral cutting edges.
+tool104,0,0,0,0,1,0,1,0,1,0,1,0,1,1,1,1,0,0,0,0,1,0,1,1,1,1,1,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,18,endmill,fractured,paired_symmetrical,10.0,4,7.72,
+tool079,0,0,0,0,1,1,1,1,1,0,1,0,1,1,1,1,0,0,0,0,1,1,0,0,1,1,1,1,0,0,1,0,1,0,0,0,0,0,0,0,0,0,18,endmill,fractured,Unassigned,8.0,4,3.68,
+tool032,0,0,0,0,1,1,1,1,1,0,1,1,1,1,1,1,0,0,0,0,1,0,0,0,1,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,17,endmill,fractured,paired_symmetrical,12.0,4,3.48,
+tool037,0,1,0,1,0,1,0,1,1,0,0,1,0,1,0,1,0,0,0,0,0,1,1,0,1,1,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,17,endmill,fractured,paired_symmetrical,4.0,4,3.68,6 mm shank (stepped to 4 mm cutting diameter).
+tool110,0,0,0,0,1,1,1,1,1,0,1,1,0,1,0,1,0,0,0,0,1,0,0,0,1,1,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,16,endmill,fractured,undetermined,12.0,4,5.21,14 mm shank; very fine fracture along cutting edges.
+tool055,0,1,0,1,1,1,1,1,1,0,1,1,1,0,1,1,0,0,0,0,1,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,chamfer,fractured,symmetrical,10.0,4,4.15,
+tool111,0,0,0,0,1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1,1,0,1,1,1,1,1,1,1,0,1,0,0,0,0,1,0,0,0,15,endmill,used,symmetrical,14.0,4,0.37,16 mm Weldon shank (14 mm cutting diameter).
+tool088,0,0,0,0,1,0,1,0,1,0,1,1,1,1,1,1,0,0,0,0,1,1,1,0,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,15,endmill,fractured,paired_symmetrical,11.6,4,3.17,Nominal 12 mm shank; measured 11.6 mm cutting tip diameter.
+tool019,0,1,0,1,1,0,1,0,1,0,1,1,0,0,0,0,0,0,0,0,1,1,1,0,0,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,14,endmill,fractured,asymmetrical,10.0,4,3.25,Roughing profile.
+tool094,0,0,0,0,0,1,0,1,1,0,0,1,1,1,1,1,0,0,0,0,0,1,1,1,1,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,14,endmill,fractured,paired_symmetrical,12.0,4,3.65,
+tool071,0,1,0,1,1,0,1,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,1,0,1,0,1,1,0,0,0,0,0,0,1,0,14,drill,used,symmetrical,2.8,2,1.27,HSS drill.
+tool098,0,0,0,0,0,1,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,14,endmill,fractured,paired_symmetrical,10.0,4,4.7,
+tool081,0,0,0,0,0,1,0,1,1,0,0,1,0,1,0,1,0,0,0,0,1,1,0,0,1,1,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,13,endmill,fractured,paired_symmetrical,8.0,4,6.46,
+tool025,0,0,0,0,0,1,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,1,1,0,1,1,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,13,endmill,fractured,paired_symmetrical,12.0,4,8.65,12 mm shank; very fine edge fracture.
+tool013,0,0,0,0,1,0,1,0,0,0,1,0,0,0,0,0,0,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,13,endmill,used,paired_symmetrical,10.0,4,1.41,
+tool083,0,1,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,1,1,1,1,0,0,0,0,1,1,1,0,0,1,1,0,0,0,0,0,0,0,0,13,endmill,fractured,asymmetrical,8.0,3,3.28,
+tool066,0,0,0,0,1,1,1,1,1,0,1,1,0,0,0,0,0,0,1,0,0,0,1,0,0,1,0,1,0,0,0,1,0,1,0,0,0,0,0,0,0,0,13,drill,fractured,symmetrical,5.0,2,3.3,HSS drill.
+tool100,0,0,0,0,1,0,1,0,1,0,1,1,0,0,0,0,0,0,0,0,1,0,1,0,1,1,1,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,13,endmill,fractured,paired_symmetrical,10.0,4,8.08,
+tool005,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,1,1,1,1,1,1,0,1,1,1,0,0,0,0,0,0,0,0,0,13,endmill,new,paired_symmetrical,10.0,4,0.47,Corner-radius end mill for 3D free-form surface finishing.
+tool006,0,0,0,0,0,1,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,1,1,0,1,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,12,endmill,fractured,paired_symmetrical,7.0,4,5.86,Severe corner-radius fracture on Flute 1.
+tool107,0,0,0,0,1,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,1,1,1,1,0,1,0,0,1,1,0,0,0,0,0,0,0,0,12,endmill,used,paired_symmetrical,6.0,4,2.24,
+tool067,0,1,0,1,1,1,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,11,drill,used,symmetrical,4.2,2,0.57,Solid carbide drill without internal coolant channels.
+tool103,0,0,0,0,0,1,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,1,0,1,0,1,1,0,0,0,0,0,0,0,0,0,11,endmill,fractured,asymmetrical,9.0,3,6.43,
+tool061,0,1,0,1,0,1,0,1,1,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,10,chamfer,fractured,symmetrical,6.0,4,3.1,Weldon shank.
+tool099,0,0,0,0,1,0,1,0,0,1,1,0,1,0,1,0,0,1,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,endmill,used,asymmetrical,10.0,4,1.99,Roughing profile.
+tool102,0,0,0,0,1,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,1,1,1,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,10,endmill,fractured,asymmetrical,10.0,3,9.43,
+tool105,0,0,0,0,1,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,1,0,1,0,10,endmill,used,paired_symmetrical,10.0,4,2.38,Used end mill with remaining tool life (distinct from end-of-life worn state).
+tool109,0,0,1,0,0,1,0,1,0,1,0,0,0,0,0,0,0,1,0,1,1,1,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,10,endmill,fractured,paired_symmetrical,12.0,4,2.66,
+tool011,0,0,0,0,1,0,1,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,1,0,0,0,1,0,0,0,0,0,0,0,0,10,endmill,new,paired_symmetrical,4.8,4,1.24,6 mm shank (stepped to 4.8 mm cutting diameter).
+tool095,0,0,0,0,1,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,endmill,fractured,asymmetrical,10.0,3,5.77,
+tool015,0,0,0,0,1,1,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,endmill,fractured,undetermined,12.0,4,3.46,
+tool026,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,9,endmill,fractured,asymmetrical,10.0,3,6.26,
+tool115,0,0,0,0,1,0,1,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,endmill,new,symmetrical,7.0,2,0.57,Weldon shank.
+tool028,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,8,drill,new,symmetrical,8.5,2,0.59,Internal coolant channels; dual-tone coating.
+tool062,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,1,0,1,0,1,7,drill,fractured,symmetrical,9.0,2,4.36,Solid carbide drill with internal coolant channels.
+tool010,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,1,0,1,0,0,0,0,0,0,0,0,0,7,drill,used,symmetrical,5.5,2,1.31,Internal coolant channels; Weldon shank; minor coating discoloration.
+tool031,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1,1,0,0,0,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,7,endmill,used,asymmetrical,4.0,3,3.12,6 mm shank (stepped to 4 mm cutting diameter).
+tool060,0,0,0,0,0,1,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,0,0,0,0,0,0,0,0,0,7,chamfer,fractured,symmetrical,6.0,4,3.88,Weldon shank.
+tool106,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,1,1,1,1,0,0,0,0,0,0,0,0,7,endmill,used,paired_symmetrical,10.0,4,0.41,
+tool065,0,0,0,0,1,1,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,central_drill,fractured,symmetrical,10.0,2,9.52,Rigid spot/centering drill.
+tool017,0,0,0,0,0,1,0,1,1,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,endmill,fractured,paired_symmetrical,14.0,4,5.47,
+tool001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,1,1,1,0,0,0,1,0,0,0,0,0,0,0,0,6,endmill,new,paired_symmetrical,10.0,6,0.46,Weldon shank.
+tool036,0,0,0,0,0,1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,6,endmill,fractured,asymmetrical,8.0,3,7.28,
+tool059,0,0,0,0,1,0,1,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,chamfer,fractured,symmetrical,8.0,4,4.31,Weldon shank.
+tool027,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1,1,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,6,endmill,used,paired_symmetrical,16.0,6,0.42,
+tool063,0,0,0,0,0,1,0,1,0,1,0,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,drill,fractured,symmetrical,8.4,2,4.11,
+tool058,0,0,0,0,1,0,1,0,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,chamfer,fractured,symmetrical,10.0,4,6.83,Weldon shank.
+tool002,0,0,0,0,1,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,4,drill,new,symmetrical,10.0,2,0.59,Solid carbide drill without internal coolant channels.
+tool007,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,4,endmill,new,paired_symmetrical,8.0,4,1.14,
+tool087,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,3,endmill,used,paired_symmetrical,8.0,4,1.53,
+tool016,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,endmill,fractured,symmetrical,2.0,2,16.11,Micro-diameter end mill (2.0 mm); fine tip fracture.
+tool012,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,endmill,new,symmetrical,7.0,2,0.29,Weldon shank.
+tool014,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,endmill,fractured,not_applicable,10.0,4,27.95,Head fractured; symmetry cannot be determined.
+tool114,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,2,endmill,new,symmetrical,7.0,2,0.75,Weldon shank.
+tool113,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,endmill,new,symmetrical,7.0,2,0.48,Weldon shank.
+tool077,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,t_slot,fractured,Unassigned,13.5,6,,"Woodruff keyseat / T-slot cutter (DIN 850, HSS); Weldon shank; one cutting tooth completely missing."
+tool022,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,endmill,fractured,not_applicable,10.0,4,13.27,Face cutting edges fractured; peripheral edges intact (similar to tool101). Head fractured; symmetry cannot be determined.
+tool112,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,endmill,new,symmetrical,7.0,2,0.29,Weldon shank.
+tool072,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,drill,fractured,symmetrical,2.8,2,12.92,HSS drill.
