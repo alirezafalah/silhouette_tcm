@@ -1,0 +1,6580 @@
+{
+  "exp_name": "exp12_trackD_patchcore_resnet50",
+  "config": {
+    "track": "track_d_patchcore",
+    "exp_name": "exp12_trackD_patchcore_resnet50",
+    "img_size": 256,
+    "base_ch": 32,
+    "latent_dim": 64,
+    "dropout": 0.05,
+    "loss_type": "boundary_bce_dice",
+    "lam": 0.5,
+    "boundary_radius": 5,
+    "boundary_boost": 8.0,
+    "tip_boost": 2.0,
+    "corrupt_p": 0.0,
+    "primary_score": "e_bnd",
+    "offsets": "-15,15,180",
+    "wedge_bins": 15,
+    "backbone": "resnet50",
+    "epochs": 25,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "train_stride": 2,
+    "eval_stride": 6,
+    "hflip": true,
+    "jitter_px": 4,
+    "num_workers": 2,
+    "seed": 42
+  },
+  "primary_recon_latent": {
+    "summary": {
+      "V1_p95": {
+        "all_primary": {
+          "recall": 0.36363636363636365,
+          "fpr": 0.13793103448275862,
+          "specificity": 0.8620689655172413,
+          "balanced_accuracy": 0.6128526645768024,
+          "macro_f1": 0.5340634333665197,
+          "f1_fractured": 0.5063291139240507,
+          "f1_normal": 0.5617977528089887,
+          "accuracy": 0.5357142857142857,
+          "tp": 20,
+          "fn": 35,
+          "tn": 25,
+          "fp": 4,
+          "n_pos": 55,
+          "n_neg": 29,
+          "roc_auc": 0.7021943573667712,
+          "pr_auc": 0.8577412389075911,
+          "bootstrap_95ci": {
+            "balanced_accuracy": [
+              0.5194688109161794,
+              0.6996608809933833
+            ],
+            "macro_f1": [
+              0.4256410256410257,
+              0.639588100686499
+            ],
+            "recall": [
+              0.2413793103448276,
+              0.5
+            ],
+            "fpr": [
+              0.03125,
+              0.28003124999999984
+            ],
+            "roc_auc": [
+              0.590467248123005,
+              0.8043518518518518
+            ],
+            "pr_auc": [
+              0.7761262233364284,
+              0.9218493972917899
+            ]
+          },
+          "fold_bal_acc_mean": 0.615151515151515,
+          "fold_bal_acc_std": 0.02461829819586653,
+          "fold_macro_f1_mean": 0.5178041256988626,
+          "fold_macro_f1_std": 0.08291899422857454
+        },
+        "geometry_matched": {
+          "recall": 0.2608695652173913,
+          "fpr": 0.13793103448275862,
+          "specificity": 0.8620689655172413,
+          "balanced_accuracy": 0.5614692653673163,
+          "macro_f1": 0.4776392961876832,
+          "f1_fractured": 0.3870967741935483,
+          "f1_normal": 0.5681818181818181,
+          "accuracy": 0.49333333333333335,
+          "tp": 12,
+          "fn": 34,
+          "tn": 25,
+          "fp": 4,
+          "n_pos": 46,
+          "n_neg": 29,
+          "roc_auc": 0.6499250374812594,
+          "pr_auc": 0.8033643100350708,
+          "bootstrap_95ci": {
+            "balanced_accuracy": [
+              0.4702183218503161,
+              0.6542525930912094
+            ],
+            "macro_f1": [
+              0.36111111111111116,
+              0.5897282159178114
+            ],
+            "recall": [
+              0.13458333333333333,
+              0.3958333333333333
+            ],
+            "fpr": [
+              0.030303030303030304,
+              0.27596551724137874
+            ],
+            "roc_auc": [
+              0.5166882809861534,
+              0.7718824964131994
+            ],
+            "pr_auc": [
+              0.6870909263654318,
+              0.8936313200511445
+            ]
+          }
+        },
+        "supplementary": {
+          "worn": {
+            "n_tools": 5,
+            "mean_flagged_rate": 0.64,
+            "per_tool": {
+              "tool033": {
+                "type": "endmill",
+                "condition": "worn",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.14998052060604095
+              },
+              "tool035": {
+                "type": "endmill",
+                "condition": "worn",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.08609154045581817
+              },
+              "tool056": {
+                "type": "chamfer",
+                "condition": "worn",
+                "flagged_folds": 3,
+                "total_folds": 5,
+                "mean_score": 0.08673567175865174
+              },
+              "tool057": {
+                "type": "chamfer",
+                "condition": "worn",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.09628664255142212
+              },
+              "tool076": {
+                "type": "reamer",
+                "condition": "worn",
+                "flagged_folds": 0,
+                "total_folds": 5,
+                "mean_score": 0.06404920816421508
+              }
+            }
+          },
+          "deposit": {
+            "n_tools": 3,
+            "mean_flagged_rate": 0.4666666666666666,
+            "per_tool": {
+              "tool023": {
+                "type": "endmill",
+                "condition": "deposit",
+                "flagged_folds": 1,
+                "total_folds": 5,
+                "mean_score": 0.06774175763130189
+              },
+              "tool024": {
+                "type": "endmill",
+                "condition": "deposit",
+                "flagged_folds": 3,
+                "total_folds": 5,
+                "mean_score": 0.0759996235370636
+              },
+              "tool069": {
+                "type": "drill",
+                "condition": "deposit",
+                "flagged_folds": 3,
+                "total_folds": 5,
+                "mean_score": 0.08907275795936584
+              }
+            }
+          },
+          "excluded_artifacts": {
+            "n_tools": 4,
+            "mean_flagged_rate": 0.0,
+            "per_tool": {
+              "tool085": {
+                "type": "endmill",
+                "condition": "used",
+                "flagged_folds": 0,
+                "total_folds": 5,
+                "mean_score": 0.05041909039020538
+              },
+              "tool086": {
+                "type": "endmill",
+                "condition": "used",
+                "flagged_folds": 0,
+                "total_folds": 5,
+                "mean_score": 0.04964509546756744
+              },
+              "tool090": {
+                "type": "endmill",
+                "condition": "used",
+                "flagged_folds": 0,
+                "total_folds": 5,
+                "mean_score": 0.05642175316810607
+              },
+              "tool093": {
+                "type": "endmill",
+                "condition": "used",
+                "flagged_folds": 0,
+                "total_folds": 5,
+                "mean_score": 0.04729669630527496
+              }
+            }
+          },
+          "excluded_taper_normal": {
+            "n_tools": 6,
+            "mean_flagged_rate": 1.0,
+            "per_tool": {
+              "tool041": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.10895054936408996
+              },
+              "tool042": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.14114826083183288
+              },
+              "tool044": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.15528274774551393
+              },
+              "tool045": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.15650197267532348
+              },
+              "tool046": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.10909553170204163
+              },
+              "tool078": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.14150961637496948
+              }
+            }
+          },
+          "excluded_taper_fractured": {
+            "n_tools": 11,
+            "mean_flagged_rate": 0.9818181818181819,
+            "per_tool": {
+              "tool038": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.13471136689186097
+              },
+              "tool040": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.10136870741844177
+              },
+              "tool047": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.14459001421928405
+              },
+              "tool048": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.12700186371803285
+              },
+              "tool049": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.13850461840629577
+              },
+              "tool050": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.13816174268722534
+              },
+              "tool051": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.12854612469673157
+              },
+              "tool052": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.10820302367210388
+              },
+              "tool053": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.15921033561229705
+              },
+              "tool054": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.13143912553787232
+              },
+              "tool108": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.11646425068378448
+              }
+            }
+          },
+          "excluded_taper_other": {
+            "n_tools": 2,
+            "mean_flagged_rate": 1.0,
+            "per_tool": {
+              "tool039": {
+                "type": "taper",
+                "condition": "deposit",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.11856189966201783
+              },
+              "tool043": {
+                "type": "taper",
+                "condition": "worn",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.11852471232414245
+              }
+            }
+          }
+        }
+      },
+      "V1_p99": {
+        "all_primary": {
+          "recall": 0.36363636363636365,
+          "fpr": 0.13793103448275862,
+          "specificity": 0.8620689655172413,
+          "balanced_accuracy": 0.6128526645768024,
+          "macro_f1": 0.5340634333665197,
+          "f1_fractured": 0.5063291139240507,
+          "f1_normal": 0.5617977528089887,
+          "accuracy": 0.5357142857142857,
+          "tp": 20,
+          "fn": 35,
+          "tn": 25,
+          "fp": 4,
+          "n_pos": 55,
+          "n_neg": 29,
+          "roc_auc": 0.7021943573667712,
+          "pr_auc": 0.8577412389075911,
+          "bootstrap_95ci": {
+            "balanced_accuracy": [
+              0.5194688109161794,
+              0.6996608809933833
+            ],
+            "macro_f1": [
+              0.4256410256410257,
+              0.639588100686499
+            ],
+            "recall": [
+              0.2413793103448276,
+              0.5
+            ],
+            "fpr": [
+              0.03125,
+              0.28003124999999984
+            ],
+            "roc_auc": [
+              0.590467248123005,
+              0.8043518518518518
+            ],
+            "pr_auc": [
+              0.7761262233364284,
+              0.9218493972917899
+            ]
+          },
+          "fold_bal_acc_mean": 0.615151515151515,
+          "fold_bal_acc_std": 0.02461829819586653,
+          "fold_macro_f1_mean": 0.5178041256988626,
+          "fold_macro_f1_std": 0.08291899422857454
+        },
+        "geometry_matched": {
+          "recall": 0.2608695652173913,
+          "fpr": 0.13793103448275862,
+          "specificity": 0.8620689655172413,
+          "balanced_accuracy": 0.5614692653673163,
+          "macro_f1": 0.4776392961876832,
+          "f1_fractured": 0.3870967741935483,
+          "f1_normal": 0.5681818181818181,
+          "accuracy": 0.49333333333333335,
+          "tp": 12,
+          "fn": 34,
+          "tn": 25,
+          "fp": 4,
+          "n_pos": 46,
+          "n_neg": 29,
+          "roc_auc": 0.6499250374812594,
+          "pr_auc": 0.8033643100350708,
+          "bootstrap_95ci": {
+            "balanced_accuracy": [
+              0.4702183218503161,
+              0.6542525930912094
+            ],
+            "macro_f1": [
+              0.36111111111111116,
+              0.5897282159178114
+            ],
+            "recall": [
+              0.13458333333333333,
+              0.3958333333333333
+            ],
+            "fpr": [
+              0.030303030303030304,
+              0.27596551724137874
+            ],
+            "roc_auc": [
+              0.5166882809861534,
+              0.7718824964131994
+            ],
+            "pr_auc": [
+              0.6870909263654318,
+              0.8936313200511445
+            ]
+          }
+        },
+        "supplementary": {
+          "worn": {
+            "n_tools": 5,
+            "mean_flagged_rate": 0.64,
+            "per_tool": {
+              "tool033": {
+                "type": "endmill",
+                "condition": "worn",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.14998052060604095
+              },
+              "tool035": {
+                "type": "endmill",
+                "condition": "worn",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.08609154045581817
+              },
+              "tool056": {
+                "type": "chamfer",
+                "condition": "worn",
+                "flagged_folds": 3,
+                "total_folds": 5,
+                "mean_score": 0.08673567175865174
+              },
+              "tool057": {
+                "type": "chamfer",
+                "condition": "worn",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.09628664255142212
+              },
+              "tool076": {
+                "type": "reamer",
+                "condition": "worn",
+                "flagged_folds": 0,
+                "total_folds": 5,
+                "mean_score": 0.06404920816421508
+              }
+            }
+          },
+          "deposit": {
+            "n_tools": 3,
+            "mean_flagged_rate": 0.4000000000000001,
+            "per_tool": {
+              "tool023": {
+                "type": "endmill",
+                "condition": "deposit",
+                "flagged_folds": 1,
+                "total_folds": 5,
+                "mean_score": 0.06774175763130189
+              },
+              "tool024": {
+                "type": "endmill",
+                "condition": "deposit",
+                "flagged_folds": 2,
+                "total_folds": 5,
+                "mean_score": 0.0759996235370636
+              },
+              "tool069": {
+                "type": "drill",
+                "condition": "deposit",
+                "flagged_folds": 3,
+                "total_folds": 5,
+                "mean_score": 0.08907275795936584
+              }
+            }
+          },
+          "excluded_artifacts": {
+            "n_tools": 4,
+            "mean_flagged_rate": 0.0,
+            "per_tool": {
+              "tool085": {
+                "type": "endmill",
+                "condition": "used",
+                "flagged_folds": 0,
+                "total_folds": 5,
+                "mean_score": 0.05041909039020538
+              },
+              "tool086": {
+                "type": "endmill",
+                "condition": "used",
+                "flagged_folds": 0,
+                "total_folds": 5,
+                "mean_score": 0.04964509546756744
+              },
+              "tool090": {
+                "type": "endmill",
+                "condition": "used",
+                "flagged_folds": 0,
+                "total_folds": 5,
+                "mean_score": 0.05642175316810607
+              },
+              "tool093": {
+                "type": "endmill",
+                "condition": "used",
+                "flagged_folds": 0,
+                "total_folds": 5,
+                "mean_score": 0.04729669630527496
+              }
+            }
+          },
+          "excluded_taper_normal": {
+            "n_tools": 6,
+            "mean_flagged_rate": 1.0,
+            "per_tool": {
+              "tool041": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.10895054936408996
+              },
+              "tool042": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.14114826083183288
+              },
+              "tool044": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.15528274774551393
+              },
+              "tool045": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.15650197267532348
+              },
+              "tool046": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.10909553170204163
+              },
+              "tool078": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.14150961637496948
+              }
+            }
+          },
+          "excluded_taper_fractured": {
+            "n_tools": 11,
+            "mean_flagged_rate": 0.9454545454545454,
+            "per_tool": {
+              "tool038": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.13471136689186097
+              },
+              "tool040": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.10136870741844177
+              },
+              "tool047": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.14459001421928405
+              },
+              "tool048": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.12700186371803285
+              },
+              "tool049": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.13850461840629577
+              },
+              "tool050": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.13816174268722534
+              },
+              "tool051": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.12854612469673157
+              },
+              "tool052": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.10820302367210388
+              },
+              "tool053": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.15921033561229705
+              },
+              "tool054": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.13143912553787232
+              },
+              "tool108": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.11646425068378448
+              }
+            }
+          },
+          "excluded_taper_other": {
+            "n_tools": 2,
+            "mean_flagged_rate": 1.0,
+            "per_tool": {
+              "tool039": {
+                "type": "taper",
+                "condition": "deposit",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.11856189966201783
+              },
+              "tool043": {
+                "type": "taper",
+                "condition": "worn",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.11852471232414245
+              }
+            }
+          }
+        }
+      },
+      "V2": {
+        "all_primary": {
+          "recall": 0.5272727272727272,
+          "fpr": 0.13793103448275862,
+          "specificity": 0.8620689655172413,
+          "balanced_accuracy": 0.6946708463949842,
+          "macro_f1": 0.6420454545454546,
+          "f1_fractured": 0.6590909090909091,
+          "f1_normal": 0.625,
+          "accuracy": 0.6428571428571429,
+          "tp": 29,
+          "fn": 26,
+          "tn": 25,
+          "fp": 4,
+          "n_pos": 55,
+          "n_neg": 29,
+          "roc_auc": 0.7021943573667712,
+          "pr_auc": 0.8577412389075911,
+          "bootstrap_95ci": {
+            "balanced_accuracy": [
+              0.602102440867211,
+              0.7865734649122805
+            ],
+            "macro_f1": [
+              0.5351213282247764,
+              0.7418179752079156
+            ],
+            "recall": [
+              0.39655172413793105,
+              0.6610169491525424
+            ],
+            "fpr": [
+              0.03225806451612903,
+              0.27586206896551724
+            ],
+            "roc_auc": [
+              0.590467248123005,
+              0.8043518518518518
+            ],
+            "pr_auc": [
+              0.7761262233364284,
+              0.9218493972917899
+            ]
+          },
+          "fold_bal_acc_mean": 0.6936363636363636,
+          "fold_bal_acc_std": 0.08978292359944781,
+          "fold_macro_f1_mean": 0.6365350877192982,
+          "fold_macro_f1_std": 0.10228238829575675
+        },
+        "geometry_matched": {
+          "recall": 0.43478260869565216,
+          "fpr": 0.13793103448275862,
+          "specificity": 0.8620689655172413,
+          "balanced_accuracy": 0.6484257871064467,
+          "macro_f1": 0.5982142857142857,
+          "f1_fractured": 0.5714285714285714,
+          "f1_normal": 0.625,
+          "accuracy": 0.6,
+          "tp": 20,
+          "fn": 26,
+          "tn": 25,
+          "fp": 4,
+          "n_pos": 46,
+          "n_neg": 29,
+          "roc_auc": 0.6499250374812594,
+          "pr_auc": 0.8033643100350708,
+          "bootstrap_95ci": {
+            "balanced_accuracy": [
+              0.5441171240900343,
+              0.7465334145021644
+            ],
+            "macro_f1": [
+              0.47665056360708535,
+              0.706614509246088
+            ],
+            "recall": [
+              0.28888888888888886,
+              0.5854056203605512
+            ],
+            "fpr": [
+              0.03125,
+              0.2813616071428565
+            ],
+            "roc_auc": [
+              0.5166882809861534,
+              0.7718824964131994
+            ],
+            "pr_auc": [
+              0.6870909263654318,
+              0.8936313200511445
+            ]
+          }
+        },
+        "supplementary": {
+          "worn": {
+            "n_tools": 5,
+            "mean_flagged_rate": 0.8,
+            "per_tool": {
+              "tool033": {
+                "type": "endmill",
+                "condition": "worn",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.14998052060604095
+              },
+              "tool035": {
+                "type": "endmill",
+                "condition": "worn",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.08609154045581817
+              },
+              "tool056": {
+                "type": "chamfer",
+                "condition": "worn",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.08673567175865174
+              },
+              "tool057": {
+                "type": "chamfer",
+                "condition": "worn",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.09628664255142212
+              },
+              "tool076": {
+                "type": "reamer",
+                "condition": "worn",
+                "flagged_folds": 0,
+                "total_folds": 5,
+                "mean_score": 0.06404920816421508
+              }
+            }
+          },
+          "deposit": {
+            "n_tools": 3,
+            "mean_flagged_rate": 0.6666666666666666,
+            "per_tool": {
+              "tool023": {
+                "type": "endmill",
+                "condition": "deposit",
+                "flagged_folds": 2,
+                "total_folds": 5,
+                "mean_score": 0.06774175763130189
+              },
+              "tool024": {
+                "type": "endmill",
+                "condition": "deposit",
+                "flagged_folds": 3,
+                "total_folds": 5,
+                "mean_score": 0.0759996235370636
+              },
+              "tool069": {
+                "type": "drill",
+                "condition": "deposit",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.08907275795936584
+              }
+            }
+          },
+          "excluded_artifacts": {
+            "n_tools": 4,
+            "mean_flagged_rate": 0.0,
+            "per_tool": {
+              "tool085": {
+                "type": "endmill",
+                "condition": "used",
+                "flagged_folds": 0,
+                "total_folds": 5,
+                "mean_score": 0.05041909039020538
+              },
+              "tool086": {
+                "type": "endmill",
+                "condition": "used",
+                "flagged_folds": 0,
+                "total_folds": 5,
+                "mean_score": 0.04964509546756744
+              },
+              "tool090": {
+                "type": "endmill",
+                "condition": "used",
+                "flagged_folds": 0,
+                "total_folds": 5,
+                "mean_score": 0.05642175316810607
+              },
+              "tool093": {
+                "type": "endmill",
+                "condition": "used",
+                "flagged_folds": 0,
+                "total_folds": 5,
+                "mean_score": 0.04729669630527496
+              }
+            }
+          },
+          "excluded_taper_normal": {
+            "n_tools": 6,
+            "mean_flagged_rate": 1.0,
+            "per_tool": {
+              "tool041": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.10895054936408996
+              },
+              "tool042": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.14114826083183288
+              },
+              "tool044": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.15528274774551393
+              },
+              "tool045": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.15650197267532348
+              },
+              "tool046": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.10909553170204163
+              },
+              "tool078": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.14150961637496948
+              }
+            }
+          },
+          "excluded_taper_fractured": {
+            "n_tools": 11,
+            "mean_flagged_rate": 1.0,
+            "per_tool": {
+              "tool038": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.13471136689186097
+              },
+              "tool040": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.10136870741844177
+              },
+              "tool047": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.14459001421928405
+              },
+              "tool048": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.12700186371803285
+              },
+              "tool049": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.13850461840629577
+              },
+              "tool050": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.13816174268722534
+              },
+              "tool051": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.12854612469673157
+              },
+              "tool052": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.10820302367210388
+              },
+              "tool053": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.15921033561229705
+              },
+              "tool054": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.13143912553787232
+              },
+              "tool108": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.11646425068378448
+              }
+            }
+          },
+          "excluded_taper_other": {
+            "n_tools": 2,
+            "mean_flagged_rate": 1.0,
+            "per_tool": {
+              "tool039": {
+                "type": "taper",
+                "condition": "deposit",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.11856189966201783
+              },
+              "tool043": {
+                "type": "taper",
+                "condition": "worn",
+                "flagged_folds": 5,
+                "total_folds": 5,
+                "mean_score": 0.11852471232414245
+              }
+            }
+          }
+        }
+      },
+      "V3": {
+        "all_primary": {
+          "recall": 0.509090909090909,
+          "fpr": 0.3448275862068966,
+          "specificity": 0.6551724137931034,
+          "balanced_accuracy": 0.5821316614420062,
+          "macro_f1": 0.5544086021505376,
+          "f1_fractured": 0.6021505376344085,
+          "f1_normal": 0.5066666666666666,
+          "accuracy": 0.5595238095238095,
+          "tp": 28,
+          "fn": 27,
+          "tn": 19,
+          "fp": 10,
+          "n_pos": 55,
+          "n_neg": 29,
+          "roc_auc": 0.6551724137931034,
+          "pr_auc": 0.7860508169738789,
+          "bootstrap_95ci": {
+            "balanced_accuracy": [
+              0.4721875,
+              0.6875133547008546
+            ],
+            "macro_f1": [
+              0.44470645845313395,
+              0.654330787201092
+            ],
+            "recall": [
+              0.3749470338983051,
+              0.6428571428571429
+            ],
+            "fpr": [
+              0.1724137931034483,
+              0.529457720588235
+            ],
+            "roc_auc": [
+              0.5311529340053681,
+              0.7760454602413088
+            ],
+            "pr_auc": [
+              0.6704595123767503,
+              0.8971332502482507
+            ]
+          },
+          "fold_bal_acc_mean": 0.5845454545454546,
+          "fold_bal_acc_std": 0.16631201937009996,
+          "fold_macro_f1_mean": 0.5428241040005746,
+          "fold_macro_f1_std": 0.17478387611576843
+        },
+        "geometry_matched": {
+          "recall": 0.45652173913043476,
+          "fpr": 0.3448275862068966,
+          "specificity": 0.6551724137931034,
+          "balanced_accuracy": 0.5558470764617691,
+          "macro_f1": 0.5330012453300124,
+          "f1_fractured": 0.5454545454545454,
+          "f1_normal": 0.5205479452054794,
+          "accuracy": 0.5333333333333333,
+          "tp": 21,
+          "fn": 25,
+          "tn": 19,
+          "fp": 10,
+          "n_pos": 46,
+          "n_neg": 29,
+          "roc_auc": 0.6379310344827587,
+          "pr_auc": 0.744681893885233,
+          "bootstrap_95ci": {
+            "balanced_accuracy": [
+              0.4415577114040382,
+              0.6664222873900294
+            ],
+            "macro_f1": [
+              0.420068333033627,
+              0.6397438178260095
+            ],
+            "recall": [
+              0.3124652777777778,
+              0.6
+            ],
+            "fpr": [
+              0.18181818181818182,
+              0.5278186274509802
+            ],
+            "roc_auc": [
+              0.5049666400796757,
+              0.761396065518406
+            ],
+            "pr_auc": [
+              0.6127596714591169,
+              0.86803522091453
+            ]
+          }
+        },
+        "supplementary": {
+          "worn": {
+            "n_tools": 5,
+            "mean_flagged_rate": 0.72,
+            "per_tool": {
+              "tool033": {
+                "type": "endmill",
+                "condition": "worn",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.7947436773508028
+              },
+              "tool035": {
+                "type": "endmill",
+                "condition": "worn",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.7247342720989256
+              },
+              "tool056": {
+                "type": "chamfer",
+                "condition": "worn",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.6786128622477673
+              },
+              "tool057": {
+                "type": "chamfer",
+                "condition": "worn",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.7057285298801469
+              },
+              "tool076": {
+                "type": "reamer",
+                "condition": "worn",
+                "flagged_folds": 2,
+                "total_folds": 5,
+                "mean_score": 0.6046343084459933
+              }
+            }
+          },
+          "deposit": {
+            "n_tools": 3,
+            "mean_flagged_rate": 0.6666666666666666,
+            "per_tool": {
+              "tool023": {
+                "type": "endmill",
+                "condition": "deposit",
+                "flagged_folds": 3,
+                "total_folds": 5,
+                "mean_score": 0.528888701620639
+              },
+              "tool024": {
+                "type": "endmill",
+                "condition": "deposit",
+                "flagged_folds": 3,
+                "total_folds": 5,
+                "mean_score": 0.5663505422975939
+              },
+              "tool069": {
+                "type": "drill",
+                "condition": "deposit",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.5611147194442241
+              }
+            }
+          },
+          "excluded_artifacts": {
+            "n_tools": 4,
+            "mean_flagged_rate": 0.35,
+            "per_tool": {
+              "tool085": {
+                "type": "endmill",
+                "condition": "used",
+                "flagged_folds": 1,
+                "total_folds": 5,
+                "mean_score": 0.4996798134483959
+              },
+              "tool086": {
+                "type": "endmill",
+                "condition": "used",
+                "flagged_folds": 1,
+                "total_folds": 5,
+                "mean_score": 0.5160810192411168
+              },
+              "tool090": {
+                "type": "endmill",
+                "condition": "used",
+                "flagged_folds": 2,
+                "total_folds": 5,
+                "mean_score": 0.5348458435664388
+              },
+              "tool093": {
+                "type": "endmill",
+                "condition": "used",
+                "flagged_folds": 3,
+                "total_folds": 5,
+                "mean_score": 0.5356289448371865
+              }
+            }
+          },
+          "excluded_taper_normal": {
+            "n_tools": 6,
+            "mean_flagged_rate": 0.7999999999999999,
+            "per_tool": {
+              "tool041": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.7325987539982493
+              },
+              "tool042": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.7530970842382116
+              },
+              "tool044": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.7657620911956288
+              },
+              "tool045": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.7696099774526182
+              },
+              "tool046": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.7475807009902097
+              },
+              "tool078": {
+                "type": "taper",
+                "condition": "used",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.7611559068150988
+              }
+            }
+          },
+          "excluded_taper_fractured": {
+            "n_tools": 11,
+            "mean_flagged_rate": 0.8,
+            "per_tool": {
+              "tool038": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.754545082592988
+              },
+              "tool040": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.7254968820123121
+              },
+              "tool047": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.7753862041619535
+              },
+              "tool048": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.7712783145285821
+              },
+              "tool049": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.7887021477518834
+              },
+              "tool050": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.7582497305490489
+              },
+              "tool051": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.7573663497738715
+              },
+              "tool052": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.7135370416723499
+              },
+              "tool053": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.7613549523595349
+              },
+              "tool054": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.7431589456270382
+              },
+              "tool108": {
+                "type": "taper",
+                "condition": "fractured",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.736833181739313
+              }
+            }
+          },
+          "excluded_taper_other": {
+            "n_tools": 2,
+            "mean_flagged_rate": 0.8,
+            "per_tool": {
+              "tool039": {
+                "type": "taper",
+                "condition": "deposit",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.7586673701092372
+              },
+              "tool043": {
+                "type": "taper",
+                "condition": "worn",
+                "flagged_folds": 4,
+                "total_folds": 5,
+                "mean_score": 0.7204988232092149
+              }
+            }
+          }
+        }
+      }
+    },
+    "folds": [
+      {
+        "fold": 0,
+        "thresholds": {
+          "V1_p95": 0.06285699680447578,
+          "V1_p99": 0.06287161841988563,
+          "V2": 0.06301120817661285,
+          "V3": 0.4892659294559636,
+          "V3_C": 0.01
+        },
+        "metrics": {
+          "V1_p95": {
+            "recall": 0.6363636363636364,
+            "fpr": 0.3333333333333333,
+            "specificity": 0.6666666666666666,
+            "balanced_accuracy": 0.6515151515151515,
+            "macro_f1": 0.6357142857142858,
+            "f1_fractured": 0.7000000000000001,
+            "f1_normal": 0.5714285714285715,
+            "accuracy": 0.6470588235294118,
+            "tp": 7,
+            "fn": 4,
+            "tn": 4,
+            "fp": 2,
+            "n_pos": 11,
+            "n_neg": 6,
+            "roc_auc": 0.7272727272727273,
+            "pr_auc": 0.854750678614315
+          },
+          "V1_p99": {
+            "recall": 0.6363636363636364,
+            "fpr": 0.3333333333333333,
+            "specificity": 0.6666666666666666,
+            "balanced_accuracy": 0.6515151515151515,
+            "macro_f1": 0.6357142857142858,
+            "f1_fractured": 0.7000000000000001,
+            "f1_normal": 0.5714285714285715,
+            "accuracy": 0.6470588235294118,
+            "tp": 7,
+            "fn": 4,
+            "tn": 4,
+            "fp": 2,
+            "n_pos": 11,
+            "n_neg": 6,
+            "roc_auc": 0.7272727272727273,
+            "pr_auc": 0.854750678614315
+          },
+          "V2": {
+            "recall": 0.5454545454545454,
+            "fpr": 0.3333333333333333,
+            "specificity": 0.6666666666666666,
+            "balanced_accuracy": 0.606060606060606,
+            "macro_f1": 0.5824561403508772,
+            "f1_fractured": 0.631578947368421,
+            "f1_normal": 0.5333333333333333,
+            "accuracy": 0.5882352941176471,
+            "tp": 6,
+            "fn": 5,
+            "tn": 4,
+            "fp": 2,
+            "n_pos": 11,
+            "n_neg": 6,
+            "roc_auc": 0.7272727272727273,
+            "pr_auc": 0.854750678614315
+          },
+          "V3": {
+            "recall": 0.7272727272727273,
+            "fpr": 0.3333333333333333,
+            "specificity": 0.6666666666666666,
+            "balanced_accuracy": 0.696969696969697,
+            "macro_f1": 0.6886446886446886,
+            "f1_fractured": 0.761904761904762,
+            "f1_normal": 0.6153846153846153,
+            "accuracy": 0.7058823529411765,
+            "tp": 8,
+            "fn": 3,
+            "tn": 4,
+            "fp": 2,
+            "n_pos": 11,
+            "n_neg": 6,
+            "roc_auc": 0.7575757575757576,
+            "pr_auc": 0.876513764013764
+          }
+        }
+      },
+      {
+        "fold": 1,
+        "thresholds": {
+          "V1_p95": 0.06759387776255607,
+          "V1_p99": 0.06896492347121239,
+          "V2": 0.06985285878181458,
+          "V3": 0.5331321578702501,
+          "V3_C": 0.05
+        },
+        "metrics": {
+          "V1_p95": {
+            "recall": 0.5454545454545454,
+            "fpr": 0.3333333333333333,
+            "specificity": 0.6666666666666666,
+            "balanced_accuracy": 0.606060606060606,
+            "macro_f1": 0.5824561403508772,
+            "f1_fractured": 0.631578947368421,
+            "f1_normal": 0.5333333333333333,
+            "accuracy": 0.5882352941176471,
+            "tp": 6,
+            "fn": 5,
+            "tn": 4,
+            "fp": 2,
+            "n_pos": 11,
+            "n_neg": 6,
+            "roc_auc": 0.7121212121212122,
+            "pr_auc": 0.8712555418437773
+          },
+          "V1_p99": {
+            "recall": 0.5454545454545454,
+            "fpr": 0.3333333333333333,
+            "specificity": 0.6666666666666666,
+            "balanced_accuracy": 0.606060606060606,
+            "macro_f1": 0.5824561403508772,
+            "f1_fractured": 0.631578947368421,
+            "f1_normal": 0.5333333333333333,
+            "accuracy": 0.5882352941176471,
+            "tp": 6,
+            "fn": 5,
+            "tn": 4,
+            "fp": 2,
+            "n_pos": 11,
+            "n_neg": 6,
+            "roc_auc": 0.7121212121212122,
+            "pr_auc": 0.8712555418437773
+          },
+          "V2": {
+            "recall": 0.5454545454545454,
+            "fpr": 0.16666666666666666,
+            "specificity": 0.8333333333333334,
+            "balanced_accuracy": 0.6893939393939394,
+            "macro_f1": 0.6458333333333333,
+            "f1_fractured": 0.6666666666666665,
+            "f1_normal": 0.625,
+            "accuracy": 0.6470588235294118,
+            "tp": 6,
+            "fn": 5,
+            "tn": 5,
+            "fp": 1,
+            "n_pos": 11,
+            "n_neg": 6,
+            "roc_auc": 0.7121212121212122,
+            "pr_auc": 0.8712555418437773
+          },
+          "V3": {
+            "recall": 0.7272727272727273,
+            "fpr": 0.16666666666666666,
+            "specificity": 0.8333333333333334,
+            "balanced_accuracy": 0.7803030303030303,
+            "macro_f1": 0.7571428571428571,
+            "f1_fractured": 0.7999999999999999,
+            "f1_normal": 0.7142857142857143,
+            "accuracy": 0.7647058823529411,
+            "tp": 8,
+            "fn": 3,
+            "tn": 5,
+            "fp": 1,
+            "n_pos": 11,
+            "n_neg": 6,
+            "roc_auc": 0.8181818181818182,
+            "pr_auc": 0.9285204991087344
+          }
+        }
+      },
+      {
+        "fold": 2,
+        "thresholds": {
+          "V1_p95": 0.07676274329423904,
+          "V1_p99": 0.07873944193124771,
+          "V2": 0.07946029305458069,
+          "V3": 0.5140500099754926,
+          "V3_C": 0.01
+        },
+        "metrics": {
+          "V1_p95": {
+            "recall": 0.2727272727272727,
+            "fpr": 0.0,
+            "specificity": 1.0,
+            "balanced_accuracy": 0.6363636363636364,
+            "macro_f1": 0.5142857142857142,
+            "f1_fractured": 0.42857142857142855,
+            "f1_normal": 0.6,
+            "accuracy": 0.5294117647058824,
+            "tp": 3,
+            "fn": 8,
+            "tn": 6,
+            "fp": 0,
+            "n_pos": 11,
+            "n_neg": 6,
+            "roc_auc": 0.5606060606060606,
+            "pr_auc": 0.8049191005073357
+          },
+          "V1_p99": {
+            "recall": 0.2727272727272727,
+            "fpr": 0.0,
+            "specificity": 1.0,
+            "balanced_accuracy": 0.6363636363636364,
+            "macro_f1": 0.5142857142857142,
+            "f1_fractured": 0.42857142857142855,
+            "f1_normal": 0.6,
+            "accuracy": 0.5294117647058824,
+            "tp": 3,
+            "fn": 8,
+            "tn": 6,
+            "fp": 0,
+            "n_pos": 11,
+            "n_neg": 6,
+            "roc_auc": 0.5606060606060606,
+            "pr_auc": 0.8049191005073357
+          },
+          "V2": {
+            "recall": 0.2727272727272727,
+            "fpr": 0.0,
+            "specificity": 1.0,
+            "balanced_accuracy": 0.6363636363636364,
+            "macro_f1": 0.5142857142857142,
+            "f1_fractured": 0.42857142857142855,
+            "f1_normal": 0.6,
+            "accuracy": 0.5294117647058824,
+            "tp": 3,
+            "fn": 8,
+            "tn": 6,
+            "fp": 0,
+            "n_pos": 11,
+            "n_neg": 6,
+            "roc_auc": 0.5606060606060606,
+            "pr_auc": 0.8049191005073357
+          },
+          "V3": {
+            "recall": 0.45454545454545453,
+            "fpr": 0.16666666666666666,
+            "specificity": 0.8333333333333334,
+            "balanced_accuracy": 0.6439393939393939,
+            "macro_f1": 0.5882352941176471,
+            "f1_fractured": 0.5882352941176471,
+            "f1_normal": 0.5882352941176471,
+            "accuracy": 0.5882352941176471,
+            "tp": 5,
+            "fn": 6,
+            "tn": 5,
+            "fp": 1,
+            "n_pos": 11,
+            "n_neg": 6,
+            "roc_auc": 0.803030303030303,
+            "pr_auc": 0.891089466089466
+          }
+        }
+      },
+      {
+        "fold": 3,
+        "thresholds": {
+          "V1_p95": 0.0879325345158577,
+          "V1_p99": 0.09137479215860367,
+          "V2": 0.07679175585508347,
+          "V3": 0.7661405034556812,
+          "V3_C": 5.0
+        },
+        "metrics": {
+          "V1_p95": {
+            "recall": 0.18181818181818182,
+            "fpr": 0.0,
+            "specificity": 1.0,
+            "balanced_accuracy": 0.5909090909090909,
+            "macro_f1": 0.41700404858299595,
+            "f1_fractured": 0.3076923076923077,
+            "f1_normal": 0.5263157894736842,
+            "accuracy": 0.4375,
+            "tp": 2,
+            "fn": 9,
+            "tn": 5,
+            "fp": 0,
+            "n_pos": 11,
+            "n_neg": 5,
+            "roc_auc": 0.5818181818181818,
+            "pr_auc": 0.8301767676767677
+          },
+          "V1_p99": {
+            "recall": 0.18181818181818182,
+            "fpr": 0.0,
+            "specificity": 1.0,
+            "balanced_accuracy": 0.5909090909090909,
+            "macro_f1": 0.41700404858299595,
+            "f1_fractured": 0.3076923076923077,
+            "f1_normal": 0.5263157894736842,
+            "accuracy": 0.4375,
+            "tp": 2,
+            "fn": 9,
+            "tn": 5,
+            "fp": 0,
+            "n_pos": 11,
+            "n_neg": 5,
+            "roc_auc": 0.5818181818181818,
+            "pr_auc": 0.8301767676767677
+          },
+          "V2": {
+            "recall": 0.5454545454545454,
+            "fpr": 0.2,
+            "specificity": 0.8,
+            "balanced_accuracy": 0.6727272727272727,
+            "macro_f1": 0.619047619047619,
+            "f1_fractured": 0.6666666666666665,
+            "f1_normal": 0.5714285714285714,
+            "accuracy": 0.625,
+            "tp": 6,
+            "fn": 5,
+            "tn": 4,
+            "fp": 1,
+            "n_pos": 11,
+            "n_neg": 5,
+            "roc_auc": 0.5818181818181818,
+            "pr_auc": 0.8301767676767677
+          },
+          "V3": {
+            "recall": 0.18181818181818182,
+            "fpr": 0.2,
+            "specificity": 0.8,
+            "balanced_accuracy": 0.49090909090909096,
+            "macro_f1": 0.3650793650793651,
+            "f1_fractured": 0.28571428571428575,
+            "f1_normal": 0.4444444444444444,
+            "accuracy": 0.375,
+            "tp": 2,
+            "fn": 9,
+            "tn": 4,
+            "fp": 1,
+            "n_pos": 11,
+            "n_neg": 5,
+            "roc_auc": 0.6181818181818182,
+            "pr_auc": 0.7372723236359601
+          }
+        }
+      },
+      {
+        "fold": 4,
+        "thresholds": {
+          "V1_p95": 0.11687401980161667,
+          "V1_p99": 0.12353585571050645,
+          "V2": 0.06715407222509384,
+          "V3": 0.5154362181936745,
+          "V3_C": 0.01
+        },
+        "metrics": {
+          "V1_p95": {
+            "recall": 0.18181818181818182,
+            "fpr": 0.0,
+            "specificity": 1.0,
+            "balanced_accuracy": 0.5909090909090909,
+            "macro_f1": 0.4395604395604396,
+            "f1_fractured": 0.3076923076923077,
+            "f1_normal": 0.5714285714285715,
+            "accuracy": 0.47058823529411764,
+            "tp": 2,
+            "fn": 9,
+            "tn": 6,
+            "fp": 0,
+            "n_pos": 11,
+            "n_neg": 6,
+            "roc_auc": 0.8939393939393939,
+            "pr_auc": 0.9504495504495505
+          },
+          "V1_p99": {
+            "recall": 0.18181818181818182,
+            "fpr": 0.0,
+            "specificity": 1.0,
+            "balanced_accuracy": 0.5909090909090909,
+            "macro_f1": 0.4395604395604396,
+            "f1_fractured": 0.3076923076923077,
+            "f1_normal": 0.5714285714285715,
+            "accuracy": 0.47058823529411764,
+            "tp": 2,
+            "fn": 9,
+            "tn": 6,
+            "fp": 0,
+            "n_pos": 11,
+            "n_neg": 6,
+            "roc_auc": 0.8939393939393939,
+            "pr_auc": 0.9504495504495505
+          },
+          "V2": {
+            "recall": 0.7272727272727273,
+            "fpr": 0.0,
+            "specificity": 1.0,
+            "balanced_accuracy": 0.8636363636363636,
+            "macro_f1": 0.8210526315789475,
+            "f1_fractured": 0.8421052631578948,
+            "f1_normal": 0.8,
+            "accuracy": 0.8235294117647058,
+            "tp": 8,
+            "fn": 3,
+            "tn": 6,
+            "fp": 0,
+            "n_pos": 11,
+            "n_neg": 6,
+            "roc_auc": 0.8939393939393939,
+            "pr_auc": 0.9504495504495505
+          },
+          "V3": {
+            "recall": 0.45454545454545453,
+            "fpr": 0.8333333333333334,
+            "specificity": 0.16666666666666666,
+            "balanced_accuracy": 0.3106060606060606,
+            "macro_f1": 0.315018315018315,
+            "f1_fractured": 0.47619047619047616,
+            "f1_normal": 0.15384615384615383,
+            "accuracy": 0.35294117647058826,
+            "tp": 5,
+            "fn": 6,
+            "tn": 1,
+            "fp": 5,
+            "n_pos": 11,
+            "n_neg": 6,
+            "roc_auc": 0.30303030303030304,
+            "pr_auc": 0.5809544288153914
+          }
+        }
+      }
+    ],
+    "oof_predictions": {
+      "V1_p95": [
+        {
+          "fold": 0,
+          "tool_id": "tool001",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 6,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.04683578014373779
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool002",
+          "type": "drill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06203654408454895
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool006",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.06299607455730438
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool018",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 11.6,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08380627632141113
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool020",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "not_applicable",
+          "diameter_mm": 8.0,
+          "flute_number": 6,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08958303928375244
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool025",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.048374196887016295
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool036",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08171413838863373
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool037",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 4.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.061316940188407894
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool061",
+          "type": "chamfer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 6.0,
+          "flute_number": 4,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.09656062722206116
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool070",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 3.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08447611331939697
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool075",
+          "type": "reamer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 6,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.06815394759178162
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool081",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.05294696688652038
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool094",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.055261871218681334
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool099",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.05228396952152252
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool105",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.04906584024429321
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool107",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 6.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 1,
+          "score": 0.06387676894664764
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool115",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 1,
+          "score": 0.08336877822875977
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool003",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.048263490200042725
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool004",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 1,
+          "score": 0.06899195909500122
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool011",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 4.8,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.049247145652770996
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool021",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "not_applicable",
+          "diameter_mm": 8.0,
+          "flute_number": 6,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.17651164531707764
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool022",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "not_applicable",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.09843052923679352
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool028",
+          "type": "drill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 8.5,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.060940682888031006
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool029",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08931296467781066
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool062",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 9.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.0778535008430481
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool064",
+          "type": "central_drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 2,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.10517942905426025
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool071",
+          "type": "drill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 2.8,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 1,
+          "score": 0.07272115349769592
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool074",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 5.3,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.13814574480056763
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool079",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "Unassigned",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.04856235086917877
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool089",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 5,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.062971431016922
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool091",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.04271285831928253
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool104",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.05142269134521484
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool109",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.06314914226531983
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool110",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "undetermined",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.06417341232299804
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool009",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.05635315179824829
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool017",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 14.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.06513464450836182
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool026",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.07441296875476837
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool031",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 4.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06625335216522217
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool032",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.064872407913208
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool060",
+          "type": "chamfer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 6.0,
+          "flute_number": 4,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08241042494773865
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool063",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 8.4,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08393791317939758
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool065",
+          "type": "central_drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 2,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.09459663927555084
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool067",
+          "type": "drill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 4.2,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06156507134437561
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool068",
+          "type": "drill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 3.5,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06978228688240051
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool084",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.06096113324165344
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool092",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 6,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.0429224967956543
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool098",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.055670067667961114
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool103",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 9.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.07316657602787016
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool111",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 14.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06253939867019653
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool112",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.05728709697723389
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool114",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06559771299362183
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool005",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.0826004147529602
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool007",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06014248728752136
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool010",
+          "type": "drill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 5.5,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.07549983263015747
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool015",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "undetermined",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.07763361930847168
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool019",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.07876920700073242
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool058",
+          "type": "chamfer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.09483984112739563
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool059",
+          "type": "chamfer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.09208670258522034
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool066",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 5.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.0833800733089447
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool088",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 11.6,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.05649246573448181
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool095",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.08779059946537014
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool097",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.04762378633022308
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool100",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.05143569707870483
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool101",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.048722460865974426
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool102",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.07209483683109283
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool106",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.056620314717292786
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool113",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.05457782745361328
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool008",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 4.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06012040376663208
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool012",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.058730900287628174
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool013",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.05208578705787659
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool014",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "not_applicable",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.1368053317070007
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool016",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 2.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.07791459560394287
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool027",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 16.0,
+          "flute_number": 6,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.05375936031341552
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool030",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.08470165133476257
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool034",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.07657719850540161
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool055",
+          "type": "chamfer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.0857501357793808
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool072",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 2.8,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.08578675985336304
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool073",
+          "type": "drill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 2.8,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06299299001693726
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool077",
+          "type": "t_slot",
+          "condition": "fractured",
+          "symmetrical": "Unassigned",
+          "diameter_mm": 13.5,
+          "flute_number": 6,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.15215296149253846
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool080",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.05696852803230285
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool082",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.06198210120201111
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool083",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.07051341533660889
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool087",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.053529909253120414
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool096",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.05709873139858245
+        }
+      ],
+      "V1_p99": [
+        {
+          "fold": 0,
+          "tool_id": "tool001",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 6,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.04683578014373779
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool002",
+          "type": "drill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06203654408454895
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool006",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.06299607455730438
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool018",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 11.6,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08380627632141113
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool020",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "not_applicable",
+          "diameter_mm": 8.0,
+          "flute_number": 6,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08958303928375244
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool025",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.048374196887016295
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool036",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08171413838863373
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool037",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 4.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.061316940188407894
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool061",
+          "type": "chamfer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 6.0,
+          "flute_number": 4,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.09656062722206116
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool070",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 3.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08447611331939697
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool075",
+          "type": "reamer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 6,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.06815394759178162
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool081",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.05294696688652038
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool094",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.055261871218681334
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool099",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.05228396952152252
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool105",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.04906584024429321
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool107",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 6.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 1,
+          "score": 0.06387676894664764
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool115",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 1,
+          "score": 0.08336877822875977
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool003",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.048263490200042725
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool004",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 1,
+          "score": 0.06899195909500122
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool011",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 4.8,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.049247145652770996
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool021",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "not_applicable",
+          "diameter_mm": 8.0,
+          "flute_number": 6,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.17651164531707764
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool022",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "not_applicable",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.09843052923679352
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool028",
+          "type": "drill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 8.5,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.060940682888031006
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool029",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08931296467781066
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool062",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 9.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.0778535008430481
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool064",
+          "type": "central_drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 2,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.10517942905426025
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool071",
+          "type": "drill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 2.8,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 1,
+          "score": 0.07272115349769592
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool074",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 5.3,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.13814574480056763
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool079",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "Unassigned",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.04856235086917877
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool089",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 5,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.062971431016922
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool091",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.04271285831928253
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool104",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.05142269134521484
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool109",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.06314914226531983
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool110",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "undetermined",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.06417341232299804
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool009",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.05635315179824829
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool017",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 14.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.06513464450836182
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool026",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.07441296875476837
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool031",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 4.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06625335216522217
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool032",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.064872407913208
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool060",
+          "type": "chamfer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 6.0,
+          "flute_number": 4,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08241042494773865
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool063",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 8.4,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08393791317939758
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool065",
+          "type": "central_drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 2,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.09459663927555084
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool067",
+          "type": "drill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 4.2,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06156507134437561
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool068",
+          "type": "drill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 3.5,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06978228688240051
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool084",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.06096113324165344
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool092",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 6,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.0429224967956543
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool098",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.055670067667961114
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool103",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 9.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.07316657602787016
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool111",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 14.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06253939867019653
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool112",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.05728709697723389
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool114",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06559771299362183
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool005",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.0826004147529602
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool007",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06014248728752136
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool010",
+          "type": "drill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 5.5,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.07549983263015747
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool015",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "undetermined",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.07763361930847168
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool019",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.07876920700073242
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool058",
+          "type": "chamfer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.09483984112739563
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool059",
+          "type": "chamfer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.09208670258522034
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool066",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 5.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.0833800733089447
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool088",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 11.6,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.05649246573448181
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool095",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.08779059946537014
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool097",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.04762378633022308
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool100",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.05143569707870483
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool101",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.048722460865974426
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool102",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.07209483683109283
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool106",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.056620314717292786
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool113",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.05457782745361328
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool008",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 4.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06012040376663208
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool012",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.058730900287628174
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool013",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.05208578705787659
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool014",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "not_applicable",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.1368053317070007
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool016",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 2.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.07791459560394287
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool027",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 16.0,
+          "flute_number": 6,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.05375936031341552
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool030",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.08470165133476257
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool034",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.07657719850540161
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool055",
+          "type": "chamfer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.0857501357793808
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool072",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 2.8,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.08578675985336304
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool073",
+          "type": "drill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 2.8,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06299299001693726
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool077",
+          "type": "t_slot",
+          "condition": "fractured",
+          "symmetrical": "Unassigned",
+          "diameter_mm": 13.5,
+          "flute_number": 6,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.15215296149253846
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool080",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.05696852803230285
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool082",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.06198210120201111
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool083",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.07051341533660889
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool087",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.053529909253120414
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool096",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.05709873139858245
+        }
+      ],
+      "V2": [
+        {
+          "fold": 0,
+          "tool_id": "tool001",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 6,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.04683578014373779
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool002",
+          "type": "drill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06203654408454895
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool006",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.06299607455730438
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool018",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 11.6,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08380627632141113
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool020",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "not_applicable",
+          "diameter_mm": 8.0,
+          "flute_number": 6,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08958303928375244
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool025",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.048374196887016295
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool036",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08171413838863373
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool037",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 4.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.061316940188407894
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool061",
+          "type": "chamfer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 6.0,
+          "flute_number": 4,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.09656062722206116
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool070",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 3.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08447611331939697
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool075",
+          "type": "reamer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 6,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.06815394759178162
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool081",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.05294696688652038
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool094",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.055261871218681334
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool099",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.05228396952152252
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool105",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.04906584024429321
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool107",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 6.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 1,
+          "score": 0.06387676894664764
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool115",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 1,
+          "score": 0.08336877822875977
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool003",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.048263490200042725
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool004",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06899195909500122
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool011",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 4.8,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.049247145652770996
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool021",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "not_applicable",
+          "diameter_mm": 8.0,
+          "flute_number": 6,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.17651164531707764
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool022",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "not_applicable",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.09843052923679352
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool028",
+          "type": "drill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 8.5,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.060940682888031006
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool029",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08931296467781066
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool062",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 9.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.0778535008430481
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool064",
+          "type": "central_drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 2,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.10517942905426025
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool071",
+          "type": "drill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 2.8,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 1,
+          "score": 0.07272115349769592
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool074",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 5.3,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.13814574480056763
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool079",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "Unassigned",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.04856235086917877
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool089",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 5,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.062971431016922
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool091",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.04271285831928253
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool104",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.05142269134521484
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool109",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.06314914226531983
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool110",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "undetermined",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.06417341232299804
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool009",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.05635315179824829
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool017",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 14.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.06513464450836182
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool026",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.07441296875476837
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool031",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 4.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06625335216522217
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool032",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.064872407913208
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool060",
+          "type": "chamfer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 6.0,
+          "flute_number": 4,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08241042494773865
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool063",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 8.4,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08393791317939758
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool065",
+          "type": "central_drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 2,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.09459663927555084
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool067",
+          "type": "drill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 4.2,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06156507134437561
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool068",
+          "type": "drill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 3.5,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06978228688240051
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool084",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.06096113324165344
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool092",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 6,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.0429224967956543
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool098",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.055670067667961114
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool103",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 9.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.07316657602787016
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool111",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 14.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06253939867019653
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool112",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.05728709697723389
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool114",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06559771299362183
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool005",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 1,
+          "score": 0.0826004147529602
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool007",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06014248728752136
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool010",
+          "type": "drill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 5.5,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.07549983263015747
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool015",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "undetermined",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.07763361930847168
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool019",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.07876920700073242
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool058",
+          "type": "chamfer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.09483984112739563
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool059",
+          "type": "chamfer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.09208670258522034
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool066",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 5.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.0833800733089447
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool088",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 11.6,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.05649246573448181
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool095",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08779059946537014
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool097",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.04762378633022308
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool100",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.05143569707870483
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool101",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.048722460865974426
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool102",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.07209483683109283
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool106",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.056620314717292786
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool113",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.05457782745361328
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool008",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 4.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06012040376663208
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool012",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.058730900287628174
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool013",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.05208578705787659
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool014",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "not_applicable",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.1368053317070007
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool016",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 2.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.07791459560394287
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool027",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 16.0,
+          "flute_number": 6,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.05375936031341552
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool030",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08470165133476257
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool034",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.07657719850540161
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool055",
+          "type": "chamfer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.0857501357793808
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool072",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 2.8,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.08578675985336304
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool073",
+          "type": "drill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 2.8,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.06299299001693726
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool077",
+          "type": "t_slot",
+          "condition": "fractured",
+          "symmetrical": "Unassigned",
+          "diameter_mm": 13.5,
+          "flute_number": 6,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.15215296149253846
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool080",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.05696852803230285
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool082",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.06198210120201111
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool083",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.07051341533660889
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool087",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.053529909253120414
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool096",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.05709873139858245
+        }
+      ],
+      "V3": [
+        {
+          "fold": 0,
+          "tool_id": "tool001",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 6,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.42951525673254703
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool002",
+          "type": "drill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.47993173375665826
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool006",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.5006909491498092
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool018",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 11.6,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.6175908592714967
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool020",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "not_applicable",
+          "diameter_mm": 8.0,
+          "flute_number": 6,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.5854757200582887
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool025",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.4293711665033741
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool036",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.5455091404879969
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool037",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 4.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.4766521255148355
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool061",
+          "type": "chamfer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 6.0,
+          "flute_number": 4,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.6029507895395694
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool070",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 3.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.5839153738186267
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool075",
+          "type": "reamer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 6,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.5058973650894432
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool081",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.47726426403419586
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool094",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.5643469570226631
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool099",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.41932841462933945
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool105",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.43621980015568346
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool107",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 6.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 1,
+          "score": 0.5314151099764881
+        },
+        {
+          "fold": 0,
+          "tool_id": "tool115",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 1,
+          "score": 0.5521614196418178
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool003",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.3415377020609611
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool004",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.4369190998532312
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool011",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 4.8,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.4204605838762332
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool021",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "not_applicable",
+          "diameter_mm": 8.0,
+          "flute_number": 6,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.9668479757717725
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool022",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "not_applicable",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.8214610410815523
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool028",
+          "type": "drill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 8.5,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.5217307529322047
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool029",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.6719115243037007
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool062",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 9.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.6200037819800202
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool064",
+          "type": "central_drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 2,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.7850415762560314
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool071",
+          "type": "drill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 2.8,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.4623689982735076
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool074",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 5.3,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.9281791233453931
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool079",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "Unassigned",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.3380716729475808
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool089",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 5,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 1,
+          "score": 0.5623780109785492
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool091",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.6265323327795742
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool104",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.34855005856671145
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool109",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.6843179789084969
+        },
+        {
+          "fold": 1,
+          "tool_id": "tool110",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "undetermined",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.529722167805075
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool009",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.49386806753397006
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool017",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 14.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.5363308209793881
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool026",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.5108761156569505
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool031",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 4.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.4850172194812667
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool032",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.528631960974641
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool060",
+          "type": "chamfer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 6.0,
+          "flute_number": 4,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.5260438494482045
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool063",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 8.4,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.5168989111944495
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool065",
+          "type": "central_drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 2,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.5807595833150363
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool067",
+          "type": "drill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 4.2,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.4745429237003949
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool068",
+          "type": "drill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 3.5,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.46772695220205895
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool084",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.4977024460202462
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool092",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 12.0,
+          "flute_number": 6,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.45875470750800496
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool098",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.4640371706919567
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool103",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 9.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.5012293149700431
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool111",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 14.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 1,
+          "score": 0.5242854429928687
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool112",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.43267242049699045
+        },
+        {
+          "fold": 2,
+          "tool_id": "tool114",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.44749158998498695
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool005",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 1,
+          "score": 0.9498838475042609
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool007",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.41600903166558456
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool010",
+          "type": "drill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 5.5,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.26798519988952735
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool015",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "undetermined",
+          "diameter_mm": 12.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.6354111237691996
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool019",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.7470964523173765
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool058",
+          "type": "chamfer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.8928183692043598
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool059",
+          "type": "chamfer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.9424899614882185
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool066",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 5.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.44338857402950366
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool088",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 11.6,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.673093844802494
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool095",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.4110146982360336
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool097",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.27714095976394276
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool100",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.32951531106668996
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool101",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.3430080353618173
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool102",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.49412530498328433
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool106",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.516758185312069
+        },
+        {
+          "fold": 3,
+          "tool_id": "tool113",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.19963475643732628
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool008",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 4.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 1,
+          "score": 0.5483566065071639
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool012",
+          "type": "endmill",
+          "condition": "new",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 7.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 1,
+          "score": 0.5670202767557289
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool013",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 1,
+          "score": 0.5375343040879837
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool014",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "not_applicable",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.4910337678576313
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool016",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 2.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.45743138157427915
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool027",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 16.0,
+          "flute_number": 6,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 0,
+          "score": 0.5007987325940092
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool030",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.47641364920416535
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool034",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.5519327442353317
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool055",
+          "type": "chamfer",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.4902399492332727
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool072",
+          "type": "drill",
+          "condition": "fractured",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 2.8,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.5046785720405305
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool073",
+          "type": "drill",
+          "condition": "used",
+          "symmetrical": "symmetrical",
+          "diameter_mm": 2.8,
+          "flute_number": 2,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 1,
+          "score": 0.5459413798944354
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool077",
+          "type": "t_slot",
+          "condition": "fractured",
+          "symmetrical": "Unassigned",
+          "diameter_mm": 13.5,
+          "flute_number": 6,
+          "geometry_matched": false,
+          "y_true": 1,
+          "y_pred": 0,
+          "score": 0.24439107319740397
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool080",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.5443516298480111
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool082",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.5423342853193887
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool083",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "asymmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 3,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.5506835003114494
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool087",
+          "type": "endmill",
+          "condition": "used",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 8.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 0,
+          "y_pred": 1,
+          "score": 0.5386569668974578
+        },
+        {
+          "fold": 4,
+          "tool_id": "tool096",
+          "type": "endmill",
+          "condition": "fractured",
+          "symmetrical": "paired_symmetrical",
+          "diameter_mm": 10.0,
+          "flute_number": 4,
+          "geometry_matched": true,
+          "y_true": 1,
+          "y_pred": 1,
+          "score": 0.5459403894112929
+        }
+      ]
+    }
+  },
+  "primary_plus_dsi_v3": {
+    "all_primary": {
+      "recall": 0.8181818181818182,
+      "fpr": 0.3448275862068966,
+      "specificity": 0.6551724137931034,
+      "balanced_accuracy": 0.7366771159874608,
+      "macro_f1": 0.7366771159874608,
+      "f1_fractured": 0.8181818181818182,
+      "f1_normal": 0.6551724137931034,
+      "accuracy": 0.7619047619047619,
+      "tp": 45,
+      "fn": 10,
+      "tn": 19,
+      "fp": 10,
+      "n_pos": 55,
+      "n_neg": 29,
+      "roc_auc": 0.8539184952978056,
+      "pr_auc": 0.8910974156973592,
+      "bootstrap_95ci": {
+        "balanced_accuracy": [
+          0.6327193607682785,
+          0.8333778966131905
+        ],
+        "macro_f1": [
+          0.6313479623824452,
+          0.829170256591337
+        ],
+        "recall": [
+          0.7115384615384616,
+          0.9107142857142857
+        ],
+        "fpr": [
+          0.16666666666666666,
+          0.5238721804511275
+        ],
+        "roc_auc": [
+          0.7459347632118846,
+          0.9415248290217068
+        ],
+        "pr_auc": [
+          0.7860924332616148,
+          0.9733751764185686
+        ]
+      },
+      "fold_bal_acc_mean": 0.7424242424242424,
+      "fold_bal_acc_std": 0.16430838438455708,
+      "fold_macro_f1_mean": 0.7068070818070818,
+      "fold_macro_f1_std": 0.1941364103900373
+    },
+    "geometry_matched": {
+      "recall": 0.8260869565217391,
+      "fpr": 0.3448275862068966,
+      "specificity": 0.6551724137931034,
+      "balanced_accuracy": 0.7406296851574212,
+      "macro_f1": 0.7435410334346505,
+      "f1_fractured": 0.8085106382978724,
+      "f1_normal": 0.6785714285714286,
+      "accuracy": 0.76,
+      "tp": 38,
+      "fn": 8,
+      "tn": 19,
+      "fp": 10,
+      "n_pos": 46,
+      "n_neg": 29,
+      "roc_auc": 0.8455772113943029,
+      "pr_auc": 0.8747037599212005,
+      "bootstrap_95ci": {
+        "balanced_accuracy": [
+          0.634867949942031,
+          0.8431029551755235
+        ],
+        "macro_f1": [
+          0.6349115620761048,
+          0.8432274247491638
+        ],
+        "recall": [
+          0.7111111111111111,
+          0.9285714285714286
+        ],
+        "fpr": [
+          0.16666666666666666,
+          0.5200434782608694
+        ],
+        "roc_auc": [
+          0.735326079308792,
+          0.9430284857571214
+        ],
+        "pr_auc": [
+          0.7600326206201453,
+          0.9653043059228934
+        ]
+      }
+    },
+    "supplementary": {
+      "worn": {
+        "n_tools": 5,
+        "mean_flagged_rate": 0.5599999999999999,
+        "per_tool": {
+          "tool033": {
+            "type": "endmill",
+            "condition": "worn",
+            "flagged_folds": 4,
+            "total_folds": 5,
+            "mean_score": 0.7022755301268371
+          },
+          "tool035": {
+            "type": "endmill",
+            "condition": "worn",
+            "flagged_folds": 4,
+            "total_folds": 5,
+            "mean_score": 0.7748905075889774
+          },
+          "tool056": {
+            "type": "chamfer",
+            "condition": "worn",
+            "flagged_folds": 2,
+            "total_folds": 5,
+            "mean_score": 0.4932441133699605
+          },
+          "tool057": {
+            "type": "chamfer",
+            "condition": "worn",
+            "flagged_folds": 2,
+            "total_folds": 5,
+            "mean_score": 0.48014678075253825
+          },
+          "tool076": {
+            "type": "reamer",
+            "condition": "worn",
+            "flagged_folds": 2,
+            "total_folds": 5,
+            "mean_score": 0.4108691384645134
+          }
+        }
+      },
+      "deposit": {
+        "n_tools": 3,
+        "mean_flagged_rate": 0.7999999999999999,
+        "per_tool": {
+          "tool023": {
+            "type": "endmill",
+            "condition": "deposit",
+            "flagged_folds": 5,
+            "total_folds": 5,
+            "mean_score": 0.7537416237412637
+          },
+          "tool024": {
+            "type": "endmill",
+            "condition": "deposit",
+            "flagged_folds": 5,
+            "total_folds": 5,
+            "mean_score": 0.737516677435026
+          },
+          "tool069": {
+            "type": "drill",
+            "condition": "deposit",
+            "flagged_folds": 2,
+            "total_folds": 5,
+            "mean_score": 0.3597457795364925
+          }
+        }
+      },
+      "excluded_artifacts": {
+        "n_tools": 4,
+        "mean_flagged_rate": 0.6,
+        "per_tool": {
+          "tool085": {
+            "type": "endmill",
+            "condition": "used",
+            "flagged_folds": 2,
+            "total_folds": 5,
+            "mean_score": 0.562831640633525
+          },
+          "tool086": {
+            "type": "endmill",
+            "condition": "used",
+            "flagged_folds": 2,
+            "total_folds": 5,
+            "mean_score": 0.479924168699863
+          },
+          "tool090": {
+            "type": "endmill",
+            "condition": "used",
+            "flagged_folds": 3,
+            "total_folds": 5,
+            "mean_score": 0.5728057057493999
+          },
+          "tool093": {
+            "type": "endmill",
+            "condition": "used",
+            "flagged_folds": 5,
+            "total_folds": 5,
+            "mean_score": 0.7240483593099558
+          }
+        }
+      },
+      "excluded_taper_normal": {
+        "n_tools": 6,
+        "mean_flagged_rate": 0.8333333333333334,
+        "per_tool": {
+          "tool041": {
+            "type": "taper",
+            "condition": "used",
+            "flagged_folds": 4,
+            "total_folds": 5,
+            "mean_score": 0.867045524786478
+          },
+          "tool042": {
+            "type": "taper",
+            "condition": "used",
+            "flagged_folds": 4,
+            "total_folds": 5,
+            "mean_score": 0.9095154392982622
+          },
+          "tool044": {
+            "type": "taper",
+            "condition": "used",
+            "flagged_folds": 4,
+            "total_folds": 5,
+            "mean_score": 0.7844041651654471
+          },
+          "tool045": {
+            "type": "taper",
+            "condition": "used",
+            "flagged_folds": 5,
+            "total_folds": 5,
+            "mean_score": 0.9745709859397517
+          },
+          "tool046": {
+            "type": "taper",
+            "condition": "used",
+            "flagged_folds": 4,
+            "total_folds": 5,
+            "mean_score": 0.9024779064361456
+          },
+          "tool078": {
+            "type": "taper",
+            "condition": "used",
+            "flagged_folds": 4,
+            "total_folds": 5,
+            "mean_score": 0.7484457790497325
+          }
+        }
+      },
+      "excluded_taper_fractured": {
+        "n_tools": 11,
+        "mean_flagged_rate": 0.9818181818181819,
+        "per_tool": {
+          "tool038": {
+            "type": "taper",
+            "condition": "fractured",
+            "flagged_folds": 4,
+            "total_folds": 5,
+            "mean_score": 0.7698838726747558
+          },
+          "tool040": {
+            "type": "taper",
+            "condition": "fractured",
+            "flagged_folds": 5,
+            "total_folds": 5,
+            "mean_score": 0.9322591717616062
+          },
+          "tool047": {
+            "type": "taper",
+            "condition": "fractured",
+            "flagged_folds": 5,
+            "total_folds": 5,
+            "mean_score": 0.9762355311999688
+          },
+          "tool048": {
+            "type": "taper",
+            "condition": "fractured",
+            "flagged_folds": 5,
+            "total_folds": 5,
+            "mean_score": 0.9673785699859547
+          },
+          "tool049": {
+            "type": "taper",
+            "condition": "fractured",
+            "flagged_folds": 5,
+            "total_folds": 5,
+            "mean_score": 0.9844304571654099
+          },
+          "tool050": {
+            "type": "taper",
+            "condition": "fractured",
+            "flagged_folds": 5,
+            "total_folds": 5,
+            "mean_score": 0.9569224265325748
+          },
+          "tool051": {
+            "type": "taper",
+            "condition": "fractured",
+            "flagged_folds": 5,
+            "total_folds": 5,
+            "mean_score": 0.9774326537910142
+          },
+          "tool052": {
+            "type": "taper",
+            "condition": "fractured",
+            "flagged_folds": 5,
+            "total_folds": 5,
+            "mean_score": 0.9413017844802123
+          },
+          "tool053": {
+            "type": "taper",
+            "condition": "fractured",
+            "flagged_folds": 5,
+            "total_folds": 5,
+            "mean_score": 0.9803041483181273
+          },
+          "tool054": {
+            "type": "taper",
+            "condition": "fractured",
+            "flagged_folds": 5,
+            "total_folds": 5,
+            "mean_score": 0.9372770615680125
+          },
+          "tool108": {
+            "type": "taper",
+            "condition": "fractured",
+            "flagged_folds": 5,
+            "total_folds": 5,
+            "mean_score": 0.9538095203570507
+          }
+        }
+      },
+      "excluded_taper_other": {
+        "n_tools": 2,
+        "mean_flagged_rate": 1.0,
+        "per_tool": {
+          "tool039": {
+            "type": "taper",
+            "condition": "deposit",
+            "flagged_folds": 5,
+            "total_folds": 5,
+            "mean_score": 0.9615279126834606
+          },
+          "tool043": {
+            "type": "taper",
+            "condition": "worn",
+            "flagged_folds": 5,
+            "total_folds": 5,
+            "mean_score": 0.9419934548789902
+          }
+        }
+      }
+    }
+  }
+}

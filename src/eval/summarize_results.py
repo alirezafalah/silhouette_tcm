@@ -23,13 +23,13 @@ def extract_rows(path: str) -> list[dict]:
     rows = []
     # Handle both local baseline format (top-level 'summary') and GPU runner format ('primary_recon_latent')
     summary_block = data.get("primary_recon_latent", data).get("summary", {})
-    for variant, vd in summary_block.items():
+    def _append(exp_label, var_label, vd):
         m_all = vd.get("all_primary", vd.get("all_primary_105"))
         m_mat = vd.get("geometry_matched", vd.get("geometry_matched_96"))
         supp = vd["supplementary"]
         rows.append({
-            "experiment": name,
-            "variant": variant,
+            "experiment": exp_label,
+            "variant": var_label,
             "bal_acc": m_all["balanced_accuracy"] * 100,
             "macro_f1": m_all["macro_f1"] * 100,
             "recall": m_all["recall"] * 100,
@@ -45,28 +45,18 @@ def extract_rows(path: str) -> list[dict]:
             "tapF_pct": supp.get("excluded_taper_fractured", {}).get("mean_flagged_rate", float("nan")) * 100,
         })
 
+    for variant, vd in summary_block.items():
+        _append(name, variant, vd)
+
+    if "cross_tool_patchcore" in data:
+        for variant, vd in data["cross_tool_patchcore"].items():
+            _append(f"{name}[cross]", variant, vd)
+
+    if "dual_bank_v3" in data:
+        _append(name, "DualV3", data["dual_bank_v3"])
+
     if "primary_plus_dsi_v3" in data:
-        vd = data["primary_plus_dsi_v3"]
-        m_all = vd.get("all_primary", vd.get("all_primary_105"))
-        m_mat = vd.get("geometry_matched", vd.get("geometry_matched_96"))
-        supp = vd["supplementary"]
-        rows.append({
-            "experiment": name,
-            "variant": "V3+DSI",
-            "bal_acc": m_all["balanced_accuracy"] * 100,
-            "macro_f1": m_all["macro_f1"] * 100,
-            "recall": m_all["recall"] * 100,
-            "fpr": m_all["fpr"] * 100,
-            "roc_auc": m_all["roc_auc"],
-            "pr_auc": m_all["pr_auc"],
-            "bal_acc_match": m_mat["balanced_accuracy"] * 100,
-            "macro_f1_match": m_mat["macro_f1"] * 100,
-            "worn_pct": supp["worn"]["mean_flagged_rate"] * 100,
-            "dep_pct": supp["deposit"]["mean_flagged_rate"] * 100,
-            "art_pct": supp.get("excluded_artifacts", {}).get("mean_flagged_rate", float("nan")) * 100,
-            "tapN_pct": supp.get("excluded_taper_normal", {}).get("mean_flagged_rate", float("nan")) * 100,
-            "tapF_pct": supp.get("excluded_taper_fractured", {}).get("mean_flagged_rate", float("nan")) * 100,
-        })
+        _append(name, "V3+DSI", data["primary_plus_dsi_v3"])
     return rows
 
 
