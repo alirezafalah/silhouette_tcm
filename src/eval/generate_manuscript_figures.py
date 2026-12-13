@@ -337,15 +337,15 @@ def make_fig3():
         ("exp11_trackC_sino_wedge_ae", "Track C: 2D Sino Wedge AE", "V1_p95", "V3", "V3+DSI"),
         ("exp14_trackA_convae256_std_z64", "Track A: Std ConvAE 256", "V1_p95", "V2", "V3+DSI"),
         ("exp15_trackA_masked_ae256_bnd_z64", "Track A: Masked+Bnd AE 256", "V1_p95", "V3", "V3+DSI"),
-        ("exp22_trackA_masked_ae512_bnd_z64", "Track A: Masked+Bnd AE 512", "V1_p95", "V3", "V3+DSI"),
+        ("exp22_trackA_masked_ae512_bnd_z64", "Track A: Masked+Bnd AE 512", "V1_p95", "V2", "V3+DSI"),
         ("exp16_trackB_cross_angle_mv256", "Track B: Cross-Angle MV AE", "V1_p95", "V2", "V3+DSI"),
         ("exp20_trackB_per_tool_periodic_nf", "Track B: Per-Tool Periodic NF", "V1_p95", "V2", "V3+DSI"),
         ("exp12_trackD_patchcore_resnet50", "Track D: ResNet50 PatchCore 256", "V1_p95", "V2", "V3+DSI"),
         ("exp13_trackD_patchcore_convnext", "Track D: ConvNeXt-S PatchCore 256", "V1_p95", "V3", "V3+DSI"),
         ("exp18_trackD_sr_patchcore_convnext_512", "Track D: ConvNeXt-B SR/Cross 512", "Cross:V1_p95", "V3", "V3+DSI"),
         ("exp19_trackD_sr_patchcore_dinov2_518", "Track D: DINOv2 SR/Cross 518", "Cross:V1_p95", "Cross:V2", "V3+DSI"),
-        ("exp21a_trackH_attention_mil_dinov2", "Track H: Gated Attn-MIL (DINOv2)", "V1_p95", "V2", "V3+DSI"),
-        ("exp21b_trackH_attention_mil_convnext", "Track H: Gated Attn-MIL (ConvNeXt)", "V1_p95", "V2", "V3+DSI"),
+        ("exp21a_trackH_attention_mil_dinov2", "Track H: Gated Attn-MIL (DINOv2)", "V1_p95", "V3", "V3+DSI"),
+        ("exp21b_trackH_attention_mil_convnext", "Track H: Gated Attn-MIL (ConvNeXt)", "V1_p95", "V3", "V3+DSI"),
     ]
 
     rows = []
@@ -406,30 +406,35 @@ def make_fig3():
     ]
     d14 = load_json("results/exp14_trackA_convae256_std_z64.json")
     d15 = load_json("results/exp15_trackA_masked_ae256_bnd_z64.json")
+    d22 = load_json("results/exp22_trackA_masked_ae512_bnd_z64.json")
     d16 = load_json("results/exp16_trackB_cross_angle_mv256.json")
 
     x = np.arange(len(score_keys))
-    w = 0.25
-    for mi, (d, name, col) in enumerate([
-        (d14, "exp14: Std ConvAE", C_SKY),
-        (d15, "exp15: Masked+Bnd AE", C_BLUE),
-        (d16, "exp16: Cross-Angle MV AE", C_ORANGE),
-    ]):
+    w = 0.20
+    ab_models = [
+        (d14, "exp14: Std ConvAE 256", C_SKY),
+        (d15, "exp15: Masked+Bnd AE 256", C_BLUE),
+        (d22, "exp22: Masked+Bnd AE 512", C_GREEN),
+        (d16, "exp16: Cross-Angle MV 256", C_ORANGE),
+    ]
+    for mi, (d, name, col) in enumerate(ab_models):
+        if d is None:
+            continue
         vals = [
             d["score_ablations"][sk].get("summary", d["score_ablations"][sk])["V1_p95"]["all_primary"]["balanced_accuracy"] * 100
             for sk, _ in score_keys
         ]
-        bars = ax2.bar(x + (mi - 1) * w, vals, width=w, color=col, edgecolor="white", label=name)
+        bars = ax2.bar(x + (mi - 1.5) * w, vals, width=w, color=col, edgecolor="white", label=name)
         for b, val in zip(bars, vals):
-            ax2.text(b.get_x() + b.get_width() / 2, val + 0.6, f"{val:.1f}",
-                     ha="center", va="bottom", fontsize=6.4, rotation=90)
+            ax2.text(b.get_x() + b.get_width() / 2, val + 0.5, f"{val:.1f}",
+                     ha="center", va="bottom", fontsize=5.8, rotation=90)
 
     ax2.axhline(50, color=C_GRAY, lw=0.8, ls=":")
     ax2.set_xticks(x)
     ax2.set_xticklabels([lbl for _, lbl in score_keys], fontsize=7.0, rotation=18, ha="right")
     ax2.set_ylabel("Unsupervised V1_p95 Balanced Accuracy (%)")
     ax2.set_title("Anomaly Score Localization Ablation (V1_p95)", pad=8)
-    ax2.set_ylim(42, 74)
+    ax2.set_ylim(42, 78)
     ax2.grid(axis="y", linestyle=":", alpha=0.45)
     ax2.legend(loc="upper left", frameon=True, framealpha=0.92, fontsize=7.1)
     panel_label(ax2, "b", x=-0.14, y=1.05)
@@ -468,9 +473,10 @@ def make_fig4():
     ]
     # Add exp21a, exp21b, exp22 if present
     for fn, vk, lbl, col in [
-        ("exp21a_trackH_attention_mil_dinov2", "V2", "Track H: Gated Attn-MIL DINOv2 (V2)", C_PURPLE),
-        ("exp21b_trackH_attention_mil_convnext", "V2", "Track H: Gated Attn-MIL ConvNeXt (V2)", C_PURPLE),
-        ("exp22_trackA_masked_ae512_bnd_z64", "V3", "Track A: Masked+Bnd ConvAE 512 (V3)", C_ORANGE),
+        ("exp21a_trackH_attention_mil_dinov2", "V3+DSI", "Hybrid: DINOv2 Attn-MIL + DSI (V3)", C_YELLOW),
+        ("exp21b_trackH_attention_mil_convnext", "V3", "Track H: Gated Attn-MIL ConvNeXt (V3)", C_PURPLE),
+        ("exp21a_trackH_attention_mil_dinov2", "V1_p95", "Track H: Gated Attn-MIL DINOv2 (V1)", C_PURPLE),
+        ("exp22_trackA_masked_ae512_bnd_z64", "V2", "Track A: Masked+Bnd ConvAE 512 (V2)", C_ORANGE),
     ]:
         if load_json(f"results/{fn}.json") is not None:
             master_specs.append((fn, vk, lbl, col))
@@ -527,11 +533,11 @@ def make_fig4():
         ("exp17b_trackG2_multiband_blend", "V1_p95", "4-Zone Multi-Band (exp17b)", C_GREEN, "-"),
         ("exp09_trackG_blue_curve_mod_normalized", "V1_p95", "Mod-Norm Blue Curve (exp09)", "#2CA02C", "--"),
         ("exp00_dsi_baseline_csv_max", "V2", "Classical CSV DSI (exp00)", C_SKY, "-."),
+        ("exp21b_trackH_attention_mil_convnext", "V2", "Gated Attn-MIL ConvNeXt (exp21b)", C_PURPLE, "-"),
         ("exp13_trackD_patchcore_convnext", "V3", "ConvNeXt-S PatchCore (exp13 V3)", C_BLUE, "-"),
         ("exp06_trackE_2d_self_consistency_metadata_free", "V1_p95", "2D Silhouette XOR (exp06)", C_YELLOW, "--"),
-        ("exp15_trackA_masked_ae256_bnd_z64", "V1_p95", "Masked+Bnd ConvAE (exp15)", C_ORANGE, "-"),
-        ("exp20_trackB_per_tool_periodic_nf", "V1_p95", "Per-Tool Periodic NF (exp20)", C_PURPLE, ":"),
-        ("exp14_trackA_convae256_std_z64", "V2", "Std Silhouette ConvAE (exp14)", C_GRAY, "--"),
+        ("exp22_trackA_masked_ae512_bnd_z64", "V2", "Masked+Bnd ConvAE 512 (exp22)", C_ORANGE, "-"),
+        ("exp14_trackA_convae256_std_z64", "V2", "Std Silhouette ConvAE 256 (exp14)", C_GRAY, "--"),
     ]
     ax_roc = fig.add_subplot(gs[0, 1])
     ax_pr = fig.add_subplot(gs[1, 1])
@@ -610,11 +616,12 @@ def make_fig5():
         ("exp17b_trackG2_multiband_blend", "V2", "4-Zone Multi-Band (V2)"),
         ("exp17b_trackG2_multiband_blend", "V1_p95", "4-Zone Multi-Band (V1)"),
         ("exp00_dsi_baseline_csv_max", "V2", "Classical CSV DSI (V2)"),
-        ("exp01_dsi_refined_masks_b10", "V1_p95", "Refined-Mask DSI (V1)"),
-        ("exp13_trackD_patchcore_convnext", "V3+DSI", "Hybrid ConvNeXt + DSI"),
+        ("exp21a_trackH_attention_mil_dinov2", "V3+DSI", "Hybrid DINOv2 MIL + DSI"),
+        ("exp13_trackD_patchcore_convnext", "V3+DSI", "Hybrid ConvNeXt PC + DSI"),
+        ("exp21b_trackH_attention_mil_convnext", "V3", "Gated Attn-MIL ConvNeXt (V3)"),
         ("exp13_trackD_patchcore_convnext", "V3", "ConvNeXt-S PatchCore (V3)"),
-        ("exp15_trackA_masked_ae256_bnd_z64", "V3", "Masked+Bnd ConvAE (V3)"),
-        ("exp14_trackA_convae256_std_z64", "V2", "Std ConvAE 256 (V2)"),
+        ("exp22_trackA_masked_ae512_bnd_z64", "V2", "Masked+Bnd ConvAE 512 (V2)"),
+        ("exp15_trackA_masked_ae256_bnd_z64", "V3", "Masked+Bnd ConvAE 256 (V3)"),
         ("exp20_trackB_per_tool_periodic_nf", "V1_p95", "Per-Tool Periodic NF (V1)"),
     ]
     supp_cols = [
@@ -652,8 +659,8 @@ def make_fig5():
     cm_specs = [
         ("exp17b_trackG2_multiband_blend", "V1_p95", "4-Zone Multi-Band\n(V1_p95 Unsup.)"),
         ("exp17b_trackG2_multiband_blend", "V2", "4-Zone Multi-Band\n(V2 Threshold)"),
-        ("exp13_trackD_patchcore_convnext", "V3", "ConvNeXt-S PatchCore\n(V3 Standalone)"),
-        ("exp13_trackD_patchcore_convnext", "V3+DSI", "Hybrid ConvNeXt + DSI\n(V3+DSI Fusion)"),
+        ("exp21b_trackH_attention_mil_convnext", "V3", "Gated Attn-MIL ConvNeXt\n(Best Pure DL, V3)"),
+        ("exp21a_trackH_attention_mil_dinov2", "V3+DSI", "Hybrid DINOv2 MIL + DSI\n(Best Hybrid, V3+DSI)"),
     ]
     for ci, (fn, vk, title) in enumerate(cm_specs):
         ax = fig.add_subplot(gs_cm[0, ci])

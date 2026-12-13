@@ -55,7 +55,7 @@ flute_number
 6                     5       2    7
 All                  55      29   84
 
-================ CLEAN-84 COHORT (24 experiments) ================
+================ CLEAN-84 COHORT (27 experiments) ================
 
 --- exp00_dsi_baseline_csv_max ---
   V1_p95                  : BA=85.92 [77.3,93.0] | MF1=85.63 [77.0,92.5] | Acc= 86.9 Rec= 89.1 FPR=17.2 Prec= 90.7 | AUC=0.943 PR=0.968 | TN=24 FP=5 FN=6 TP=49 | M75 BA=85.94 MF1=85.94 AUC=0.944 | worn= 20% dep= 67% art= 55% tN=100% tF=100%
@@ -255,6 +255,38 @@ All                  55      29   84
   V2                      : BA=61.76 [50.0,72.5] | MF1=58.94 [47.4,69.0] | Acc= 59.5 Rec= 54.5 FPR=31.0 Prec= 76.9 | AUC=0.698 PR=0.818 | TN=20 FP=9 FN=25 TP=30 | M75 BA=62.74 MF1=61.08 AUC=0.720 | worn=  0% dep= 87% art= 30% tN= 77% tF=100%
   V3                      : BA=59.94 [48.7,70.8] | MF1=56.75 [46.0,66.8] | Acc= 57.1 Rec= 50.9 FPR=31.0 Prec= 75.7 | AUC=0.695 PR=0.791 | TN=20 FP=9 FN=27 TP=28 | M75 BA=60.57 MF1=58.55 AUC=0.706 | worn=  8% dep= 73% art= 35% tN= 83% tF= 87%
   V3+DSI                  : BA=77.21 [67.2,86.3] | MF1=77.43 [67.2,86.0] | Acc= 79.8 Rec= 85.5 FPR=31.0 Prec= 83.9 | AUC=0.863 PR=0.914 | TN=20 FP=9 FN=8 TP=47 | M75 BA=76.87 MF1=77.20 AUC=0.854 | worn= 16% dep= 67% art= 50% tN= 97% tF= 98%
+
+--- exp21a_trackH_attention_mil_dinov2 ---
+  V1_p95                  : BA=78.75 [69.2,87.9] | MF1=77.28 [67.3,86.2] | Acc= 78.6 Rec= 78.2 FPR=20.7 Prec= 87.8 | AUC=0.816 PR=0.871 | TN=23 FP=6 FN=12 TP=43 | M75 BA=78.79 MF1=78.01 AUC=0.819 | worn= 72% dep= 67% art= 80% tN= 30% tF= 67%
+  V1_p99                  : BA=78.65 [69.6,87.5] | MF1=76.41 [66.8,85.4] | Acc= 77.4 Rec= 74.5 FPR=17.2 Prec= 89.1 | AUC=0.816 PR=0.871 | TN=24 FP=5 FN=14 TP=41 | M75 BA=78.34 MF1=76.92 AUC=0.819 | worn= 68% dep= 67% art= 75% tN= 23% tF= 56%
+  V2                      : BA=76.11 [66.3,85.4] | MF1=74.76 [64.8,84.0] | Acc= 76.2 Rec= 76.4 FPR=24.1 Prec= 85.7 | AUC=0.816 PR=0.871 | TN=22 FP=7 FN=13 TP=42 | M75 BA=75.97 MF1=75.26 AUC=0.819 | worn= 72% dep= 60% art= 75% tN= 37% tF= 73%
+  V3                      : BA=78.03 [67.9,87.4] | MF1=77.80 [67.3,87.0] | Acc= 79.8 Rec= 83.6 FPR=27.6 Prec= 85.2 | AUC=0.802 PR=0.868 | TN=21 FP=8 FN=9 TP=46 | M75 BA=78.60 MF1=78.78 AUC=0.796 | worn= 80% dep= 67% art=100% tN= 47% tF= 73%
+  V3+DSI                  : BA=87.55 [80.2,94.5] | MF1=86.03 [78.1,93.5] | Acc= 86.9 Rec= 85.5 FPR=10.3 Prec= 94.0 | AUC=0.912 PR=0.947 | TN=26 FP=3 FN=8 TP=47 | M75 BA=88.31 MF1=87.57 AUC=0.911 | worn= 60% dep= 67% art= 70% tN= 77% tF= 93%
+
+--- exp21b_trackH_attention_mil_convnext ---
+  V1_p95                  : BA=76.30 [66.1,85.9] | MF1=76.30 [66.2,85.6] | Acc= 78.6 Rec= 83.6 FPR=31.0 Prec= 83.6 | AUC=0.867 PR=0.897 | TN=20 FP=9 FN=9 TP=46 | M75 BA=74.70 MF1=74.70 AUC=0.859 | worn= 60% dep= 80% art= 75% tN=  3% tF= 75%
+  V1_p99                  : BA=78.75 [68.8,87.5] | MF1=77.28 [67.2,85.8] | Acc= 78.6 Rec= 78.2 FPR=20.7 Prec= 87.8 | AUC=0.867 PR=0.897 | TN=23 FP=6 FN=12 TP=43 | M75 BA=77.70 MF1=76.74 AUC=0.859 | worn= 60% dep= 80% art= 75% tN=  0% tF= 73%
+  V2                      : BA=80.66 [71.0,89.3] | MF1=80.41 [71.0,88.6] | Acc= 82.1 Rec= 85.5 FPR=24.1 Prec= 87.0 | AUC=0.867 PR=0.897 | TN=22 FP=7 FN=8 TP=47 | M75 BA=80.32 MF1=80.32 AUC=0.859 | worn= 64% dep= 73% art= 80% tN=  0% tF= 78%
+  V3                      : BA=81.57 [72.2,90.1] | MF1=81.57 [72.1,89.9] | Acc= 83.3 Rec= 87.3 FPR=24.1 Prec= 87.3 | AUC=0.832 PR=0.886 | TN=22 FP=7 FN=7 TP=48 | M75 BA=81.41 MF1=81.61 AUC=0.830 | worn= 60% dep= 73% art= 75% tN=  3% tF= 80%
+  V3+DSI                  : BA=83.29 [74.1,91.5] | MF1=83.02 [73.7,90.9] | Acc= 84.5 Rec= 87.3 FPR=20.7 Prec= 88.9 | AUC=0.894 PR=0.935 | TN=23 FP=6 FN=7 TP=48 | M75 BA=83.13 MF1=83.13 AUC=0.896 | worn= 52% dep= 73% art= 60% tN= 83% tF=100%
+
+--- exp22_trackA_masked_ae512_bnd_z64 ---
+  V1_p95                  : BA=70.00 [63.6,76.7] | MF1=60.44 [49.8,70.6] | Acc= 60.7 Rec= 40.0 FPR= 0.0 Prec=100.0 | AUC=0.754 PR=0.879 | TN=29 FP=0 FN=33 TP=22 | M75 BA=69.57 MF1=61.85 AUC=0.732 | worn= 60% dep= 80% art=  5% tN= 87% tF= 95%
+  V1_p99                  : BA=69.09 [62.5,75.5] | MF1=59.15 [48.4,69.3] | Acc= 59.5 Rec= 38.2 FPR= 0.0 Prec=100.0 | AUC=0.754 PR=0.879 | TN=29 FP=0 FN=34 TP=21 | M75 BA=68.48 MF1=60.32 AUC=0.732 | worn= 60% dep= 73% art=  5% tN= 87% tF= 93%
+  V2                      : BA=74.01 [63.9,82.5] | MF1=69.89 [59.5,78.6] | Acc= 70.2 Rec= 61.8 FPR=13.8 Prec= 89.5 | AUC=0.754 PR=0.879 | TN=25 FP=4 FN=21 TP=34 | M75 BA=73.54 MF1=70.62 AUC=0.732 | worn= 80% dep= 93% art= 25% tN=100% tF=100%
+  V3                      : BA=55.58 [44.1,66.4] | MF1=53.03 [42.0,63.1] | Acc= 53.6 Rec= 49.1 FPR=37.9 Prec= 71.1 | AUC=0.665 PR=0.743 | TN=18 FP=11 FN=28 TP=27 | M75 BA=52.77 MF1=50.63 AUC=0.633 | worn= 76% dep= 47% art= 35% tN= 77% tF= 89%
+  V3+DSI                  : BA=76.02 [66.1,84.8] | MF1=73.93 [64.0,82.9] | Acc= 75.0 Rec= 72.7 FPR=20.7 Prec= 87.0 | AUC=0.866 PR=0.914 | TN=23 FP=6 FN=15 TP=40 | M75 BA=75.52 MF1=74.21 AUC=0.863 | worn= 56% dep= 67% art= 40% tN=100% tF=100%
+  [score_ablations]:
+    e_std_p95               : V1_p95: BA=54.83 MF1=42.20 Rec=20.0 FPR=10.3 AUC=0.685 || V1_p99: BA=53.92 MF1=40.71 Rec=18.2 FPR=10.3 AUC=0.685 || V2: BA=69.03 MF1=67.56 Rec=69.1 FPR=31.0 AUC=0.685
+    e_std_top5              : V1_p95: BA=54.83 MF1=42.20 Rec=20.0 FPR=10.3 AUC=0.692 || V1_p99: BA=53.92 MF1=40.71 Rec=18.2 FPR=10.3 AUC=0.692 || V2: BA=64.04 MF1=64.15 Rec=76.4 FPR=48.3 AUC=0.692
+    e_bnd_p95               : V1_p95: BA=58.65 MF1=51.02 Rec=34.5 FPR=17.2 AUC=0.684 || V1_p99: BA=57.74 MF1=49.74 Rec=32.7 FPR=17.2 AUC=0.684 || V2: BA=58.03 MF1=53.51 Rec=43.6 FPR=27.6 AUC=0.684
+    e_bnd_top5              : V1_p95: BA=57.74 MF1=49.74 Rec=32.7 FPR=17.2 AUC=0.683 || V1_p99: BA=57.74 MF1=49.74 Rec=32.7 FPR=17.2 AUC=0.683 || V2: BA=59.84 MF1=55.80 Rec=47.3 FPR=27.6 AUC=0.683
+    e_tip_l1_p95            : V1_p95: BA=58.75 MF1=52.35 Rec=38.2 FPR=20.7 AUC=0.694 || V1_p99: BA=59.56 MF1=52.27 Rec=36.4 FPR=17.2 AUC=0.694 || V2: BA=66.30 MF1=64.34 Rec=63.6 FPR=31.0 AUC=0.694
+    e_tip_l1_top5           : V1_p95: BA=59.66 MF1=53.56 Rec=40.0 FPR=20.7 AUC=0.700 || V1_p99: BA=57.84 MF1=51.13 Rec=36.4 FPR=20.7 AUC=0.700 || V2: BA=66.30 MF1=64.34 Rec=63.6 FPR=31.0 AUC=0.700
+    e_tip_patch_max_p95     : V1_p95: BA=70.00 MF1=60.44 Rec=40.0 FPR=0.0 AUC=0.754 || V1_p99: BA=69.09 MF1=59.15 Rec=38.2 FPR=0.0 AUC=0.754 || V2: BA=74.01 MF1=69.89 Rec=61.8 FPR=13.8 AUC=0.754
+    e_tip_patch_max_top5    : V1_p95: BA=69.18 MF1=60.57 Rec=41.8 FPR=3.4 AUC=0.752 || V1_p99: BA=70.00 MF1=60.44 Rec=40.0 FPR=0.0 AUC=0.752 || V2: BA=74.92 MF1=71.02 Rec=63.6 FPR=13.8 AUC=0.752
+    e_tip_bnd_l1_p95        : V1_p95: BA=62.19 MF1=54.66 Rec=38.2 FPR=13.8 AUC=0.680 || V1_p99: BA=61.29 MF1=53.41 Rec=36.4 FPR=13.8 AUC=0.680 || V2: BA=66.11 MF1=62.67 Rec=56.4 FPR=24.1 AUC=0.680
+    e_tip_bnd_l1_top5       : V1_p95: BA=62.19 MF1=54.66 Rec=38.2 FPR=13.8 AUC=0.685 || V1_p99: BA=61.29 MF1=53.41 Rec=36.4 FPR=13.8 AUC=0.685 || V2: BA=66.11 MF1=62.67 Rec=56.4 FPR=24.1 AUC=0.685
 
 ================ ARCHIVE ALL-105 COHORT (10 experiments) ================
 
