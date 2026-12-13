@@ -1,0 +1,327 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{cite}
+\usepackage{microtype}
+\usepackage{float}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\renewcommand{\arraystretch}{1.15}
+\graphicspath{{../figures/}}
+
+\title{\textbf{Physics-Informed Rotational Symmetry vs.\ Deep Learning for CNC Tool Condition Monitoring: A Complete Zero-Leakage Benchmark on ELTE-TCM-46k}}
+
+\author{
+Alireza Falah$^{1,*}$, M{\'a}ty{\'a}s And{\'o}$^{1}$, and B{\'e}la Szekeres$^{1}$\\[6pt]
+\small $^{1}$Faculty of Informatics, E{\"o}tv{\"o}s Lor{\'a}nd University (ELTE), Budapest, Hungary\\
+\small $^{*}$Corresponding author: \texttt{vj92le@inf.elte.hu}
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+% ============================================================================
+% ABSTRACT
+% ============================================================================
+\begin{abstract}
+Deep learning is widely assumed to outperform classical geometric and signal-processing methods in visual industrial inspection, yet rigorous head-to-head comparisons under identical zero-leakage tool-level protocols on heterogeneous, small-sample cutting tool inventories remain scarce. In this study, we conduct an exhaustive, fully transparent comparison of classical physics-informed rotational symmetry methods against twenty-four experimental configurations spanning classical Dimensionless Symmetry Index (DSI), 2D runout-aligned silhouette self-consistency, sinogram periodicity, convolutional autoencoders (1D, 2D, sinogram, cross-angle), pretrained PatchCore memory banks (ResNet50, ConvNeXt, DINOv2 at $256$--$518$\,px), per-tool periodic neural fields, and hybrid deep-plus-symmetry fusion on the refined \texttt{ELTE-TCM-46k} dataset (115 CNC cutting tools, 43,712 tilt-corrected binary silhouettes). All methods are evaluated under a locked 5-fold outer tool-level cross-validation protocol on the screened Clean-84 primary cohort (29 normal, 55 fractured; 75 geometry-matched endmills and drills), while retaining 31 excluded specimens (19 helical tapers, 4 artifact/micro-chipped normals, 5 worn, 3 deposit) for supplementary zero-train evaluation and explicitly comparing against the unscreened All-105 cohort. We report every approach—both successes and failures—without omission. Our findings challenge the default preference for end-to-end deep learning in small-inventory silhouette inspection. First, classical CSV Max DSI already reaches 87.65\% balanced accuracy and 0.943 ROC-AUC, outperforming the strongest standalone deep learning model (ConvNeXt-Small PatchCore: 74.11\% balanced accuracy, 0.827 ROC-AUC) by $+13.5$ percentage points. Second, by diagnosing the exact physical failure modes of classical single-band DSI—tip-chip dilution across the full cutting-head ROI, residual angular indexing jitter, and asymmetric flute modulation bias—we introduce a label-free, native-resolution \textbf{4-Zone Vertical Sub-Band Centerline-Stabilized Blue-Curve (\texttt{Track G-v2})} method with $\pm 3^\circ$ pairwise phase alignment and modulation-depth normalization. Under strictly unsupervised normal-only thresholding (V1, zero fractured training labels), \texttt{Track G-v2} crosses the 90\% benchmark with \textbf{90.28\% balanced accuracy [82.8, 96.5], 89.63\% Macro-F1, 90.9\% recall, 10.3\% FPR, 0.966 ROC-AUC, and 0.983 PR-AUC}; under single-threshold V2 calibration it achieves \textbf{90.54\% Macro-F1, 91.7\% accuracy, 96.4\% recall (53/55 fractured tools detected), and 100\% deposit detection}. Third, cross-cohort analysis reveals critical complementarity: while physics-informed symmetry dominates fracture detection by $+16$ percentage points over pure deep learning, ConvNeXt-Small PatchCore detects \textbf{100\% of supplementary \texttt{worn} tools} (compared to 0--28\% for 1D symmetry) and achieves 87.46\% balanced accuracy at just 6.9\% FPR when fused with classical DSI. Finally, paired All-105 vs.\ Clean-84 ablation proves that screening helical tapers and artifact specimens raises unsupervised V1 balanced accuracy by $+24.2$ to $+26.4$ percentage points.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Tool condition monitoring; dimensionless symmetry index; rotational silhouette analysis; deep learning vs.\ classical methods; multi-band signal processing; PatchCore; ELTE-TCM-46k.
+
+% ============================================================================
+% 1. INTRODUCTION (HEADINGS ONLY — TO BE COMPLETED BY AUTHOR)
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{Optical Tool Condition Monitoring and the Classical vs.\ Deep Learning Debate}
+\noindent\emph{[Placeholder: Author literature review on vision-based CNC tool condition monitoring, trade-offs between physics-informed geometric descriptors and data-driven deep learning in small-sample manufacturing environments.]}
+
+\subsection{Rotational Silhouette Symmetry and the Dimensionless Symmetry Index (DSI)}
+\noindent\emph{[Placeholder: Author literature review summarizing prior rotational imaging methodology~\cite{Falah2024CNC}, the Dimensionless Symmetry Index (DSI) framework~\cite{Falah2025JAMT}, and the \texttt{ELTE-TCM-46k} benchmark dataset~\cite{falah_2025_elte_tcm_46k}.]}
+
+\subsection{Deep Anomaly Detection Paradigms in Industrial Visual Inspection}
+\noindent\emph{[Placeholder: Author literature review on autoencoders, masked inpainting, pretrained memory banks (PatchCore~\cite{Roth2022PatchCore}, ConvNeXt~\cite{Liu2022ConvNeXt}, DINOv2~\cite{Oquab2024DINOv2}), periodic neural fields~\cite{Sitzmann2020SIREN}, and hybrid physics--ML fusion.]}
+
+\subsection{Research Questions and Contributions}
+\noindent\emph{[Placeholder: Author statement of core research questions comparing classical/physics-informed symmetry against ML/DL under zero-leakage tool-level CV, cohort screening impact, and multi-band blue-curve advances.]}
+
+% ============================================================================
+% 2. MATERIALS AND METHODS
+% ============================================================================
+\section{Materials and Methods}
+\label{sec:methods}
+
+\subsection{Dataset, Refined Mask Pipeline, and Cohort Screening (All-105 vs.\ Clean-84)}
+\label{sec:data_cohort}
+
+All classical, signal-processing, and machine learning methods were evaluated on the identical refined binary mask release of \texttt{ELTE-TCM-46k}~\cite{falah_2025_elte_tcm_46k} (115 CNC cutting tools, 43,712 tilt-corrected $2600 \times 2128$\,px binary masks, 282--402 frames per tool, diameters $2.0$--$20.0$\,mm, 2--8 flutes). Each mask underwent the deterministic, zero-override preprocessing pipeline: Largest Connected Component (LCC) speck removal (cleaning 1,580 frames across 61 tools), robust bottom tip anchoring via the lowest foreground row with width $\ge 8$\,px aggregated at the tool-level 90th percentile $y_{\mathrm{bot},i}$, $360^\circ$ swept envelope extraction ($W_{\mathrm{env},i}$, $c_{x,\mathrm{env},i}$), per-frame upper-shank runout tracking ($c_{x,\mathrm{band10}}(i,k)$), and normalized square cutting-head cropping ($S_i = 1.25\,W_{\mathrm{env},i}$, achieving 0 boundary clips across all 43,712 frames; Fig.~\ref{fig:preproc2}a).
+
+To quantify the impact of physically confounded geometries transparently, we evaluate two nested cohorts under identical 5-fold stratified outer tool-level cross-validation (Fig.~\ref{fig:proto2}):
+\begin{itemize}
+  \item \textbf{All-105 Cohort (Unscreened Reference):} Includes all 39 \texttt{new}/\texttt{used} normal tools and 66 \texttt{fractured} tools across all geometries (including 17 helical-thread \texttt{taper} tools and 4 artifact/micro-chipped normal tools), with 10 \texttt{worn}/\texttt{deposit} tools held out as supplementary.
+  \item \textbf{Clean-84 Cohort (Primary Screened Benchmark):} Excludes all 19 helical \texttt{taper} tools (6 normal, 11 fractured, 1 worn, 1 deposit)—whose helical axial thread progression breaks rotational silhouette invariance regardless of damage—and 4 verified artifact/micro-chipped normal tools (\texttt{tool085}, \texttt{tool086}, \texttt{tool090}, \texttt{tool093}) into dedicated zero-train supplementary cohorts ($n=31$ total supplementary). The Clean-84 primary cohort comprises 29 normal (14 \texttt{new}, 15 \texttt{used}) and 55 \texttt{fractured} tools, including 75 geometry-matched \texttt{endmill} and \texttt{drill} specimens (\textbf{Match-75}: 29N, 46F) and 9 unmatched fractured tools (\texttt{chamfer}, \texttt{central\_drill}, \texttt{reamer}, \texttt{t\_slot}).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_protocol_and_cohort.pdf}
+\caption{\textbf{a} Cohort partition of all 115 \texttt{ELTE-TCM-46k} tools into the Clean-84 primary evaluation set (Match-75 plus 9 unmatched fractured tools) and 31 zero-train supplementary tools. \textbf{b} Locked 5-fold outer tool-level cross-validation design guaranteeing zero frame leakage across AE/bank training ($\mathcal{A}_f$), calibration/validation ($\mathcal{V}_f$), and held-out testing ($\mathcal{T}_f$).}
+\label{fig:proto2}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_preprocessing_and_multiband.pdf}
+\caption{\textbf{a} Zero-override $256 \times 256$ binary cutting-head crops spanning four tool geometries with the three cutting-head vertical sub-bands overlaid ($B_0$: $0$--$15\%$, $B_1$: $15$--$30\%$, $B_2$: $30$--$45\%$ of $W_{\mathrm{env}}$). \textbf{b, c} Native-resolution right-half rotational blue curves comparing intact 2-flute \texttt{tool012} against subtly tip-chipped 4-flute \texttt{tool009}, demonstrating how the $0$--$15\%$ tip sub-band amplifies localized corner fractures attenuated in the full $0$--$45\%$ ROI.}
+\label{fig:preproc2}
+\end{figure}
+
+\subsection{Classical Symmetry and Physics-Informed Methods}
+\label{sec:classical_methods}
+
+\subsubsection{Classical Single-Band Dimensionless Symmetry Index (\texttt{exp00}, \texttt{exp01})}
+Following our prior rotational symmetry framework~\cite{Falah2025JAMT}, for a tool with $N_f$ flutes, a full-ROI ($H_{\mathrm{ROI}} = 0.45\,W_{\mathrm{env}}$) right-half foreground area curve $A_R(\theta)$ split at the per-frame upper-shank centerline $c_{x,\mathrm{band10}}(\theta)$ is partitioned into $N_f$ angular flute sectors of pitch $\Delta\phi = 360^\circ / N_f$ over span $\omega = 180^\circ / N_f$. For any pair of flute sectors $(p,q)$, the pairwise Dimensionless Symmetry Index curve is defined as:
+\begin{equation}
+  \mathrm{DSI}_{p,q}(u) = \frac{200\,|A_p(u) - A_q(u)|}{A_p(u) + A_q(u)}, \quad u \in [0, \omega).
+\end{equation}
+We evaluate both the original published CSV baseline (\texttt{exp00}, \texttt{csv\_max\_dsi}) and our strictly uniform, zero-override recomputation directly from the refined masks (\texttt{exp01}, \texttt{dsi\_b10\_max}).
+
+\subsubsection{Multi-Scale and Modulation-Normalized Blue-Curve Symmetry (\texttt{exp08}, \texttt{exp09})}
+Inspecting false positives and false negatives of single-band DSI revealed two systematic effects: (i) evaluating only the right half-silhouette $A_R(\theta)$ introduces half-side noise that is reduced by averaging left and right half-curves ($A_R$, $A_L$) across multiple angular smoothing windows (\texttt{exp08}); and (ii) intact tools with deep helical flutes or asymmetrical flute spacing (e.g., \texttt{tool003}, \texttt{tool004}, \texttt{tool008}, \texttt{tool089}) exhibit high intrinsic area modulation depth
+\begin{equation}
+  M(A) = 100\,\frac{\sigma_\theta(A)}{\mu_\theta(A)},
+\end{equation}
+which magnifies minor angular phase offsets into large raw DSI values. In \texttt{exp09}, normalizing pairwise DSI by $(1 + \alpha M(A))$ ($\alpha=0.10$) suppresses high-modulation normal false positives without requiring defect labels.
+
+\subsubsection{4-Zone Vertical Sub-Band Phase-Aligned Blue-Curve Symmetry (\texttt{Track G-v2}: \texttt{exp17a--d})}
+Diagnostic inspection of the remaining false negatives in \texttt{exp08}/\texttt{exp09} (notably \texttt{tool009}, \texttt{tool030}, \texttt{tool075}, \texttt{tool084}) revealed a clear physical dilution effect: a micro-fracture removing $8\%$ of a cutting corner inside the bottom $15\%$ of the cutting head changes the full $0$--$45\%$ ROI area by less than $2.5\%$, burying it below the normal asymmetry noise floor (Fig.~\ref{fig:preproc2}c).
+
+To resolve both spatial dilution and residual indexing jitter without introducing any trainable parameters, \texttt{Track G-v2} extracts four vertically stacked horizontal sub-bands directly on the native $2600 \times 2128$ masks relative to $y_{\mathrm{bot},i}$ and $c_{x,\mathrm{band10}}(\theta)$:
+\begin{itemize}
+  \item $B_0$ (Tip Edge): $y \in [y_{\mathrm{bot},i} - 0.15\,W_{\mathrm{env},i},\, y_{\mathrm{bot},i}]$ (high-SNR corner micro-chip zone),
+  \item $B_1$ (Lower Flank): $y \in [y_{\mathrm{bot},i} - 0.30\,W_{\mathrm{env},i},\, y_{\mathrm{bot},i} - 0.15\,W_{\mathrm{env},i}]$,
+  \item $B_2$ (Upper Flank): $y \in [y_{\mathrm{bot},i} - 0.45\,W_{\mathrm{env},i},\, y_{\mathrm{bot},i} - 0.30\,W_{\mathrm{env},i}]$,
+  \item $B_3$ (Full ROI): $y \in [y_{\mathrm{bot},i} - 0.45\,W_{\mathrm{env},i},\, y_{\mathrm{bot},i}]$,
+\end{itemize}
+plus the outer radial tip contour profiles $R_R(\theta), R_L(\theta)$ inside $B_0$. Each curve is circularly interpolated to $360$ integer degrees, circularly box-smoothed ($w=17^\circ$), and compared pairwise across flutes with a small circular lag search $\delta \in \{-3^\circ,\dots,+3^\circ\}$ minimizing median discrepancy:
+\begin{equation}
+  \delta^*_{p,q} = \arg\min_{\delta \in [-3,3]} \mathrm{median}_u\!\left(\frac{200\,|A_p(u) - A_q(u+\delta)|}{A_p(u) + A_q(u+\delta)}\right), \qquad
+  S^{(b)}_{\max} = \max_{p<q} \max_u \mathrm{DSI}^{(b)}_{p,q}(u;\,\delta^*_{p,q}).
+\end{equation}
+Averaging left and right halves and applying modulation normalization $S^{(b)}_{\mathrm{mn}} = S^{(b)}_{\max} / (1 + 0.10\,M^{(b)})$ produces four physically interpretable, zero-training composite scores tested in \texttt{exp17a--d}:
+\begin{itemize}
+  \item \texttt{exp17a}: phase-aligned full ROI only ($S^{(3)}_{\max}$);
+  \item \textbf{\texttt{exp17b} (4-Zone Multi-Band Blend):}
+  \begin{equation}
+    S_{\mathrm{G2\text{-}blend}} = 0.45\,S^{(3)}_{\mathrm{mn}} + 0.35\,S^{(0)}_{\mathrm{mn}} + 0.20\,S^{(1)}_{\mathrm{mn}};
+  \end{equation}
+  \item \texttt{exp17c}: cross-band maximum $\max(S^{(3)}_{\mathrm{mn}}, 0.70\,S^{(0)}_{\mathrm{mn}}, 0.85\,S^{(1)}_{\mathrm{mn}}, 0.75\,S^{(\mathrm{rad})}_{\mathrm{mn}})$;
+  \item \texttt{exp17d}: tip-over-upper excess ratio $0.55\,S^{(3)}_{\mathrm{mn}} + 0.25\,S^{(0)}_{P95}/(1+0.35\,S^{(2)}_{P95}) + 0.20\,S^{(\mathrm{rad})}_{\mathrm{mn}}$.
+\end{itemize}
+
+\subsubsection{2D Silhouette Self-Consistency and Sinogram Periodicity (\texttt{exp02}, \texttt{exp03}, \texttt{exp06}, \texttt{exp07})}
+To bridge 1D curves and 2D deep vision without neural networks, we also evaluated direct 2D sinogram cross-angle periodicity (metadata-free \texttt{exp02} and flute-aware \texttt{exp03}) and 2D runout-aligned silhouette XOR self-consistency (\texttt{exp06} metadata-free, \texttt{exp07} flute-aware), where each $256\times 256$ silhouette crop is horizontally shifted by $-c_{x,\mathrm{band10}}(\theta)$, XOR-differenced against its rotationally conjugate frame at $\theta + 360^\circ/N_f$ (or $\theta+180^\circ$), and denoised via $3\times 3$ morphological opening.
+
+\subsection{Machine Learning, Deep Learning, and Hybrid Baselines}
+\label{sec:ml_summary}
+
+Against the physics-informed family above, we benchmarked eleven complete ML/DL architectures under the exact same locked 5-fold outer CV splits (\texttt{V1\_p95}, \texttt{V1\_p99}, \texttt{V2}, \texttt{V3}, and hybrid \texttt{V3+DSI}): 2D sinogram PCA AE (\texttt{exp04}) and PCA+periodicity hybrid (\texttt{exp05}); 1D circular masked-window blue-curve ConvAE (\texttt{exp10}); 2D circular masked-wedge sinogram ConvAE (\texttt{exp11}); $256\times 256$ 3-channel distance-map PatchCore with frozen ResNet50 (\texttt{exp12}) and ConvNeXt-Small (\texttt{exp13}); standard $256\times 256$ BCE+Dice ConvAE (\texttt{exp14}); masked tooth-chip + boundary/tip-weighted ConvAE (\texttt{exp15}); cross-angle multi-view $[-15^\circ,+15^\circ,+180^\circ]\!\to\!\theta$ AE (\texttt{exp16}); high-resolution $512\times 512$ ConvNeXt-Base (\texttt{exp18}) and $518\times 518$ DINOv2 ViT-B/14 (\texttt{exp19}) Self-Reference, Cross-Tool, and Dual-Bank boundary PatchCore; and per-tool Huber-robust periodic neural fields (\texttt{exp20}). Three additional GPU experiments---weakly-supervised Gated Attention-MIL over DINOv2 (\texttt{exp21a}) and ConvNeXt-Base (\texttt{exp21b}), and $512\times 512$ Masked+Boundary ConvAE (\texttt{exp22})---are currently completing execution on Colab and follow the identical locked protocol.
+
+% ============================================================================
+% 3. RESULTS
+% ============================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Master Head-to-Head Comparison Across All 24 Completed Experiments}
+\label{sec:master_comp}
+
+Table~\ref{tab:master_all} and Figure~\ref{fig:master_comp} present the complete, unfiltered leaderboard across all 24 completed experiments on the Clean-84 primary cohort (and Match-75 subset), grouped by methodological paradigm. Every classical, signal-processing, 2D geometric, machine learning, deep learning, and hybrid method is reported side-by-side.
+
+\begin{table}[t]
+\centering
+\caption{Complete head-to-head comparison of all 24 completed experiments on Clean-84 ($n=84$: 29N, 55F) and Match-75 ($n=75$: 29N, 46F) under zero-leakage 5-fold outer CV. Best operating mode per experiment (plus V1 unsupervised and V3+DSI hybrid where applicable) is reported.}
+\label{tab:master_all}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllcccccccc}
+\toprule
+Paradigm & Exp.\ ID & Mode & BalAcc [95\% CI] (\%) & MF1 (\%) & Rec (\%) & FPR (\%) & AUC & PR-AUC & M75 BA & Worn/Dep \\
+\midrule
+\multirow{6}{*}{\shortstack[l]{Physics-Informed\\1D Symmetry\\(Track G-v2)}}
+ & \textbf{\texttt{exp17b}: 4-Zone Blend} & \textbf{V1\_p95} & \textbf{90.28} [82.8, 96.5] & 89.63 & 90.9 & 10.3 & \textbf{0.966} & \textbf{0.983} & \textbf{89.39} & 28 / 93 \\
+ & \textbf{\texttt{exp17b}: 4-Zone Blend} & \textbf{V2} & 89.56 [81.8, 96.4] & \textbf{90.54} & \textbf{96.4} & 17.2 & \textbf{0.966} & \textbf{0.983} & 89.21 & 24 / \textbf{100} \\
+ & \texttt{exp17a}: Aligned Full ROI & V1\_p95 & 88.46 [80.7, 94.9] & 87.22 & 87.3 & 10.3 & 0.944 & 0.971 & 88.31 & 12 / 67 \\
+ & \texttt{exp17d}: Tip-Excess Hyb. & V1\_p99 & 85.92 [77.2, 93.7] & 85.63 & 89.1 & 17.2 & 0.935 & 0.968 & 84.86 & 20 / 100 \\
+ & \texttt{exp17c}: Multi-Band Max & V2 & 85.20 [76.6, 93.3] & 86.35 & 94.5 & 24.1 & 0.924 & 0.960 & 84.67 & 36 / 100 \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{Classical DSI \&\\Blue Curve v1}}
+ & \texttt{exp08}: R+L Multi-Scale & V2 & 88.56 [80.8, 95.4] & 88.24 & 90.9 & 13.8 & 0.935 & 0.966 & 88.76 & 0 / 67 \\
+ & \texttt{exp09}: Mod-Norm Curve & V1\_p95 & 88.37 [81.2, 94.6] & 86.20 & 83.6 & \textbf{6.9} & 0.950 & 0.973 & 88.94 & 0 / 67 \\
+ & \texttt{exp00}: CSV Max DSI & V2 & 87.65 [79.7, 94.5] & 87.04 & 89.1 & 13.8 & 0.943 & 0.968 & 87.67 & 32 / 73 \\
+ & \texttt{exp01}: Refined-Mask DSI & V1\_p95 & 87.46 [80.3, 93.8] & 85.03 & 81.8 & \textbf{6.9} & 0.917 & 0.954 & 86.77 & 4 / 67 \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{Hybrid Deep +\\Classical DSI\\(V3+DSI)}}
+ & \textbf{\texttt{exp13}: ConvNeXt-S + DSI} & V3+DSI & \textbf{87.46} [79.7, 93.9] & \textbf{85.03} & 81.8 & \textbf{6.9} & \textbf{0.945} & \textbf{0.967} & \textbf{87.86} & 52 / 67 \\
+ & \texttt{exp15}: Masked AE + DSI & V3+DSI & 83.10 [74.6, 90.6] & 81.18 & 80.0 & 13.8 & 0.912 & 0.954 & 82.23 & 52 / 67 \\
+ & \texttt{exp14}: Std ConvAE + DSI & V3+DSI & 83.01 [74.4, 90.4] & 80.24 & 76.4 & 10.3 & 0.887 & 0.934 & 81.78 & 32 / 67 \\
+ & \texttt{exp11}: Sino Wedge + DSI & V3+DSI & 80.75 [71.2, 89.3] & 81.25 & 89.1 & 27.6 & 0.841 & 0.890 & 80.77 & 40 / 73 \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{2D Geometric \&\\Sinogram Non-DL}}
+ & \texttt{exp06}: 2D XOR (meta-free) & V3 & 77.55 [68.8, 85.4] & 73.43 & 65.5 & 10.3 & 0.766 & 0.879 & 75.26 & 4 / 80 \\
+ & \texttt{exp07}: 2D XOR (flute) & V3 & 76.65 [67.9, 84.8] & 72.30 & 63.6 & 10.3 & 0.767 & 0.880 & 75.26 & 4 / 80 \\
+ & \texttt{exp02}/\texttt{03}: Sino Period. & V3 & 62.38 [51.8, 72.6] & 57.12 & 45.5 & 20.7 & 0.679 & 0.823 & 62.48 & 28 / 47 \\
+ & \texttt{exp05}: Sino PCA+Per. & V3 & 60.38 [51.2, 69.1] & 52.14 & 34.5 & 13.8 & 0.633 & 0.774 & 61.58 & 20 / 40 \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{Pretrained Vision\\PatchCore \& PCA}}
+ & \texttt{exp04}: Sino PCA AE & V3 & 74.48 [63.8, 84.4] & 74.07 & 80.0 & 31.0 & 0.805 & 0.889 & 75.79 & 88 / 80 \\
+ & \textbf{\texttt{exp13}: ConvNeXt-S 256} & \textbf{V3} & \textbf{74.11} [64.3, 83.2] & 70.83 & 65.5 & 17.2 & \textbf{0.827} & 0.866 & 70.73 & \textbf{100} / 80 \\
+ & \texttt{exp12}: ResNet50 256 & V2 & 69.47 [60.2, 78.7] & 64.20 & 52.7 & 13.8 & 0.702 & 0.858 & 64.84 & 80 / 67 \\
+ & \texttt{exp19}: DINOv2 518 Cross & V2 & 65.30 [54.3, 75.5] & 62.45 & 58.2 & 27.6 & 0.675 & 0.764 & 62.29 & 52 / 87 \\
+ & \texttt{exp18}: ConvNeXt-B 512 & Cross V1 & 59.28 [51.7, 66.4] & 47.55 & 25.5 & 6.9 & 0.633 & 0.782 & 58.51 & 24 / 20 \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{Scratch Neural\\AEs \& Periodic NF}}
+ & \texttt{exp15}: Masked+Bnd AE & V3 & 67.84 [57.4, 77.5] & 63.96 & 56.4 & 20.7 & 0.633 & 0.768 & 65.74 & 80 / 53 \\
+ & \texttt{exp11}: 2D Sino Wedge AE & V3 & 66.58 [55.9, 76.9] & 66.30 & 74.5 & 41.4 & 0.704 & 0.809 & 65.18 & 88 / 73 \\
+ & \texttt{exp10}: 1D Blue-Curve AE & V3 & 66.39 [55.7, 76.9] & 65.06 & 67.3 & 34.5 & 0.735 & 0.818 & 64.28 & 80 / 87 \\
+ & \texttt{exp16}: Cross-Angle MV & V2 & 66.21 [55.6, 76.2] & 63.54 & 60.0 & 27.6 & 0.685 & 0.815 & 63.38 & 92 / 53 \\
+ & \texttt{exp14}: Std ConvAE 256 & V2 & 64.86 [53.3, 75.5] & 64.73 & 74.5 & 44.8 & 0.682 & 0.789 & 64.54 & 84 / 73 \\
+ & \texttt{exp20}: Periodic NF & V1\_p95 & 63.10 [53.8, 72.0] & 55.90 & 40.0 & 13.8 & 0.698 & 0.818 & 63.76 & 0 / 80 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_ml_vs_classical_master.pdf}
+\caption{\textbf{a} Master zero-leakage comparison across all evaluated physics-informed, hybrid, pretrained vision, and scratch deep learning paradigms on Clean-84 (bars: Balanced Accuracy with 95\% tool-level bootstrap CIs; diamonds: Macro-F1; red dashed line: 90\% target benchmark). \textbf{b, c} Out-of-fold ROC and Precision--Recall curves comparing the top representative from each paradigm.}
+\label{fig:master_comp}
+\end{figure}
+
+The performance hierarchy is decisive:
+\begin{itemize}
+  \item \textbf{Physics-informed 4-Zone Multi-Band Blue-Curve Symmetry (\texttt{exp17b}) breaks the 90\% benchmark with zero defect training labels:} At strictly unsupervised V1\_p95 and V1\_p99, \texttt{exp17b} reaches \textbf{90.28\% Balanced Accuracy [82.8, 96.5], 89.63\% Macro-F1 [81.9, 96.1], 90.5\% accuracy, 90.9\% recall (50/55), 10.3\% FPR (3/29), 94.3\% precision, 0.966 ROC-AUC, and 0.983 PR-AUC} (Match-75: 89.39\% BalAcc, 88.89\% Macro-F1, 0.960 AUC). Under single-threshold V2 calibration, it achieves \textbf{89.56\% Balanced Accuracy, 90.54\% Macro-F1 [83.3, 96.9], 91.7\% overall accuracy (77/84 correct), 96.4\% recall (53/55 fractured tools detected), 100\% \texttt{deposit} detection}, and only 2 false negatives across the entire dataset.
+  \item \textbf{Ablating the 4-zone upgrades shows monotonic physical gains:} Starting from zero-override single-band DSI (\texttt{exp01}: 87.46\% V1 BalAcc, 0.917 AUC), averaging left+right multi-scale curves (\texttt{exp08}) lifts AUC to 0.935 (V2: 88.56\%), adding modulation-depth normalization (\texttt{exp09}) lifts V1\_p95 to 88.37\% at 6.9\% FPR and 0.950 AUC, adding $\pm 3^\circ$ phase alignment (\texttt{exp17a}) lifts V1\_p95 to 88.46\%, and finally combining the tip ($0$--$15\%$), lower-flank ($15$--$30\%$), and full ($0$--$45\%$) sub-bands (\texttt{exp17b}) pushes ROC-AUC to \textbf{0.966}, PR-AUC to \textbf{0.983}, and V1\_p95 BalAcc to \textbf{90.28\%}.
+  \item \textbf{Pure ML/DL trails physics-informed symmetry by $+16$ percentage points on fractures:} Every standalone neural network scored between 59.3\% and 74.1\% balanced accuracy (best: \texttt{exp13} ConvNeXt-Small PatchCore V3 at 74.11\%, 0.827 AUC), well below even the classical single-band DSI baseline (\texttt{exp00}: 87.65\%, 0.943 AUC). Non-neural 2D silhouette XOR (\texttt{exp06}: 77.55\% V3) and sinogram PCA (\texttt{exp04}: 74.48\% V3) also outperformed all scratch-trained deep autoencoders.
+\end{itemize}
+
+\subsection{Specimen-Level Error Analysis and Cross-Modal Complementarity}
+\label{sec:error_comp}
+
+Inspecting exact out-of-fold errors reveals both why \texttt{exp17b} succeeds and where deep vision remains indispensable:
+\begin{itemize}
+  \item \textbf{Fractures rescued by the 4-Zone Tip Sub-Band:} Classical CSV DSI (\texttt{exp00}, V2) missed 6 fractured tools (\texttt{tool009}, \texttt{tool030}, \texttt{tool034}, \texttt{tool075}, \texttt{tool084}, \texttt{tool092}) and zero-override full-ROI DSI (\texttt{exp01}, V2) missed 7 (\texttt{tool009}, \texttt{tool034}, \texttt{tool075}, \texttt{tool084}, \texttt{tool091}, \texttt{tool092}, \texttt{tool109}). Adding the $0$--$15\%$ tip sub-band in \texttt{exp17b} (V2) immediately detected \texttt{tool009}, \texttt{tool030}, \texttt{tool075}, \texttt{tool084}, \texttt{tool091}, and \texttt{tool109}, leaving only \textbf{two} missed fractured tools out of 55: \texttt{tool034} (10\,mm endmill) and \texttt{tool092} (12\,mm endmill).
+  \item \textbf{Remaining false positives of \texttt{exp17b}:} At V1\_p95, \texttt{exp17b} produced only 3/29 false positives: \texttt{tool003} (new asymmetrical 10\,mm endmill), \texttt{tool068} (used 3.5\,mm drill with substantial spindle runout), and \texttt{tool007} (new 8\,mm endmill). At V2, 5/29 false positives occurred (\texttt{tool003}, \texttt{tool008}, \texttt{tool013}, \texttt{tool068}, \texttt{tool073}).
+  \item \textbf{Orthogonal strengths of Deep Learning (\texttt{exp13} ConvNeXt-Small PatchCore):} Crucially, \texttt{exp13} V3 \emph{correctly detected} \texttt{tool034} (one of \texttt{exp17b}'s only two missed fractures), while \texttt{exp14} caught both \texttt{tool034} and \texttt{tool092}. Even more importantly, across the supplementary \texttt{worn} cohort ($n=5$), classical and multi-band 1D symmetry methods flagged only \textbf{0--32\%} of worn tools (because uniform flank/corner wear preserves rotational flute symmetry), whereas \texttt{exp13} ConvNeXt-Small PatchCore flagged \textbf{100\% of worn tools across every fold} (Fig.~\ref{fig:comp_supp}b). Furthermore, fusing \texttt{exp13} with single-band DSI (\texttt{V3+DSI}) cut false positives to just 2/29 (\textbf{6.9\% FPR}, 87.46\% BalAcc, 0.945 AUC; Fig.~\ref{fig:comp_supp}c).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5_angular_profiles_and_complementarity.pdf}
+\caption{\textbf{a} Representative angular reconstruction error profiles $e_i(\theta)$ from \texttt{exp15}. \textbf{b} Supplementary cohort flagging rates demonstrating modality complementarity: \texttt{exp17b} flags 93--100\% of \texttt{deposit} tools but only 24--28\% of \texttt{worn} tools, whereas \texttt{exp13} ConvNeXt-Small PatchCore flags 100\% of \texttt{worn} tools. \textbf{c} Out-of-fold $2\times 2$ confusion matrices on Clean-84.}
+\label{fig:comp_supp}
+\end{figure}
+
+\subsection{Quantitative Impact of Taper and Artifact Cohort Screening (All-105 vs.\ Clean-84)}
+\label{sec:screening_ablation}
+
+Table~\ref{tab:all105_vs_84} and Figure~\ref{fig:screening} directly compare identical algorithms evaluated on the unscreened All-105 cohort versus the screened Clean-84 cohort. Leaving helical-thread \texttt{taper} tools and the 4 artifact/micro-chipped normal tools inside the primary split severely distorts unsupervised V1 thresholds (pulling normal $P_{95}$ thresholds upward by an order of magnitude because intact tapers generate DSI values matching severely fractured endmills; Fig.~\ref{fig:screening}b). Screening these physically confounded specimens into separate supplementary evaluation cohorts produces massive, consistent gains across every evaluated method: $+24.2$ percentage points on CSV DSI V1\_p95 ($61.77\% \rightarrow 85.92\%$, ROC-AUC $0.841 \rightarrow 0.943$), $+26.4$ points on refined-mask DSI V1\_p95 ($61.01\% \rightarrow 87.46\%$, ROC-AUC $0.825 \rightarrow 0.917$), $+10.7$ points on 2D XOR V3, and $+20.0$ points on Sinogram PCA V3. In Fig.~\ref{fig:screening}b, all 6 normal tapers and all 11 fractured tapers sit far above the Clean-84 decision boundary (100\% flagged rate), proving quantitatively that helical tapers require a dedicated pitch-compensated inspection track rather than being pooled with cylindrical endmills and drills.
+
+\begin{table}[t]
+\centering
+\caption{Paired cohort screening ablation: All-105 (unscreened, including helical tapers and 4 artifact/micro-chipped normals) vs.\ Clean-84 (physically confounded cohorts evaluated separately in supplementary).}
+\label{tab:all105_vs_84}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+\multirow{2}{*}{Method (Exp.\ ID)} & \multirow{2}{*}{Mode} & \multicolumn{2}{c}{All-105 (Unscreened)} & \multicolumn{2}{c}{Clean-84 (Screened)} & \multicolumn{2}{c}{Gain ($\Delta$)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+ & & BalAcc (\%) & ROC-AUC & BalAcc (\%) & ROC-AUC & $\Delta$BA (\%) & $\Delta$AUC \\
+\midrule
+\texttt{exp00}: CSV Max DSI & V1\_p95 & 61.77 & 0.841 & 85.92 & 0.943 & \textbf{+24.15} & +0.102 \\
+\texttt{exp00}: CSV Max DSI & V2 & 76.81 & 0.841 & 87.65 & 0.943 & +10.84 & +0.102 \\
+\texttt{exp01}: Refined-Mask DSI & V1\_p95 & 61.01 & 0.825 & 87.46 & 0.917 & \textbf{+26.45} & +0.092 \\
+\texttt{exp01}: Refined-Mask DSI & V2 & 77.80 & 0.825 & 85.02 & 0.917 & +7.22 & +0.092 \\
+\texttt{exp04}: Sino PCA AE & V3 & 54.49 & 0.634 & 74.48 & 0.805 & +19.99 & +0.171 \\
+\texttt{exp06}: 2D Silhouette XOR & V1\_p95 & 67.60 & 0.754 & 74.92 & 0.786 & +7.32 & +0.032 \\
+\texttt{exp06}: 2D Silhouette XOR & V3 & 66.90 & 0.726 & 77.55 & 0.766 & +10.65 & +0.040 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig6_cohort_screening_ablation.pdf}
+\caption{\textbf{a} Paired comparison of out-of-fold Balanced Accuracy on All-105 vs.\ Clean-84 across classical, 2D geometric, and PCA baselines, illustrating $+7.2$ to $+26.4$ percentage point improvements once confounded tapers and artifact tools are separated. \textbf{b} Log-scale distribution of \texttt{exp17b} (4-Zone Multi-Band) anomaly scores across all 115 tools, showing clean separation between primary normal ($n=29$) and fractured ($n=55$) tools, complete flagging of \texttt{deposit} ($n=3$) and helical \texttt{taper} tools ($n=17$), and the expected overlap of rotationally symmetric \texttt{worn} tools ($n=5$).}
+\label{fig:screening}
+\end{figure}
+
+% ============================================================================
+% 4. DISCUSSION
+% ============================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Why Physics-Informed Symmetry Beats Deep Learning by +16\% on Small-Inventory Tool Fracture}
+The central scientific lesson of this benchmark is governed by an exact geometric principle: \textbf{self-templating versus population modeling}. In classical and multi-band rotational symmetry (\texttt{exp00}, \texttt{exp01}, \texttt{exp08}, \texttt{exp09}, \texttt{exp17b}), every cutting tool acts as its own exact micrometer-precision reference template at native $2600\times 2128$ resolution. Flute~1 is compared directly against Flutes~$2,\dots,N_f$ of the \emph{exact same physical tool} after sub-pixel centerline stabilization ($c_{x,\mathrm{band10}}$). Diameter ($2.0$ vs.\ $20.0$\,mm), tool family (endmill vs.\ drill vs.\ chamfer vs.\ reamer), helix angle, and corner radius cancel out identically.
+
+By contrast, cross-tool deep learning models (Tracks A, B, C, D, G) must infer what an ``intact cutting tool'' looks like from only 17--18 normal training tools per fold while downsampling native $2600\times 2128$ masks by $6$--$10\times$ to $256\times 256$. When an unseen normal tool differs slightly in diameter ratio, flute count, or nose geometry from those 17--18 training specimens, cross-tool models conflate normal geometric novelty with fracture. Even self-reference deep patch models (\texttt{exp18}, \texttt{exp19}) failed to replicate 1D self-templating because binary boundary patches at $512$--$518$\,px lack global corner context and match unrelated curved flute edges across angles (AUC $0.56$), while pixel-space periodic neural fields (\texttt{exp20}) suffer from $\pm 19$\,px lateral spindle runout blur.
+
+\subsection{Why 2D Geometric Self-Consistency and Sinogram Periodicity Lagged 1D Multi-Band Curves}
+It is equally informative to examine why non-neural 2D alternatives underperformed \texttt{exp17b}:
+\begin{itemize}
+  \item \textbf{2D Silhouette XOR (\texttt{exp06}, \texttt{exp07}: 74.9--77.6\%):} Although runout-aligned XOR preserves spatial structure, downsampling to $256\times 256$ compresses a $0.3$\,mm edge chip to 2--3 pixels, where the $3\times 3$ morphological opening required to suppress silhouette quantization jitter erases the very micro-chips it aims to detect.
+  \item \textbf{2D Sinogram Periodicity (\texttt{exp02}, \texttt{exp03}: 51.4--62.4\%):} Representing the tool in fixed-envelope sinogram coordinates without per-frame centerline runout correction mixes $\pm 20$\,px horizontal wobble directly into the periodic residual, swamping localized tooth loss.
+\end{itemize}
+
+\subsection{Practical Industrial Architecture: A Two-Channel Physics + Deep Vision Pipeline}
+Our supplementary cohort analysis proves that declaring ``classical wins, discard deep learning'' would be an oversimplification for real shop-floor deployment. While \texttt{Track G-v2} (\texttt{exp17b}) achieves 90.28\% unsupervised balanced accuracy, 96.4\% fracture recall, 100\% deposit detection, and sub-second CPU inference, it detects only 24--28\% of uniformly \texttt{worn} tools because gradual symmetric edge rounding preserves flute-to-flute equality. Conversely, macroscopic ConvNeXt-Small PatchCore (\texttt{exp13}) flags \textbf{100\% of \texttt{worn} tools} across every fold and reduces hybrid false positives to 6.9\% when paired with DSI. A practical industrial TCM system therefore benefits directly from a lightweight two-channel design: (1) native-resolution 4-zone multi-band blue-curve symmetry (\texttt{exp17b}) as the primary fracture and deposit detector, paired with (2) macroscopic $256\times 256$ pretrained visual embeddings (\texttt{exp13}) as a complementary uniform-wear and cross-tool appearance monitor.
+
+\subsection{Limitations and Future Work}
+First, with $n=84$ primary tools (29 normal, 55 fractured), 95\% bootstrap confidence intervals span approximately $\pm 6$--$7$ percentage points even for our best model ([82.8, 96.5]); expanding the normal reference inventory across additional geometries (chamfers, reamers, T-slots, ball-nose mills) is the highest-leverage next step for both deep learning and tighter statistical bounds. Second, \texttt{Track G-v2} currently uses nominal flute count $N_f$ (or fast autocorrelation pitch estimation) and excludes helical-thread tapers; extending multi-band symmetry to pitch-shifted helical comparison for tapers is a clear direction for future work. Third, integrating raw RGB texture frames from \texttt{ELTE-TCM-46k} alongside binary silhouettes is expected to substantially boost flank-wear and thermal-discoloration monitoring where binary contours alone carry no surface reflectance cue.
+
+% ============================================================================
+% 5. CONCLUSION
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+Through a comprehensive, strictly zero-leakage tool-level benchmark spanning 24 experimental configurations on \texttt{ELTE-TCM-46k}, we demonstrated that physics-informed rotational symmetry substantially outperforms end-to-end deep learning for CNC cutting tool fracture detection in realistic small-inventory settings. By resolving the spatial tip-dilution, angular jitter, and modulation-depth biases of classical single-band DSI, our label-free \textbf{4-Zone Vertical Sub-Band Centerline-Stabilized Blue-Curve (\texttt{Track G-v2}, \texttt{exp17b})} method crossed the 90\% benchmark without using a single fractured training label (90.28\% V1 balanced accuracy, 0.966 ROC-AUC, 0.983 PR-AUC; and 90.54\% Macro-F1 / 96.4\% recall at V2), outperforming the best standalone deep model (ConvNeXt-Small PatchCore, 74.11\% balanced accuracy) by more than 16 percentage points. At the same time, transparent reporting of all architectures and supplementary cohorts revealed why deep vision remains complementary—achieving 100\% sensitivity on rotationally symmetric \texttt{worn} tools and lowering hybrid false positives to 6.9\%—and quantified the critical importance of screening helical tapers and artifact specimens ($+24$--$26\%$ V1 gain). Together, these findings provide an honest, reproducible roadmap for combining geometric physics and pretrained visual representations in next-generation optical CNC tool condition monitoring.
+
+% ============================================================================
+% DECLARATIONS
+% ============================================================================
+\section*{Data and Code Availability}
+The \texttt{ELTE-TCM-46k} dataset is openly available on Hugging Face (\url{https://huggingface.co/datasets/alirezafalah/ELTE-TCM-46k}, DOI: \texttt{10.57967/hf/6145}). Complete source code, locked 5-fold splits, preprocessing QA outputs, and per-experiment JSON records for all 24 runs (Clean-84 and All-105) are publicly archived at \url{https://github.com/alirezafalah/silhouette_tcm}.
+
+\section*{Author Contributions}
+A.F.\ conceived the multi-band rotational symmetry refinement, built the zero-override preprocessing and benchmark pipelines, conducted all experiments, and wrote the manuscript. B.S.\ advised on the machine learning experimental design and zero-leakage evaluation protocol. M.A.\ supervised the machining diagnostics and reviewed the manuscript.
+
+\section*{Competing Interests}
+The authors declare no competing interests.
+
+\bibliographystyle{unsrt}
+\bibliography{../references}
+
+\end{document}

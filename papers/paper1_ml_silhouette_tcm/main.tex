@@ -1,0 +1,407 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{cite}
+\usepackage{microtype}
+\usepackage{float}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\renewcommand{\arraystretch}{1.15}
+\graphicspath{{../figures/}}
+
+\title{\textbf{Deep Anomaly Detection on Rotational CNC Cutting Tool Silhouettes: What Works, What Fails, and Why Under Strict Tool-Level Zero-Leakage Evaluation}}
+
+\author{
+Alireza Falah$^{1,*}$, M{\'a}ty{\'a}s And{\'o}$^{1}$, and B{\'e}la Szekeres$^{1}$\\[6pt]
+\small $^{1}$Faculty of Informatics, E{\"o}tv{\"o}s Lor{\'a}nd University (ELTE), Budapest, Hungary\\
+\small $^{*}$Corresponding author: \texttt{vj92le@inf.elte.hu}
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+% ============================================================================
+% ABSTRACT
+% ============================================================================
+\begin{abstract}
+Vision-based tool condition monitoring (TCM) from high-resolution rotational silhouettes offers an illumination-robust and non-contact route to inspecting industrial CNC cutting tools, yet machine learning benchmarks on small, heterogeneous tool inventories frequently suffer from frame-level data leakage, uncontrolled geometric confounding, or selective reporting of favorable architectures. In this study, we formulate and exhaustively evaluate a zero-leakage, tool-level deep anomaly detection benchmark on the refined \texttt{ELTE-TCM-46k} dataset comprising 115 cutting tools and 43,712 tilt-corrected binary silhouette masks ($2600 \times 2128$\,px). We first introduce a deterministic, zero-override preprocessing and cutting-head extraction pipeline that eliminates hanging-speck tip drift and yields zero boundary clipping across all 43,712 frames. Under a locked 5-fold outer tool-level cross-validation protocol on the screened primary cohort of 84 tools (29 normal, 55 fractured; 75 geometry-matched endmills and drills), while retaining 31 excluded tools (19 helical tapers, 4 artifact/micro-chipped normal tools, 5 worn tools, and 3 deposit tools) for transparent supplementary evaluation, we systematically investigate twelve machine learning and deep learning paradigms across five distinct representation tracks: (i) standard and masked/boundary-weighted 2D convolutional autoencoders (Track~A), (ii) periodic cross-angle multi-view autoencoders and per-tool Huber-robust periodic neural fields (Track~B), (iii) 2D rotational sinogram PCA and masked-wedge convolutional autoencoders (Track~C), (iv) pretrained multi-scale PatchCore memory banks using ResNet50, ConvNeXt-Small, ConvNeXt-Base, and DINOv2 ViT-B/14 at $256\times 256$, $512\times 512$, and $518\times 518$ resolutions under both cross-tool and self-reference regimes (Track~D), and (v) circular 1D masked-window autoencoders on rotational silhouette curves (Track~G). We report every model, ablation, and negative finding without omission. Three central conclusions emerge. First, global normal-only reconstruction autoencoders trained from scratch on 17--18 normal tools per fold plateau at 61.9--67.8\% balanced accuracy because cross-tool geometric diversity (diameters $2.0$--$20.0$\,mm, 2--6 flutes, drills vs.\ endmills) overwhelms localized 1--3\% corner fractures; nevertheless, masked tooth-chip corruption and tip-localized boundary/patch scoring consistently improve unsupervised V1 balanced accuracy by $+9.1$ to $+18.6$ percentage points. Second, pretrained ConvNeXt-Small PatchCore on 3-channel distance-transformed $256\times 256$ silhouettes achieves the strongest standalone deep learning performance (74.11\% balanced accuracy, 0.827 ROC-AUC) and detects 100\% of supplementary \texttt{worn} tools across all folds, whereas increasing spatial resolution to $512\times 512$--$518\times 518$ with narrow boundary patches degrades performance (58.1--65.3\%) due to loss of macroscopic corner context. Third, fusing deep visual features with classical rotational symmetry via strictly out-of-fold V3 logistic regression lifts ConvNeXt-Small PatchCore to 87.46\% balanced accuracy, 6.9\% false positive rate, and 0.945 ROC-AUC (87.86\% on geometry-matched tools), demonstrating genuine cross-modal complementarity between deep appearance representations and geometric symmetry.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Tool condition monitoring; CNC cutting tools; silhouette anomaly detection; convolutional autoencoders; PatchCore; zero-leakage cross-validation; ELTE-TCM-46k.
+
+% ============================================================================
+% 1. INTRODUCTION (HEADINGS ONLY — TO BE COMPLETED BY AUTHOR)
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{Industrial Motivation for Non-Contact Vision-Based Tool Condition Monitoring}
+\noindent\emph{[Placeholder: Author literature review on CNC machining failures, economic impact of tool fracture and wear, and motivation for indirect vs.\ direct optical/vision-based TCM.]}
+
+\subsection{Rotational Imaging and Silhouette Representations in Cutting Tool Inspection}
+\noindent\emph{[Placeholder: Author literature review on 360$^\circ$ rotational imaging, silhouette extraction, prior ELTE-TCM-46k dataset~\cite{falah_2025_elte_tcm_46k}, and classical rotational symmetry monitoring~\cite{Falah2024CNC,Falah2025JAMT}.]}
+
+\subsection{Machine Learning and Deep Anomaly Detection for Small-Sample Industrial Inspection}
+\noindent\emph{[Placeholder: Author literature review on reconstruction-based autoencoders, masked/denoising anomaly detection, memory-bank feature methods (PatchCore~\cite{Roth2022PatchCore}, ConvNeXt~\cite{Liu2022ConvNeXt}, DINOv2~\cite{Oquab2024DINOv2}), periodic implicit representations~\cite{Sitzmann2020SIREN}, and multiple-instance learning~\cite{Ilse2018ABMIL}.]}
+
+\subsection{Evaluation Pitfalls, Data Leakage, and Study Objectives}
+\noindent\emph{[Placeholder: Author overview of frame-level vs.\ tool-level leakage, geometry confounding, and specific contributions of the present benchmark.]}
+
+% ============================================================================
+% 2. MATERIALS AND METHODS
+% ============================================================================
+\section{Materials and Methods}
+\label{sec:methods}
+
+\subsection{Dataset and Cohort Screening}
+\label{sec:dataset}
+
+All experiments were conducted on the refined binary mask release of the \texttt{ELTE-TCM-46k} dataset~\cite{falah_2025_elte_tcm_46k}, consisting of 115 industrial CNC cutting tools imaged over full $360^\circ$ rotations at native resolution $2600 \times 2128$\,px (height $\times$ width), totaling 43,712 tilt-corrected binary silhouette masks. Frame counts per tool range from 282 to 402 (median 365 frames, nominal angular increment $\approx 1^\circ$). Nominal tool diameters span $2.0$\,mm to $20.0$\,mm (median $8.4$\,mm), with flute counts distributed across 2 flutes ($n=25$), 3 flutes ($n=26$), 4 flutes ($n=55$), 5 flutes ($n=1$), 6 flutes ($n=7$), and 8 flutes ($n=1$). Across all 115 tools, ground-truth condition labels comprise 14 \texttt{new}, 25 \texttt{used}, 66 \texttt{fractured}, 6 \texttt{worn}, and 4 \texttt{deposit} tools spanning seven geometric tool families: \texttt{endmill} ($n=70$), \texttt{taper} ($n=19$), \texttt{drill} ($n=14$), \texttt{chamfer} ($n=7$), \texttt{central\_drill} ($n=2$), \texttt{reamer} ($n=2$), and \texttt{t\_slot} ($n=1$).
+
+A rigorous pre-modeling cohort audit identified two physically confounded subsets that violate standard rotational fracture-detection assumptions and would corrupt normal-only training manifolds if left unscreened:
+\begin{enumerate}
+  \item \textbf{Helical-thread \texttt{taper} tools ($n=19$):} 6 \texttt{used}, 11 \texttt{fractured}, 1 \texttt{worn} (\texttt{tool043}), and 1 \texttt{deposit} (\texttt{tool039}). Unlike cylindrical endmills and twist drills, taper/threading tools exhibit continuous axial thread pitch progression and steep conical silhouettes that produce large asymmetric silhouette excursions even when intact.
+  \item \textbf{Artifact-affected and micro-chipped normal tools ($n=4$):} \texttt{tool085} and \texttt{tool086} exhibit acquisition/segmentation artifacts distorting their rotational profiles, while \texttt{tool090} and \texttt{tool093} contain documented edge micro-chipping in inspection notes despite being labeled \texttt{used}.
+\end{enumerate}
+
+Rather than silently discarding these specimens or non-fracture defect states, we partition all 115 tools into a locked \textbf{Clean-84 primary evaluation cohort} and six \textbf{supplementary evaluation cohorts} ($n=31$) evaluated strictly at inference time without ever entering training or threshold calibration (Fig.~\ref{fig:protocol}a, Table~\ref{tab:cohort}). Within the Clean-84 cohort (29 normal = 14 \texttt{new} + 15 \texttt{used}; 55 \texttt{fractured}), 75 tools belong to geometry-matched families containing both normal and fractured instances (\texttt{endmill}: 22N/40F; \texttt{drill}: 7N/6F), forming the \textbf{Match-75} subset, while 9 fractured tools belong to unmatched geometries (\texttt{chamfer}: 5, \texttt{central\_drill}: 2, \texttt{reamer}: 1, \texttt{t\_slot}: 1). Reporting both Clean-84 and Match-75 simultaneously guards against models exploiting geometry shortcuts (e.g., flagging any unfamiliar tool type as anomalous). Clean asymmetrical intact endmills (\texttt{tool003}, \texttt{tool004}, \texttt{tool008}, \texttt{tool031}, \texttt{tool089}, \texttt{tool099}) and verified clean small-diameter drills (\texttt{tool068}, \texttt{tool073}, \texttt{tool105}) were explicitly retained in the primary normal set.
+
+\begin{table}[t]
+\centering
+\caption{Partition of all 115 cutting tools in \texttt{ELTE-TCM-46k} into the Clean-84 primary evaluation cohort (split into Match-75 geometry-matched and 9 unmatched fractured tools) and the 31 supplementary zero-train evaluation tools.}
+\label{tab:cohort}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+Cohort Role & Tool Family / Subgroup & Normal (New/Used) & Fractured & Other & Total \\
+\midrule
+\multirow{2}{*}{Primary: Match-75} & \texttt{endmill} & 22 (12 / 10) & 40 & 0 & 62 \\
+ & \texttt{drill} & 7 (2 / 5) & 6 & 0 & 13 \\
+\midrule
+\multirow{4}{*}{Primary: Unmatched (9)} & \texttt{chamfer} & 0 & 5 & 0 & 5 \\
+ & \texttt{central\_drill} & 0 & 2 & 0 & 2 \\
+ & \texttt{reamer} & 0 & 1 & 0 & 1 \\
+ & \texttt{t\_slot} & 0 & 1 & 0 & 1 \\
+\midrule
+\textbf{Primary Subtotal (Clean-84)} & \textbf{All primary families} & \textbf{29 (14 / 15)} & \textbf{55} & \textbf{0} & \textbf{84} \\
+\midrule
+\multirow{5}{*}{Supplementary (31)} & Non-taper \texttt{worn} (\texttt{tool033,035,056,057,076}) & 0 & 0 & 5 & 5 \\
+ & Non-taper \texttt{deposit} (\texttt{tool023,024,069}) & 0 & 0 & 3 & 3 \\
+ & Artifact / micro-chipped normals (\texttt{tool085,086,090,093}) & 4 (0 / 4) & 0 & 0 & 4 \\
+ & Helical \texttt{taper} (normal / fractured) & 6 (0 / 6) & 11 & 0 & 17 \\
+ & Helical \texttt{taper} other (\texttt{tool039} dep., \texttt{tool043} worn) & 0 & 0 & 2 & 2 \\
+\midrule
+\textbf{Dataset Total} & \textbf{All 115 tools (43,712 frames)} & \textbf{39 (14 / 25)} & \textbf{66} & \textbf{10} & \textbf{115} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_protocol_and_cohort.pdf}
+\caption{\textbf{a} Partition of the 115 \texttt{ELTE-TCM-46k} tools (43,712 rotational silhouettes) into the Clean-84 primary evaluation cohort (75 geometry-matched endmills/drills plus 9 unmatched fractured tools) and 31 zero-train supplementary tools. \textbf{b} Locked zero-leakage 5-fold outer tool-level cross-validation split (\texttt{outer\_5fold\_v2\_clean84.json}); all frames from any single cutting tool reside strictly within one partition.}
+\label{fig:protocol}
+\end{figure}
+
+\subsection{Deterministic Zero-Override Silhouette Preprocessing and ROI Extraction}
+\label{sec:preproc}
+
+A critical requirement for fair machine learning evaluation on binary tool masks is that preprocessing must be completely label-free, uniform across all 115 tools, and free of per-tool manual overrides. Each native $2600 \times 2128$ binary mask $B_{i,k} \in \{0, 1\}$ (tool $i$, frame $k$, rotation angle $\theta_{i,k}$) was processed through four deterministic stages:
+\begin{enumerate}
+  \item \textbf{Largest Connected Component (LCC) Cleanup:} External contours are extracted and only the largest foreground component is retained, removing isolated dust specks and background glare droplets (affecting 1,580 frames across 61 tools).
+  \item \textbf{Robust Tip Anchor:} To prevent thin 2--3\,px hanging segmentation fibers (observed on intact tools such as \texttt{tool045} and \texttt{tool111}) from shifting the bottom tip coordinate by 80--135\,px, the per-frame tip row $y_{\mathrm{bot}}(i,k)$ is defined as the lowest row containing at least $8$ foreground pixels. The tool-level axial anchor is set to the 90th percentile across the full rotation, $y_{\mathrm{bot},i} = P_{90,k}(y_{\mathrm{bot}}(i,k))$.
+  \item \textbf{Swept Cutting-Head Envelope and Square Crop:} Within a dynamic cutting-head region of height $H_{\mathrm{ROI},i} = 0.45\,W_{\mathrm{env},i}$ above $y_{\mathrm{bot},i}$, the full $360^\circ$ swept horizontal span $[x_{\min,i}, x_{\max,i}]$ defines the swept envelope width $W_{\mathrm{env},i} = x_{\max,i} - x_{\min,i}$ and center $c_{x,\mathrm{env},i} = \tfrac{1}{2}(x_{\min,i} + x_{\max,i})$. A square crop of side length
+  \begin{equation}
+    S_i = 1.25\,W_{\mathrm{env},i}
+  \end{equation}
+  is horizontally centered at $c_{x,\mathrm{env},i}$ and bottom-aligned to $y_{\mathrm{bot},i} + 0.08\,W_{\mathrm{env},i}$, providing a consistent scale-normalized view of the cutting tip across tool diameters from $2.0$\,mm to $20.0$\,mm. Across all 43,712 frames of all 115 tools, automated quality assurance verified \textbf{0 left clips, 0 right clips, and 0 bottom clips} (Fig.~\ref{fig:preproc}a).
+  \item \textbf{Binary Downsampling and Distance-Transform Channels:} Square crops are resized using nearest-neighbor interpolation (\texttt{INTER\_NEAREST}) to $256 \times 256$ and $512 \times 512$ binary masks without grey-level anti-aliasing artifacts. For pretrained RGB vision backbones (Track~D), each binary mask $M \in \{0,1\}^{H\times W}$ is converted into a 3-channel geometric tensor $[M,\, D_{\mathrm{in}}(M),\, D_{\mathrm{out}}(M)]$, where $D_{\mathrm{in}}$ and $D_{\mathrm{out}}$ denote normalized Euclidean signed distance transforms inside and outside the tool boundary, providing smooth spatial gradients to ImageNet-pretrained convolutional and transformer filters.
+\end{enumerate}
+
+In parallel, per-frame horizontal spindle runout was tracked via the centroid $c_{x,\mathrm{band10}}(i,k)$ computed over the narrow upper shank band ($10\%$ height) above the cutting flutes. Across the 115 tools, median maximum horizontal runout deviation from $c_{x,\mathrm{env},i}$ was $19.2$\,px (median per-tool standard deviation $7.09$\,px, maximum $171.3$\,px), an observation that proves decisive when diagnosing pixel-space periodic models in Section~\ref{sec:discussion}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_preprocessing_and_multiband.pdf}
+\caption{\textbf{a} Normalized $256 \times 256$ binary cutting-head crops produced by the zero-override extraction pipeline across four contrasting tool families (\texttt{tool001} intact 6-flute endmill, \texttt{tool002} intact 2-flute drill, \texttt{tool021} severely fractured 6-flute endmill, and \texttt{tool077} fractured 6-flute T-slot cutter), overlaid with the three cutting-head vertical sub-bands ($B_0$: $0$--$15\%$, $B_1$: $15$--$30\%$, $B_2$: $30$--$45\%$ of $W_{\mathrm{env}}$). \textbf{b, c} Native-resolution centerline-stabilized rotational area curves comparing an intact 2-flute endmill (\texttt{tool012}) against a subtly tip-fractured 4-flute endmill (\texttt{tool009}), illustrating why localized tip defects are attenuated in full-ROI signals yet amplified in the lower tip sub-band.}
+\label{fig:preproc}
+\end{figure}
+
+\subsection{Zero-Leakage 5-Fold Outer Tool-Level Evaluation Protocol}
+\label{sec:protocol}
+
+All models were evaluated under a single locked 5-fold outer stratified tool-level cross-validation split (\texttt{outer\_5fold\_v2\_clean84.json}, seed~42; Fig.~\ref{fig:protocol}b). Every frame belonging to a given tool resides exclusively in one partition. In each outer fold $f \in \{0,\dots,4\}$:
+\begin{itemize}
+  \item \textbf{Held-out test set ($\mathcal{T}_f$):} 5--6 normal tools + 11 fractured tools (strictly untouched until final scoring).
+  \item \textbf{Normal-only representation training set ($\mathcal{A}_f$):} 17--18 normal tools (75\% of non-test normals), used exclusively to train autoencoders, PCA subspaces, or PatchCore memory banks.
+  \item \textbf{Fold-internal validation/calibration set ($\mathcal{V}_f$):} 6 normal tools (remaining 25\% of non-test normals, strictly disjoint from $\mathcal{A}_f$) + 44 non-test fractured tools.
+\end{itemize}
+
+Following three progressively informative operating modes designed to separate pure unsupervised anomaly detection from threshold-calibrated and multi-feature classification:
+\begin{itemize}
+  \item \textbf{V1 (Strictly Unsupervised Normal-Only Thresholding):} Decision thresholds $\tau_{\mathrm{V1,p95}}$ and $\tau_{\mathrm{V1,p99}}$ are set solely from the 95th and 99th percentiles of anomaly scores on $\mathcal{V}_f^{\mathrm{normal}}$ (zero fractured labels ever used).
+  \item \textbf{V2 (Single-Scalar Calibrated Threshold):} A single scalar threshold $\tau_{\mathrm{V2}}$ is chosen on $\mathcal{V}_f = \mathcal{V}_f^{\mathrm{normal}} \cup \mathcal{V}_f^{\mathrm{fractured}}$ to maximize balanced accuracy (explicitly chosen instead of raw accuracy or F1 to prevent threshold collapse under the $6{:}44$ validation class ratio).
+  \item \textbf{V3 (Low-Dimensional Feature Fusion Classifier):} A class-balanced $L_2$-regularized logistic regression model is trained on $\mathcal{V}_f$ using compact per-tool summary descriptors (mean, $P_{95}$, top-5\%, variance, and angular contrast of frame anomaly scores, log-stabilized via $\log(1+\max(0,x))$), with regularization $C \in \{10^{-3},\dots,10^2\}$ selected strictly via nested inner stratified CV inside $\mathcal{V}_f$.
+  \item \textbf{V3+DSI (Hybrid Deep + Classical Symmetry Fusion):} Identical nested-CV V3 protocol augmenting each deep model's fold-internal descriptors with the zero-override refined-mask classical Dimensionless Symmetry Index (\texttt{dsi\_b10\_max}) to test whether learned visual representations add value beyond classical rotational symmetry.
+\end{itemize}
+
+Out-of-fold (OOF) predictions across all five test folds ($\bigcup_{f=0}^{4}\mathcal{T}_f$, $N=84$) are pooled to compute Balanced Accuracy, Macro-F1, Recall (fractured detection rate), False Positive Rate (FPR), Precision, ROC-AUC, and PR-AUC. Uncertainty is quantified via 2,000-resample tool-level stratified bootstrap 95\% confidence intervals. Supplementary cohorts ($n=31$) are scored by all five fold models and reported via mean fold flagging rate.
+
+\subsection{Investigated Machine Learning and Deep Learning Tracks}
+\label{sec:models}
+
+To systematically probe which architectural inductive biases succeed or fail on binary rotational silhouettes, we implemented and benchmarked twelve ML/DL models organized into five methodological tracks (Table~\ref{tab:tracks}).
+
+\begin{table}[t]
+\centering
+\caption{Summary of all machine learning and deep learning tracks evaluated on the Clean-84 zero-leakage benchmark.}
+\label{tab:tracks}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllp{5.2cm}}
+\toprule
+Exp. ID & Track & Input Representation & Training Data & Core Mechanism / Inductive Bias \\
+\midrule
+\texttt{exp04} & C & 2D Sinogram ($5\times 180\times 128$) & $\mathcal{A}_f$ (17--18N) & Linear PCA reconstruction subspace ($k$ comps) \\
+\texttt{exp10} & G & 1D Blue curves ($3\times 360$) & $\mathcal{A}_f$ (17--18N) & Circular 1D ConvAE with $20^\circ$ masked-window inpainting ($z=48$) \\
+\texttt{exp11} & C & 2D Sinogram ($5\times 180\times 128$) & $\mathcal{A}_f$ (17--18N) & Circular-padded 2D ConvAE with $30^\circ$ masked-wedge inpainting ($z=48$) \\
+\texttt{exp12} & D & $256^2$ 3-ch distance crop & $\mathcal{A}_f$ (17--18N) & Frozen ResNet50 ($8\times 8$ features) PatchCore $k$-NN memory bank \\
+\texttt{exp13} & D & $256^2$ 3-ch distance crop & $\mathcal{A}_f$ (17--18N) & Frozen ConvNeXt-Small ($8\times 8$) PatchCore $k$-NN memory bank \\
+\texttt{exp14} & A & $256^2$ binary silhouette & $\mathcal{A}_f$ (17--18N) & Standard 2D Silhouette ConvAE ($z=64$), BCE + Dice loss \\
+\texttt{exp15} & A & $256^2$ binary silhouette & $\mathcal{A}_f$ (17--18N) & Masked tooth-chip corruption ($p=0.75$) + boundary/tip-weighted ConvAE ($z=64$) \\
+\texttt{exp16} & B & Multi-view $256^2$ $[-15^\circ,+15^\circ,+180^\circ]$ & $\mathcal{A}_f$ (17--18N) & Cross-angle multi-view prediction AE ($z=64$), boundary/tip loss \\
+\texttt{exp18} & D & $512^2$ 3-ch distance crop & Self / $\mathcal{A}_f$ & ConvNeXt-Base high-res boundary PatchCore (Self-Ref., Cross-Tool, Dual) \\
+\texttt{exp19} & D & $518^2$ 3-ch distance crop & Self / $\mathcal{A}_f$ & DINOv2 ViT-B/14 ($37\times 37$ tokens) boundary PatchCore (SR, Cross, Dual) \\
+\texttt{exp20} & B & $256^2$ binary sequence & Per-tool (0 train) & Per-tool Huber-robust periodic Fourier neural field ($K$ harmonics) \\
+\texttt{exp21a/b}$^\dagger$ & H & $518^2$/$512^2$ embeddings & $\mathcal{V}_f$ (weakly sup.) & Weakly-supervised Gated Attention-MIL over full rotation bags \\
+\texttt{exp22}$^\dagger$ & A & $512^2$ binary silhouette & $\mathcal{A}_f$ (17--18N) & High-resolution $512\times 512$ Masked + Boundary-Weighted ConvAE ($z=64$) \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\newline\scriptsize{$^\dagger$\texttt{exp21a/b} and \texttt{exp22} are currently completing GPU training on Colab; architecture definitions are locked in \texttt{src/models/} and metrics will be populated upon final synchronization.}
+\end{table}
+
+\subsubsection{Track A: 2D Silhouette Convolutional Autoencoders (\texttt{exp14}, \texttt{exp15}, \texttt{exp22})}
+Following standard silhouette reconstruction anomaly detection, a 5-stage strided convolutional encoder maps each $256\times 256$ binary crop $x_{i,k}$ to a 64-dimensional latent bottleneck $z \in \mathbb{R}^{64}$ and decodes a predicted probability mask $\hat{x}_{i,k} \in [0,1]^{256\times 256}$. In \texttt{exp14} (standard baseline), training minimizes unweighted binary cross-entropy plus soft Dice loss~\cite{Milletari2016Dice}:
+\begin{equation}
+  \mathcal{L}_{\mathrm{std}}(x, \hat{x}) = \mathrm{BCE}(x, \hat{x}) + \lambda\,\mathcal{L}_{\mathrm{Dice}}(x, \hat{x}), \quad \lambda = 1.0.
+\end{equation}
+To address the tendency of standard AEs to copy localized edge notches through high-capacity filters, \texttt{exp15} introduces two domain-specific modifications: (i) \emph{synthetic boundary-chip masking} ($p=0.75$), where random rectangular or semicircular edge cutouts are removed from the input silhouette near the cutting-tip boundary while requiring the decoder to reconstruct the clean intact mask; and (ii) \emph{spatial boundary and tip-weighted loss}, applying elevated pixel weights $w(u,v)$ within a morphological boundary band ($r=6$\,px) and the lower cutting-tip zone.
+
+To systematically quantify how anomaly localization affects detection, we evaluate five frame-level error formulations on every Track~A and Track~B model, aggregated per tool using both the 95th percentile ($P_{95}$) and top-5\% mean across rotation angles $\theta$:
+\begin{enumerate}
+  \item $e_{\mathrm{std}}(\theta)$: global unweighted BCE + Dice reconstruction error;
+  \item $e_{\mathrm{bnd}}(\theta)$: $L_1$ error restricted to the morphological silhouette contour band;
+  \item $e_{\mathrm{tip\_l1}}(\theta)$: $L_1$ error restricted to the lower cutting-tip ROI;
+  \item $e_{\mathrm{tip\_bnd}}(\theta)$: $L_1$ error restricted to the intersection of the cutting-tip ROI and silhouette boundary;
+  \item $e_{\mathrm{tip\_patch}}(\theta)$: maximum $9\times 9$ average-pooled $L_1$ error inside the cutting-tip ROI, isolating compact micro-fractures without averaging over intact flute regions.
+\end{enumerate}
+
+\subsubsection{Track B: Rotational Cross-Angle and Per-Tool Periodic Models (\texttt{exp16}, \texttt{exp20})}
+Because intact cutting tools exhibit rotational self-consistency across viewing angles, \texttt{exp16} trains a multi-view autoencoder that takes three neighboring/opposite frames at relative angular offsets $\Delta\theta \in \{-15^\circ, +15^\circ, +180^\circ\}$ stacked as a 3-channel input and predicts the target frame at angle $\theta$. Any localized tooth fracture visible at $\theta$ cannot be faithfully interpolated from intact neighboring/opposite angles.
+
+In contrast, \texttt{exp20} eliminates cross-tool training altogether by fitting a lightweight \emph{per-tool Huber-robust periodic neural field} independently to each tool's $360^\circ$ silhouette sequence. Taking Fourier angular harmonics $[\cos(m\theta), \sin(m\theta)]_{m=1}^{M}$ (plus low-order radial/spatial coordinates) as input, a compact MLP is trained with robust Huber loss so that periodic intact flute geometry is fitted accurately while localized non-periodic tooth fractures remain high-residual outliers.
+
+\subsubsection{Track C and Track G: Rotational Sinogram and 1D Curve Autoencoders (\texttt{exp04}, \texttt{exp10}, \texttt{exp11})}
+Rather than encoding individual 2D frames independently, Track~C compresses each tool's entire $360^\circ$ rotation into a compact 5-channel 2D rotational sinogram of shape $5 \times 180 \times 128$ (angular bins $\times$ vertical height slices capturing left/right width, half-areas, and boundary derivatives). We evaluate both a linear normal-only PCA autoencoder (\texttt{exp04}) and a circular-padded 2D convolutional autoencoder trained via $30^\circ$ masked-wedge inpainting (\texttt{exp11}). Analogously, Track~G (\texttt{exp10}) trains a circular-padded 1D convolutional autoencoder ($z=48$) with $20^\circ$ masked-window inpainting directly on each tool's 3-channel normalized rotational area curves ($3 \times 360$).
+
+\subsubsection{Track D: Pretrained Multi-Scale PatchCore Memory Banks (\texttt{exp12}, \texttt{exp13}, \texttt{exp18}, \texttt{exp19})}
+To bypass the severe sample-size bottleneck of training deep encoders from scratch on 17--18 normal tools, Track~D extracts dense spatial patch embeddings from frozen pretrained vision backbones applied to the 3-channel distance-transformed silhouette crops and scores test patches by $k$-nearest-neighbor ($k$-NN) distance to a coreset memory bank~\cite{Roth2022PatchCore}. We systematically test two spatial scales and two reference paradigms:
+\begin{itemize}
+  \item \textbf{Macroscopic $256 \times 256$ Cross-Tool PatchCore (\texttt{exp12}, \texttt{exp13}):} Frozen ResNet50~\cite{He2016ResNet} and ConvNeXt-Small~\cite{Liu2022ConvNeXt} extract $8\times 8$ spatial feature maps (each cell spanning a $32\times 32$\,px receptive footprint covering an entire cutting corner) from normal training tools $\mathcal{A}_f$.
+  \item \textbf{High-Resolution $512 \times 512$ / $518 \times 518$ Boundary PatchCore (\texttt{exp18}, \texttt{exp19}):} Frozen ConvNeXt-Base ($512\times 512$) and DINOv2 ViT-B/14~\cite{Oquab2024DINOv2} ($518\times 518$, $37\times 37$ patch grid, $14\times 14$\,px patches) restrict scoring to boundary-adjacent patches and evaluate three memory-bank configurations: (i) \emph{Self-Reference (SR)}, comparing each frame's patches against the same tool's own frames at angular separation $|\Delta\theta| \ge 30^\circ$; (ii) \emph{Cross-Tool}, comparing against $\mathcal{A}_f$; and (iii) \emph{Dual-Bank V3}, combining SR and Cross-Tool statistics.
+\end{itemize}
+
+% ============================================================================
+% 3. RESULTS
+% ============================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Complete Zero-Leakage Performance Across All ML and DL Tracks}
+\label{sec:res_master}
+
+Table~\ref{tab:ml_master} reports complete out-of-fold results across all eleven completed machine learning and deep learning experiments on both the Clean-84 cohort and the geometry-matched Match-75 subset, alongside 95\% tool-level bootstrap confidence intervals and supplementary \texttt{worn} and \texttt{deposit} detection rates. Figure~\ref{fig:ml_bench}a summarizes the progression across unsupervised V1, best standalone ML (V2/V3), and hybrid V3+DSI fusion.
+
+\begin{table}[t]
+\centering
+\caption{Complete zero-leakage 5-fold outer CV results for all machine learning and deep learning models on the Clean-84 primary cohort ($n=84$: 29N, 55F) and geometry-matched Match-75 subset ($n=75$: 29N, 46F). Every evaluated model and operating mode is reported without omission.}
+\label{tab:ml_master}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccccc}
+\toprule
+Model (Exp. ID) & Mode & BalAcc [95\% CI] (\%) & Macro-F1 (\%) & Rec (\%) & FPR (\%) & ROC-AUC & PR-AUC & M75 BA (\%) & Worn / Dep (\%) \\
+\midrule
+\multirow{2}{*}{\texttt{exp04}: Sino PCA AE} & V1\_p95 & 54.01 [45.3, 61.9] & 42.67 & 21.8 & 13.8 & 0.473 & 0.693 & 55.06 & 40 / 0 \\
+ & V3 & 74.48 [63.8, 84.4] & 74.07 & 80.0 & 31.0 & 0.805 & 0.889 & 75.79 & 88 / 80 \\
+\midrule
+\multirow{3}{*}{\texttt{exp10}: 1D Blue-Curve AE} & V1\_p95 & 59.56 [49.7, 68.5] & 52.27 & 36.4 & 17.2 & 0.691 & 0.827 & 57.68 & 40 / 47 \\
+ & V3 & 66.39 [55.7, 76.9] & 65.06 & 67.3 & 34.5 & 0.735 & 0.818 & 64.28 & 80 / 87 \\
+ & V3+DSI & 80.56 [71.4, 88.8] & 79.55 & 81.8 & 20.7 & 0.845 & 0.892 & 80.96 & 28 / 73 \\
+\midrule
+\multirow{3}{*}{\texttt{exp11}: 2D Sino Wedge AE} & V1\_p95 & 63.10 [54.0, 71.9] & 55.90 & 40.0 & 13.8 & 0.744 & 0.850 & 58.32 & 80 / 27 \\
+ & V3 & 66.58 [55.9, 76.9] & 66.30 & 74.5 & 41.4 & 0.704 & 0.809 & 65.18 & 88 / 73 \\
+ & V3+DSI & 80.75 [71.2, 89.3] & 81.25 & 89.1 & 27.6 & 0.841 & 0.890 & 80.77 & 40 / 73 \\
+\midrule
+\multirow{3}{*}{\texttt{exp12}: ResNet50 PC-256} & V1\_p95 & 61.29 [51.9, 70.0] & 53.41 & 36.4 & 13.8 & 0.702 & 0.858 & 56.15 & 64 / 47 \\
+ & V2 & 69.47 [60.2, 78.7] & 64.20 & 52.7 & 13.8 & 0.702 & 0.858 & 64.84 & 80 / 67 \\
+ & V3+DSI & 73.67 [63.3, 83.3] & 73.67 & 81.8 & 34.5 & 0.854 & 0.891 & 74.06 & 56 / 80 \\
+\midrule
+\multirow{4}{*}{\textbf{\texttt{exp13}: ConvNeXt-S PC-256}} & V1\_p95 & \textbf{71.19} [62.0, 79.4] & 65.43 & 52.7 & 10.3 & 0.816 & 0.873 & 69.83 & 84 / 53 \\
+ & V2 & 71.66 [61.3, 82.0] & 70.05 & 70.9 & 27.6 & 0.816 & 0.873 & 69.90 & \textbf{100} / 93 \\
+ & \textbf{V3} & \textbf{74.11} [64.3, 83.2] & \textbf{70.83} & 65.5 & 17.2 & \textbf{0.827} & 0.866 & 70.73 & \textbf{100} / 80 \\
+ & \textbf{V3+DSI} & \textbf{87.46} [79.7, 93.9] & \textbf{85.03} & 81.8 & \textbf{6.9} & \textbf{0.945} & \textbf{0.967} & \textbf{87.86} & 52 / 67 \\
+\midrule
+\multirow{4}{*}{\texttt{exp14}: Std ConvAE-256} & V1\_p95 & 55.74 [47.8, 63.4] & 43.67 & 21.8 & 10.3 & 0.682 & 0.789 & 55.70 & 32 / 0 \\
+ & V2 & 64.86 [53.3, 75.5] & 64.73 & 74.5 & 44.8 & 0.682 & 0.789 & 64.54 & 84 / 73 \\
+ & V3 & 61.85 [50.8, 72.7] & 59.75 & 58.2 & 34.5 & 0.666 & 0.766 & 59.93 & 76 / 53 \\
+ & V3+DSI & 83.01 [74.4, 90.4] & 80.24 & 76.4 & 10.3 & 0.887 & 0.934 & 81.78 & 32 / 67 \\
+\midrule
+\multirow{4}{*}{\texttt{exp15}: Masked+Bnd AE-256} & V1\_p95 & 64.83 [55.7, 73.0] & 57.05 & 40.0 & 10.3 & 0.685 & 0.838 & 62.22 & 76 / 27 \\
+ & V2 & 64.39 [52.9, 74.2] & 61.36 & 56.4 & 27.6 & 0.685 & 0.838 & 62.29 & 84 / 47 \\
+ & V3 & 67.84 [57.4, 77.5] & 63.96 & 56.4 & 20.7 & 0.633 & 0.768 & 65.74 & 80 / 53 \\
+ & V3+DSI & 83.10 [74.6, 90.6] & 81.18 & 80.0 & 13.8 & 0.912 & 0.954 & 82.23 & 52 / 67 \\
+\midrule
+\multirow{3}{*}{\texttt{exp16}: Cross-Angle MV-256} & V1\_p95 & 62.19 [52.6, 71.0] & 54.66 & 38.2 & 13.8 & 0.685 & 0.815 & 58.32 & 88 / 27 \\
+ & V2 & 66.21 [55.6, 76.2] & 63.54 & 60.0 & 27.6 & 0.685 & 0.815 & 63.38 & 92 / 53 \\
+ & V3+DSI & 70.47 [60.7, 79.5] & 66.36 & 58.2 & 17.2 & 0.854 & 0.916 & 69.64 & 40 / 60 \\
+\midrule
+\multirow{4}{*}{\texttt{exp18}: ConvNeXt-B PC-512} & SR V1\_p95 & 52.19 [43.8, 60.3] & 39.75 & 18.2 & 13.8 & 0.562 & 0.724 & 53.97 & 12 / 13 \\
+ & SR V3 & 58.12 [46.4, 68.8] & 54.53 & 47.3 & 31.0 & 0.609 & 0.779 & 60.57 & 32 / 53 \\
+ & Cross V1\_p95 & 59.28 [51.7, 66.4] & 47.55 & 25.5 & 6.9 & 0.633 & 0.782 & 58.51 & 24 / 20 \\
+ & V3+DSI & 77.21 [66.7, 86.7] & 77.43 & 85.5 & 31.0 & 0.882 & 0.936 & 79.05 & 36 / 73 \\
+\midrule
+\multirow{4}{*}{\texttt{exp19}: DINOv2 PC-518} & SR V1\_p95 & 49.37 [42.5, 55.8] & 32.70 & 9.1 & 10.3 & 0.559 & 0.673 & 50.26 & 4 / 7 \\
+ & SR V3 & 62.85 [51.2, 73.9] & 61.52 & 63.6 & 37.9 & 0.668 & 0.812 & 62.56 & 60 / 67 \\
+ & Cross V2 & 65.30 [54.3, 75.5] & 62.45 & 58.2 & 27.6 & 0.675 & 0.764 & 62.29 & 52 / 87 \\
+ & V3+DSI & 78.12 [68.0, 87.5] & 78.57 & 87.3 & 31.0 & 0.838 & 0.909 & 77.96 & 40 / 73 \\
+\midrule
+\multirow{3}{*}{\texttt{exp20}: Per-Tool Periodic NF} & V1\_p95 & 63.10 [53.8, 72.0] & 55.90 & 40.0 & 13.8 & 0.698 & 0.818 & 63.76 & 0 / 80 \\
+ & V2 & 61.76 [50.0, 72.5] & 58.94 & 54.5 & 31.0 & 0.698 & 0.818 & 62.74 & 0 / 87 \\
+ & V3+DSI & 77.21 [67.2, 86.3] & 77.43 & 85.5 & 31.0 & 0.863 & 0.914 & 76.87 & 16 / 67 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_ml_tracks_benchmark.pdf}
+\caption{\textbf{a} Out-of-fold Balanced Accuracy with 95\% tool-level bootstrap confidence intervals across all evaluated ML/DL tracks on Clean-84, comparing unsupervised V1, best standalone ML (V2/V3), and hybrid ML+DSI fusion (V3+DSI) against the classical DSI reference line (87.65\%). \textbf{b} Unsupervised V1\_p95 score-localization ablation across Track~A (\texttt{exp14}, \texttt{exp15}) and Track~B (\texttt{exp16}), showing consistent gains when moving from global reconstruction error ($e_{\mathrm{std}}$) to tip- and boundary-localized metrics ($e_{\mathrm{tip\_bnd}}$, $e_{\mathrm{tip\_patch}}$).}
+\label{fig:ml_bench}
+\end{figure}
+
+Three clear tiers emerge across the standalone ML/DL models:
+\begin{enumerate}
+  \item \textbf{Top Pure Deep Learning Performer (\texttt{exp13}, ConvNeXt-Small PatchCore @ $256\times 256$):} Reached 71.19\% BalAcc (0.816 ROC-AUC) purely unsupervised at V1\_p95, 71.66\% at V2, and \textbf{74.11\% BalAcc [64.3, 83.2] (70.83\% Macro-F1, 0.827 ROC-AUC, 17.2\% FPR)} at V3. Notably, \texttt{exp13} also flagged \textbf{100\% of supplementary \texttt{worn} tools} (25/25 fold evaluations across all five worn tools: \texttt{tool033}, \texttt{tool035}, \texttt{tool056}, \texttt{tool057}, \texttt{tool076}) and 80--93\% of \texttt{deposit} tools. When fused with classical DSI via V3+DSI, \texttt{exp13} reached \textbf{87.46\% BalAcc [79.7, 93.9], 85.03\% Macro-F1, 6.9\% FPR (2/29 false positives), 95.7\% precision, 0.945 ROC-AUC, and 0.967 PR-AUC} (rising to 87.86\% BalAcc and 86.37\% Macro-F1 on Match-75).
+  \item \textbf{Mid-Tier Deep Autoencoders and Periodic Models (\texttt{exp15}, \texttt{exp16}, \texttt{exp12}, \texttt{exp11}, \texttt{exp10}, \texttt{exp20}, \texttt{exp04}):} Standalone best balanced accuracy clustered tightly between 63.1\% and 74.5\% (\texttt{exp04} Sino PCA V3: 74.48\%, though its unsupervised V1\_p95 was near chance at 54.01\% / 0.473 AUC; \texttt{exp12} ResNet50 PatchCore V2: 69.47\%; \texttt{exp15} Masked+Bnd AE V3: 67.84\%; \texttt{exp11} Sino Wedge AE V3: 66.58\%; \texttt{exp10} 1D Blue-Curve AE V3: 66.39\%; \texttt{exp16} Cross-Angle MV AE V2: 66.21\%; \texttt{exp14} Std ConvAE V2: 64.86\%; \texttt{exp20} Per-Tool Periodic NF V1\_p95: 63.10\% with zero cross-tool training). Among the 2D convolutional autoencoders, adding masked tooth-chip corruption and boundary/tip weighting (\texttt{exp15} vs.\ \texttt{exp14}) increased unsupervised V1\_p95 BalAcc by $+9.09$ percentage points ($55.74\% \rightarrow 64.83\%$), V3 BalAcc by $+5.99$ points ($61.85\% \rightarrow 67.84\%$), and V3+DSI ROC-AUC from $0.887$ to $0.912$ (PR-AUC $0.954$).
+  \item \textbf{Negative Findings — High-Resolution Boundary Self-Reference PatchCore (\texttt{exp18}, \texttt{exp19}):} Counterintuitively, scaling PatchCore from $256\times 256$ ($8\times 8$ macro grid) to $512\times 512$ ConvNeXt-Base (\texttt{exp18}) and $518\times 518$ DINOv2 ViT-B/14 (\texttt{exp19}) with fine-grained boundary patches severely degraded performance. Self-reference V1\_p95 collapsed to near chance (52.19\% / 0.562 AUC for ConvNeXt-B; 49.37\% / 0.559 AUC for DINOv2), and even cross-tool PatchCore dropped by $-8.8$ to $-14.8$ percentage points relative to $256\times 256$ ConvNeXt-Small (Cross V2: 65.30\% for DINOv2, 55.49\% for ConvNeXt-B; Dual-Bank V3: 59.94\% and 54.04\%).
+\end{enumerate}
+
+\subsection{Impact of Anomaly Score Localization on Reconstruction Autoencoders}
+\label{sec:res_ablation}
+
+Table~\ref{tab:score_ablation} and Fig.~\ref{fig:ml_bench}b present the full 10-variant anomaly-scoring ablation across \texttt{exp14}, \texttt{exp15}, and \texttt{exp16}. Global pixel reconstruction error ($e_{\mathrm{std}}$) consistently yielded the weakest unsupervised V1\_p95 separation (55.74\% for \texttt{exp14}, 57.65\% for \texttt{exp15}, and 48.12\% for \texttt{exp16}). Restricting the error computation to the silhouette boundary band ($e_{\mathrm{bnd}}$) and cutting-tip ROI ($e_{\mathrm{tip\_l1}}$, $e_{\mathrm{tip\_bnd}}$) yielded monotonic V1\_p95 improvements across all three architectures. Most strikingly, in the cross-angle multi-view autoencoder (\texttt{exp16}), switching from global $e_{\mathrm{std}}$ ($P_{95}$) to localized $9\times 9$ tip patch-max ($e_{\mathrm{tip\_patch}}$, top-5\%) improved V1\_p95 Balanced Accuracy by \textbf{$+18.62$ percentage points} ($48.12\% \rightarrow 66.74\%$), V2 Balanced Accuracy by $+10.88$ points ($58.59\% \rightarrow 69.47\%$, reducing FPR from $48.3\%$ to $13.8\%$), and ROC-AUC from $0.650$ to $0.723$.
+
+\begin{table}[t]
+\centering
+\caption{Score-localization ablation on Track~A (\texttt{exp14}, \texttt{exp15}) and Track~B (\texttt{exp16}) autoencoders (Clean-84 out-of-fold V1\_p95 and V2 Balanced Accuracy and ROC-AUC).}
+\label{tab:score_ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
+\toprule
+\multirow{2}{*}{Score Definition (Agg.)} & \multicolumn{3}{c}{\texttt{exp14}: Std ConvAE-256} & \multicolumn{3}{c}{\texttt{exp15}: Masked+Bnd AE-256} & \multicolumn{3}{c}{\texttt{exp16}: Cross-Angle MV-256} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+ & V1\_p95 & V2 & AUC & V1\_p95 & V2 & AUC & V1\_p95 & V2 & AUC \\
+\midrule
+$e_{\mathrm{std}}$ ($P_{95}$) & 55.74 & 64.86 & 0.682 & 57.65 & 64.20 & \textbf{0.722} & 48.12 & 58.59 & 0.650 \\
+$e_{\mathrm{std}}$ (Top-5\%) & 55.74 & \textbf{69.94} & 0.683 & 59.37 & 66.93 & 0.717 & 47.21 & 56.87 & 0.650 \\
+$e_{\mathrm{bnd}}$ ($P_{95}$) & 59.47 & 68.93 & \textbf{0.687} & 61.38 & 62.76 & 0.716 & 59.66 & 60.75 & 0.694 \\
+$e_{\mathrm{bnd}}$ (Top-5\%) & 59.47 & 68.93 & 0.684 & 59.56 & 62.76 & 0.713 & 60.56 & 63.76 & 0.697 \\
+$e_{\mathrm{tip\_l1}}$ ($P_{95}$) & 63.01 & 61.03 & 0.686 & 61.47 & 65.20 & 0.694 & 63.20 & 66.11 & 0.690 \\
+$e_{\mathrm{tip\_l1}}$ (Top-5\%) & \textbf{63.92} & 62.76 & 0.681 & 61.47 & 64.39 & 0.703 & 63.20 & 62.48 & 0.687 \\
+$e_{\mathrm{tip\_patch}}$ ($P_{95}$) & \textbf{63.92} & 59.75 & 0.680 & 64.11 & 66.65 & 0.690 & 65.02 & \textbf{69.47} & \textbf{0.723} \\
+$e_{\mathrm{tip\_patch}}$ (Top-5\%) & \textbf{63.92} & 63.20 & 0.670 & 62.38 & 64.92 & 0.683 & \textbf{66.74} & \textbf{69.47} & 0.719 \\
+$e_{\mathrm{tip\_bnd}}$ ($P_{95}$) & 62.19 & 64.48 & 0.686 & \textbf{64.83} & 64.39 & 0.685 & 62.19 & 66.21 & 0.685 \\
+$e_{\mathrm{tip\_bnd}}$ (Top-5\%) & 63.10 & 66.21 & 0.685 & 63.92 & \textbf{67.02} & 0.690 & 62.19 & 65.30 & 0.694 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Angular Error Profiles and Supplementary Cohort Behavior}
+\label{sec:res_angular}
+
+Figure~\ref{fig:angular}a plots representative angular reconstruction error profiles $e_i(\theta)$ from the Masked+Boundary ConvAE (\texttt{exp15}) across intact, fractured, and deposit endmills. Intact tools (\texttt{tool001}, \texttt{tool012}) remain flat and low-amplitude across the entire $360^\circ$ rotation, whereas fractured tools exhibit pronounced angular error peaks aligned with the viewing angles at which the missing tooth corner projects onto the silhouette contour (\texttt{tool014}: sharp peaks at $\theta \approx 0^\circ$ and $180^\circ$; \texttt{tool021}: elevated error throughout $360^\circ$ due to extensive flute loss).
+
+Figure~\ref{fig:angular}b exposes an important qualitative contrast across supplementary cohorts. All cross-tool deep visual models (\texttt{exp13}, \texttt{exp14}, \texttt{exp15}, \texttt{exp16}) flagged 76--100\% of supplementary \texttt{worn} tools and 90--100\% of helical \texttt{taper} tools (both normal and fractured), confirming that deep silhouette encoders are highly sensitive to global profile rounding (wear) and out-of-distribution geometry (tapers). Conversely, the per-tool periodic neural field (\texttt{exp20}) flagged 0\% of \texttt{worn} tools (because uniform wear preserves rotational periodicity) while flagging 80--87\% of localized \texttt{deposit} buildups.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5_angular_profiles_and_complementarity.pdf}
+\caption{\textbf{a} Representative angular silhouette reconstruction error curves $e_i(\theta)$ from \texttt{exp15} (Masked+Boundary ConvAE), illustrating localized angular spikes on fractured specimens (\texttt{tool014}, \texttt{tool021}) versus flat low-error curves on intact endmills (\texttt{tool001}, \texttt{tool012}). \textbf{b} Supplementary cohort flagging rates across five non-primary subgroups, highlighting ConvNeXt-Small PatchCore's 100\% sensitivity to \texttt{worn} tools. \textbf{c} Out-of-fold $2\times 2$ confusion matrices on Clean-84 for leading physics-informed, standalone deep learning, and hybrid fusion models.}
+\label{fig:angular}
+\end{figure}
+
+% ============================================================================
+% 4. DISCUSSION
+% ============================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Why Scratch Normal-Only Silhouette Autoencoders Plateau at 64--68\%}
+Under strict tool-level cross-validation, each fold provides only 17--18 normal tools to learn the entire normal silhouette manifold across multiple diameters ($2.0$--$16.0$\,mm), flute counts (2--6), drill points, and corner radii. When a held-out normal tool possesses an uncommon combination of aspect ratio and flute spacing (e.g., \texttt{tool005}, \texttt{tool028}, \texttt{tool089}, \texttt{tool111}), its global reconstruction error exceeds that of a common 10\,mm 4-flute endmill carrying a subtle 1--3\% tip micro-chip (e.g., \texttt{tool009}, \texttt{tool030}, \texttt{tool084}, \texttt{tool092}). Consequently, global reconstruction loss mixes inter-tool geometric novelty with true structural fracture. Training with synthetic boundary-chip inpainting and localized tip scoring (\texttt{exp15}, \texttt{exp16}) mitigates this effect substantially ($+9.1\%$ to $+18.6\%$ V1 gains), but cannot overcome the fundamental statistical scarcity of 17--18 normal tools per fold.
+
+\subsection{Why Macroscopic \texorpdfstring{$256\times 256$}{256x256} ConvNeXt-Small PatchCore Beat Fine-Grained \texorpdfstring{$512\times 512$ / $518\times 518$}{512x512 / 518x518} Boundary PatchCore}
+One of the most instructive negative findings of this study is the stark reversal between $256\times 256$ ConvNeXt-Small PatchCore (\texttt{exp13}: 74.11\% BalAcc, 0.827 AUC) and $512\times 512$ / $518\times 518$ boundary PatchCore (\texttt{exp18}, \texttt{exp19}: 58.1--65.3\% BalAcc, 0.56--0.68 AUC). On binary silhouettes—which lack surface color, specular texture, or burn marks—local $14\times 14$\,px boundary patches at $518\times 518$ resolution reduce to generic curved white-to-black step edges. Under Self-Reference PatchCore, a fractured corner patch at angle $\theta$ easily finds a near-identical curved edge patch elsewhere along an intact flute at angle $\theta + \Delta\theta$, driving self-reference AUC down to $0.56$. By contrast, the $8\times 8$ feature map of ConvNeXt-Small at $256\times 256$ assigns each token a wide macroscopic receptive field covering the entire cutting corner and adjacent flute geometry, allowing distance-transformed corner profiles to distinguish chipped or rounded corners from sharp intact ones.
+
+\subsection{Spindle Runout Blur in Pixel-Space Periodic Neural Fields}
+Although the per-tool periodic neural field (\texttt{exp20}) requires zero cross-tool training and outperformed the vanilla 2D autoencoder (\texttt{exp14}) in unsupervised V1\_p95 ($63.10\%$ vs.\ $55.74\%$), its recall remained limited to $40.0\%$ (33/55 false negatives). Inspection of the QA telemetry reveals the root cause: crops centered on the fixed $360^\circ$ swept envelope $c_{x,\mathrm{env}}$ retain per-frame horizontal spindle runout (median peak deviation $19.2$\,px, up to $171.3$\,px). In 2D pixel space, sinusoidal lateral wobble shifts the silhouette contour by several pixels each rotation, forcing the periodic field to blur high-frequency corner boundaries and masking sub-millimeter edge chips.
+
+\subsection{Genuine Cross-Modal Complementarity and Limitations}
+Two specimen-level observations demonstrate that deep silhouette representations provide diagnostic information genuinely orthogonal to 1D rotational symmetry. First, \texttt{exp13} (ConvNeXt-Small PatchCore) achieved 100\% flagging across all five supplementary \texttt{worn} tools—tools whose gradual, symmetric edge rounding preserves rotational periodicity and causes symmetry-only metrics to miss them. Second, fusing \texttt{exp13} with classical DSI via V3+DSI lowered the false positive rate to 6.9\% (only 2/29 normal errors) while achieving 87.46\% balanced accuracy and 0.945 ROC-AUC (87.86\% on Match-75), demonstrating that macroscopic deep shape descriptors effectively suppress symmetry false alarms on intact asymmetrical tools.
+
+Principal limitations of this work include the modest number of independent normal tools per fold ($N_{\mathrm{train}}=17$--$18$), which produces wide bootstrap confidence intervals ($\pm 7$--$10$ percentage points), the restriction to binary silhouettes without raw RGB surface texture (which would further aid wear and deposit detection), and the exclusion of helical taper tools into a dedicated supplementary cohort requiring pitch-aware 3D modeling.
+
+% ============================================================================
+% 5. CONCLUSION
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We established a strictly zero-leakage, tool-level deep anomaly detection benchmark on \texttt{ELTE-TCM-46k} and evaluated twelve machine learning and deep learning models across five architectural tracks without omitting negative results. When evaluated rigorously at the tool level on 17--18 normal training tools per fold, scratch-trained global autoencoders plateau at 64--68\% balanced accuracy due to cross-tool geometric diversity, and fine-grained $512$--$518$\,px boundary PatchCore fails ($0.56$--$0.68$ AUC) because local binary contours lose corner context. In contrast, macroscopic $256\times 256$ ConvNeXt-Small PatchCore on distance-transformed silhouettes emerges as the strongest standalone deep model (74.11\% balanced accuracy, 0.827 ROC-AUC, 100\% \texttt{worn}-tool sensitivity), tip-localized scoring yields up to $+18.6$ percentage points in unsupervised autoencoder accuracy, and hybrid fusion with rotational symmetry reaches 87.46\% balanced accuracy at 6.9\% FPR (0.945 ROC-AUC). These findings provide a realistic, leak-free engineering baseline for future multimodal and foundation-model research in vision-based CNC tool condition monitoring.
+
+% ============================================================================
+% DECLARATIONS
+% ============================================================================
+\section*{Data and Code Availability}
+The raw rotational image and refined binary silhouette dataset \texttt{ELTE-TCM-46k} is publicly available on Hugging Face (\url{https://huggingface.co/datasets/alirezafalah/ELTE-TCM-46k}, DOI: \texttt{10.57967/hf/6145}). All preprocessing, locked cross-validation splits, model training pipelines, and evaluation scripts are maintained at \url{https://github.com/alirezafalah/silhouette_tcm}.
+
+\section*{Author Contributions}
+A.F.\ designed the imaging pipeline, curated the refined dataset, implemented and executed the experiments, and drafted the manuscript. B.S.\ conceived the silhouette anomaly detection methodology and supervised the experimental protocol. M.A.\ supervised the manufacturing engineering interpretation and critically reviewed the manuscript.
+
+\section*{Competing Interests}
+The authors declare no competing interests.
+
+\bibliographystyle{unsrt}
+\bibliography{../references}
+
+\end{document}

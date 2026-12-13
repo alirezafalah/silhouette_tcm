@@ -1,0 +1,347 @@
+================ DATASET & QA SUMMARY ================
+Total tools: 115 | Total frames: 43712
+Clips: left=0, right=0, bottom=0
+Conditions (all 115): {'fractured': 66, 'used': 25, 'new': 14, 'worn': 6, 'deposit': 4}
+Geometries (all 115): {'endmill': 70, 'taper': 19, 'drill': 14, 'chamfer': 7, 'central_drill': 2, 'reamer': 2, 't_slot': 1}
+Flutes (all 115): {4: 55, 3: 26, 2: 25, 6: 7, 8: 1, 5: 1}
+Diameter mm: min=2.0, max=20.0, median=8.4
+Frames per tool: min=282, max=402, median=365.0
+Horizontal runout max_dev_env (px): median=19.2, max=171.3, std_median=7.09
+Frames with specks removed: total=1580, tools_with_specks=61
+
+================ CLEAN-84 SPLIT SUMMARY ================
+Primary normal: 29 | Primary fractured: 55 | Total: 84
+  supplementary[worn] (5): ['tool033', 'tool035', 'tool056', 'tool057', 'tool076']
+  supplementary[deposit] (3): ['tool023', 'tool024', 'tool069']
+  supplementary[excluded_artifacts] (4): ['tool085', 'tool086', 'tool090', 'tool093']
+  supplementary[excluded_taper_normal] (6): ['tool041', 'tool042', 'tool044', 'tool045', 'tool046', 'tool078']
+  supplementary[excluded_taper_fractured] (11): ['tool038', 'tool040', 'tool047', 'tool048', 'tool049', 'tool050', 'tool051', 'tool052', 'tool053', 'tool054', 'tool108']
+  supplementary[excluded_taper_other] (2): ['tool039', 'tool043']
+  Fold 0: ae_train=17N, val=6N+44F, test=6N+11F
+  Fold 1: ae_train=17N, val=6N+44F, test=6N+11F
+  Fold 2: ae_train=17N, val=6N+44F, test=6N+11F
+  Fold 3: ae_train=18N, val=6N+44F, test=5N+11F
+  Fold 4: ae_train=17N, val=6N+44F, test=6N+11F
+
+Primary 84 by geometry x binary_class:
+binary_class   fractured  normal  All
+type                                 
+central_drill          2       0    2
+chamfer                5       0    5
+drill                  6       7   13
+endmill               40      22   62
+reamer                 1       0    1
+t_slot                 1       0    1
+All                   55      29   84
+
+Primary 84 by geometry x exact condition:
+condition      fractured  new  used  All
+type                                    
+central_drill          2    0     0    2
+chamfer                5    0     0    5
+drill                  6    2     5   13
+endmill               40   12    10   62
+reamer                 1    0     0    1
+t_slot                 1    0     0    1
+All                   55   14    15   84
+
+Primary 84 by flutes x binary_class:
+binary_class  fractured  normal  All
+flute_number                        
+2                    10      12   22
+3                     7       3   10
+4                    33      11   44
+5                     0       1    1
+6                     5       2    7
+All                  55      29   84
+
+================ CLEAN-84 COHORT (24 experiments) ================
+
+--- exp00_dsi_baseline_csv_max ---
+  V1_p95                  : BA=85.92 [77.3,93.0] | MF1=85.63 [77.0,92.5] | Acc= 86.9 Rec= 89.1 FPR=17.2 Prec= 90.7 | AUC=0.943 PR=0.968 | TN=24 FP=5 FN=6 TP=49 | M75 BA=85.94 MF1=85.94 AUC=0.944 | worn= 20% dep= 67% art= 55% tN=100% tF=100%
+  V1_p99                  : BA=85.74 [77.8,92.9] | MF1=83.69 [74.8,91.4] | Acc= 84.5 Rec= 81.8 FPR=10.3 Prec= 93.8 | AUC=0.943 PR=0.968 | TN=26 FP=3 FN=10 TP=45 | M75 BA=85.04 MF1=83.65 AUC=0.944 | worn= 20% dep= 67% art= 30% tN=100% tF=100%
+  V2                      : BA=87.65 [79.7,94.5] | MF1=87.04 [78.9,93.7] | Acc= 88.1 Rec= 89.1 FPR=13.8 Prec= 92.5 | AUC=0.943 PR=0.968 | TN=25 FP=4 FN=6 TP=49 | M75 BA=87.67 MF1=87.43 AUC=0.944 | worn= 32% dep= 73% art= 60% tN=100% tF=100%
+  V3                      : BA=77.84 [68.4,86.6] | MF1=76.16 [66.4,85.0] | Acc= 77.4 Rec= 76.4 FPR=20.7 Prec= 87.5 | AUC=0.816 PR=0.881 | TN=23 FP=6 FN=13 TP=42 | M75 BA=78.79 MF1=78.01 AUC=0.817 | worn=  8% dep= 80% art= 10% tN=100% tF=100%
+
+--- exp01_dsi_refined_masks_b10 ---
+  V1_p95                  : BA=87.46 [80.3,93.8] | MF1=85.03 [76.8,92.2] | Acc= 85.7 Rec= 81.8 FPR= 6.9 Prec= 95.7 | AUC=0.917 PR=0.954 | TN=27 FP=2 FN=10 TP=45 | M75 BA=86.77 MF1=85.07 AUC=0.917 | worn=  4% dep= 67% art= 40% tN=100% tF=100%
+  V1_p99                  : BA=85.64 [77.9,92.4] | MF1=82.71 [73.6,90.4] | Acc= 83.3 Rec= 78.2 FPR= 6.9 Prec= 95.6 | AUC=0.917 PR=0.954 | TN=27 FP=2 FN=12 TP=43 | M75 BA=84.60 MF1=82.47 AUC=0.917 | worn=  0% dep= 67% art= 35% tN=100% tF=100%
+  V2                      : BA=85.02 [76.2,92.1] | MF1=84.44 [75.5,91.5] | Acc= 85.7 Rec= 87.3 FPR=17.2 Prec= 90.6 | AUC=0.917 PR=0.954 | TN=24 FP=5 FN=7 TP=48 | M75 BA=84.86 MF1=84.63 AUC=0.917 | worn=  0% dep= 67% art= 65% tN=100% tF=100%
+  V3                      : BA=77.84 [68.4,86.6] | MF1=76.16 [66.4,85.0] | Acc= 77.4 Rec= 76.4 FPR=20.7 Prec= 87.5 | AUC=0.816 PR=0.881 | TN=23 FP=6 FN=13 TP=42 | M75 BA=78.79 MF1=78.01 AUC=0.817 | worn=  8% dep= 80% art= 10% tN=100% tF=100%
+
+--- exp02_sino_2d_periodicity_metadata_free ---
+  V1_p95                  : BA=53.01 [45.7,60.0] | MF1=39.18 [29.2,49.0] | Acc= 41.7 Rec= 16.4 FPR=10.3 Prec= 75.0 | AUC=0.614 PR=0.745 | TN=26 FP=3 FN=46 TP=9 | M75 BA=53.52 MF1=41.99 AUC=0.603 | worn=  0% dep=  7% art=  0% tN= 30% tF= 65%
+  V1_p99                  : BA=52.10 [44.8,58.7] | MF1=37.61 [27.9,47.2] | Acc= 40.5 Rec= 14.5 FPR=10.3 Prec= 72.7 | AUC=0.614 PR=0.745 | TN=26 FP=3 FN=47 TP=8 | M75 BA=52.44 MF1=40.16 AUC=0.603 | worn=  0% dep=  0% art=  0% tN= 30% tF= 64%
+  V2                      : BA=51.41 [40.4,62.7] | MF1=50.59 [39.5,61.1] | Acc= 52.4 Rec= 54.5 FPR=51.7 Prec= 66.7 | AUC=0.614 PR=0.745 | TN=14 FP=15 FN=25 TP=30 | M75 BA=51.31 MF1=50.94 AUC=0.603 | worn= 52% dep= 80% art= 15% tN= 83% tF= 93%
+  V3                      : BA=62.38 [51.8,72.6] | MF1=57.12 [46.4,67.6] | Acc= 57.1 Rec= 45.5 FPR=20.7 Prec= 80.6 | AUC=0.679 PR=0.823 | TN=23 FP=6 FN=30 TP=25 | M75 BA=62.48 MF1=58.64 AUC=0.663 | worn= 28% dep= 47% art= 20% tN= 67% tF= 87%
+
+--- exp03_sino_2d_periodicity_flute_aware ---
+  V1_p95                  : BA=53.01 [45.7,60.0] | MF1=39.18 [29.2,49.0] | Acc= 41.7 Rec= 16.4 FPR=10.3 Prec= 75.0 | AUC=0.614 PR=0.745 | TN=26 FP=3 FN=46 TP=9 | M75 BA=53.52 MF1=41.99 AUC=0.603 | worn=  0% dep=  7% art=  0% tN= 30% tF= 65%
+  V1_p99                  : BA=52.10 [44.8,58.7] | MF1=37.61 [27.9,47.2] | Acc= 40.5 Rec= 14.5 FPR=10.3 Prec= 72.7 | AUC=0.614 PR=0.745 | TN=26 FP=3 FN=47 TP=8 | M75 BA=52.44 MF1=40.16 AUC=0.603 | worn=  0% dep=  0% art=  0% tN= 30% tF= 64%
+  V2                      : BA=51.41 [40.4,62.7] | MF1=50.59 [39.5,61.1] | Acc= 52.4 Rec= 54.5 FPR=51.7 Prec= 66.7 | AUC=0.614 PR=0.745 | TN=14 FP=15 FN=25 TP=30 | M75 BA=51.31 MF1=50.94 AUC=0.603 | worn= 52% dep= 80% art= 15% tN= 83% tF= 93%
+  V3                      : BA=62.38 [51.8,72.6] | MF1=57.12 [46.4,67.6] | Acc= 57.1 Rec= 45.5 FPR=20.7 Prec= 80.6 | AUC=0.679 PR=0.823 | TN=23 FP=6 FN=30 TP=25 | M75 BA=62.48 MF1=58.64 AUC=0.663 | worn= 28% dep= 47% art= 20% tN= 70% tF= 89%
+
+--- exp04_sino_pca_ae_normal_only ---
+  V1_p95                  : BA=54.01 [45.3,61.9] | MF1=42.67 [31.9,52.4] | Acc= 44.0 Rec= 21.8 FPR=13.8 Prec= 75.0 | AUC=0.473 PR=0.693 | TN=25 FP=4 FN=43 TP=12 | M75 BA=55.06 MF1=46.12 AUC=0.472 | worn= 40% dep=  0% art=  0% tN= 70% tF= 71%
+  V1_p99                  : BA=53.92 [46.0,61.1] | MF1=40.71 [30.6,50.7] | Acc= 42.9 Rec= 18.2 FPR=10.3 Prec= 76.9 | AUC=0.473 PR=0.693 | TN=26 FP=3 FN=45 TP=10 | M75 BA=54.61 MF1=43.78 AUC=0.472 | worn= 40% dep=  0% art=  0% tN= 70% tF= 69%
+  V2                      : BA=56.65 [48.5,64.2] | MF1=45.11 [34.8,55.4] | Acc= 46.4 Rec= 23.6 FPR=10.3 Prec= 81.2 | AUC=0.473 PR=0.693 | TN=26 FP=3 FN=42 TP=13 | M75 BA=56.78 MF1=47.22 AUC=0.472 | worn= 40% dep=  0% art=  0% tN= 77% tF= 73%
+  V3                      : BA=74.48 [63.8,84.4] | MF1=74.07 [63.1,83.6] | Acc= 76.2 Rec= 80.0 FPR=31.0 Prec= 83.0 | AUC=0.805 PR=0.889 | TN=20 FP=9 FN=11 TP=44 | M75 BA=75.79 MF1=75.95 AUC=0.810 | worn= 28% dep= 67% art= 65% tN= 80% tF=100%
+
+--- exp05_sino_pca_plus_periodicity_hybrid ---
+  V1_p95                  : BA=53.01 [45.7,60.0] | MF1=39.18 [29.2,49.0] | Acc= 41.7 Rec= 16.4 FPR=10.3 Prec= 75.0 | AUC=0.614 PR=0.745 | TN=26 FP=3 FN=46 TP=9 | M75 BA=53.52 MF1=41.99 AUC=0.603 | worn=  0% dep=  7% art=  0% tN= 30% tF= 65%
+  V1_p99                  : BA=52.10 [44.8,58.7] | MF1=37.61 [27.9,47.2] | Acc= 40.5 Rec= 14.5 FPR=10.3 Prec= 72.7 | AUC=0.614 PR=0.745 | TN=26 FP=3 FN=47 TP=8 | M75 BA=52.44 MF1=40.16 AUC=0.603 | worn=  0% dep=  0% art=  0% tN= 30% tF= 64%
+  V2                      : BA=51.41 [40.4,62.7] | MF1=50.59 [39.5,61.1] | Acc= 52.4 Rec= 54.5 FPR=51.7 Prec= 66.7 | AUC=0.614 PR=0.745 | TN=14 FP=15 FN=25 TP=30 | M75 BA=51.31 MF1=50.94 AUC=0.603 | worn= 52% dep= 80% art= 15% tN= 83% tF= 93%
+  V3                      : BA=60.38 [51.2,69.1] | MF1=52.14 [41.3,61.9] | Acc= 52.4 Rec= 34.5 FPR=13.8 Prec= 82.6 | AUC=0.633 PR=0.774 | TN=25 FP=4 FN=36 TP=19 | M75 BA=61.58 MF1=55.49 AUC=0.651 | worn= 16% dep= 20% art= 20% tN= 40% tF= 76%
+
+--- exp06_trackE_2d_self_consistency_metadata_free ---
+  V1_p95                  : BA=74.92 [65.7,83.2] | MF1=71.02 [60.7,79.8] | Acc= 71.4 Rec= 63.6 FPR=13.8 Prec= 89.7 | AUC=0.786 PR=0.898 | TN=25 FP=4 FN=20 TP=35 | M75 BA=74.63 MF1=71.92 AUC=0.771 | worn= 40% dep=100% art=  5% tN=100% tF=100%
+  V1_p99                  : BA=74.92 [65.7,83.2] | MF1=71.02 [60.7,79.8] | Acc= 71.4 Rec= 63.6 FPR=13.8 Prec= 89.7 | AUC=0.786 PR=0.898 | TN=25 FP=4 FN=20 TP=35 | M75 BA=74.63 MF1=71.92 AUC=0.771 | worn= 40% dep=100% art=  5% tN=100% tF=100%
+  V2                      : BA=70.75 [60.0,80.4] | MF1=68.97 [58.1,78.4] | Acc= 70.2 Rec= 69.1 FPR=27.6 Prec= 82.6 | AUC=0.786 PR=0.898 | TN=21 FP=8 FN=17 TP=38 | M75 BA=69.90 MF1=68.78 AUC=0.771 | worn= 40% dep=100% art=  5% tN=100% tF=100%
+  V3                      : BA=77.55 [68.8,85.4] | MF1=73.43 [63.2,82.1] | Acc= 73.8 Rec= 65.5 FPR=10.3 Prec= 92.3 | AUC=0.766 PR=0.879 | TN=26 FP=3 FN=19 TP=36 | M75 BA=75.26 MF1=71.98 AUC=0.747 | worn= 40% dep=100% art=  0% tN=100% tF=100%
+  V3+DSI                  : BA=77.84 [68.0,86.4] | MF1=76.16 [65.8,84.5] | Acc= 77.4 Rec= 76.4 FPR=20.7 Prec= 87.5 | AUC=0.871 PR=0.932 | TN=23 FP=6 FN=13 TP=42 | M75 BA=76.61 MF1=75.47 AUC=0.865 | worn= 32% dep= 93% art= 20% tN=100% tF=100%
+
+--- exp07_trackE_2d_self_consistency_flute_aware ---
+  V1_p95                  : BA=74.92 [65.7,83.2] | MF1=71.02 [60.7,79.8] | Acc= 71.4 Rec= 63.6 FPR=13.8 Prec= 89.7 | AUC=0.786 PR=0.898 | TN=25 FP=4 FN=20 TP=35 | M75 BA=74.63 MF1=71.92 AUC=0.771 | worn= 40% dep=100% art=  5% tN=100% tF=100%
+  V1_p99                  : BA=74.92 [65.7,83.2] | MF1=71.02 [60.7,79.8] | Acc= 71.4 Rec= 63.6 FPR=13.8 Prec= 89.7 | AUC=0.786 PR=0.898 | TN=25 FP=4 FN=20 TP=35 | M75 BA=74.63 MF1=71.92 AUC=0.771 | worn= 40% dep=100% art=  5% tN=100% tF=100%
+  V2                      : BA=70.75 [60.0,80.4] | MF1=68.97 [58.1,78.4] | Acc= 70.2 Rec= 69.1 FPR=27.6 Prec= 82.6 | AUC=0.786 PR=0.898 | TN=21 FP=8 FN=17 TP=38 | M75 BA=69.90 MF1=68.78 AUC=0.771 | worn= 40% dep=100% art=  5% tN=100% tF=100%
+  V3                      : BA=76.65 [67.9,84.8] | MF1=72.30 [62.2,81.4] | Acc= 72.6 Rec= 63.6 FPR=10.3 Prec= 92.1 | AUC=0.767 PR=0.880 | TN=26 FP=3 FN=20 TP=35 | M75 BA=75.26 MF1=71.98 AUC=0.756 | worn= 40% dep=100% art=  0% tN=100% tF=100%
+  V3+DSI                  : BA=76.21 [65.9,85.5] | MF1=75.55 [65.3,84.4] | Acc= 77.4 Rec= 80.0 FPR=27.6 Prec= 84.6 | AUC=0.875 PR=0.931 | TN=21 FP=8 FN=11 TP=44 | M75 BA=76.42 MF1=76.25 AUC=0.873 | worn= 40% dep= 93% art= 35% tN=100% tF=100%
+
+--- exp08_trackG_blue_curve_multiscale_dsi ---
+  V1_p95                  : BA=85.74 [77.5,92.9] | MF1=83.69 [74.4,91.3] | Acc= 84.5 Rec= 81.8 FPR=10.3 Prec= 93.8 | AUC=0.935 PR=0.966 | TN=26 FP=3 FN=10 TP=45 | M75 BA=85.04 MF1=83.65 AUC=0.935 | worn=  0% dep= 67% art= 55% tN=100% tF=100%
+  V1_p99                  : BA=88.28 [81.4,94.2] | MF1=85.18 [76.4,92.6] | Acc= 85.7 Rec= 80.0 FPR= 3.4 Prec= 97.8 | AUC=0.935 PR=0.966 | TN=28 FP=1 FN=11 TP=44 | M75 BA=87.41 MF1=85.16 AUC=0.935 | worn=  0% dep= 67% art= 35% tN=100% tF=100%
+  V2                      : BA=88.56 [80.8,95.4] | MF1=88.24 [80.4,94.8] | Acc= 89.3 Rec= 90.9 FPR=13.8 Prec= 92.6 | AUC=0.935 PR=0.966 | TN=25 FP=4 FN=5 TP=50 | M75 BA=88.76 MF1=88.76 AUC=0.935 | worn=  0% dep= 67% art= 60% tN=100% tF=100%
+  V3                      : BA=85.83 [77.5,93.0] | MF1=84.66 [76.1,92.1] | Acc= 85.7 Rec= 85.5 FPR=13.8 Prec= 92.2 | AUC=0.860 PR=0.904 | TN=25 FP=4 FN=8 TP=47 | M75 BA=85.49 MF1=84.80 AUC=0.857 | worn=  0% dep= 67% art= 55% tN=100% tF=100%
+
+--- exp09_trackG_blue_curve_mod_normalized ---
+  V1_p95                  : BA=88.37 [81.2,94.6] | MF1=86.20 [78.1,93.6] | Acc= 86.9 Rec= 83.6 FPR= 6.9 Prec= 95.8 | AUC=0.950 PR=0.973 | TN=27 FP=2 FN=9 TP=46 | M75 BA=88.94 MF1=87.68 AUC=0.948 | worn=  0% dep= 67% art= 50% tN=100% tF=100%
+  V1_p99                  : BA=87.37 [80.4,93.4] | MF1=84.01 [75.5,91.5] | Acc= 84.5 Rec= 78.2 FPR= 3.4 Prec= 97.7 | AUC=0.950 PR=0.973 | TN=28 FP=1 FN=12 TP=43 | M75 BA=87.41 MF1=85.16 AUC=0.948 | worn=  0% dep= 67% art= 45% tN=100% tF=100%
+  V2                      : BA=87.55 [80.1,94.4] | MF1=86.03 [78.2,93.4] | Acc= 86.9 Rec= 85.5 FPR=10.3 Prec= 94.0 | AUC=0.950 PR=0.973 | TN=26 FP=3 FN=8 TP=47 | M75 BA=88.31 MF1=87.57 AUC=0.948 | worn=  0% dep= 67% art= 60% tN=100% tF=100%
+  V3                      : BA=85.83 [77.5,93.0] | MF1=84.66 [76.1,92.1] | Acc= 85.7 Rec= 85.5 FPR=13.8 Prec= 92.2 | AUC=0.860 PR=0.904 | TN=25 FP=4 FN=8 TP=47 | M75 BA=85.49 MF1=84.80 AUC=0.857 | worn=  0% dep= 67% art= 55% tN=100% tF=100%
+
+--- exp10_trackG_blue_curve_1d_ae ---
+  V1_p95                  : BA=59.56 [49.7,68.5] | MF1=52.27 [41.5,63.0] | Acc= 52.4 Rec= 36.4 FPR=17.2 Prec= 80.0 | AUC=0.691 PR=0.827 | TN=24 FP=5 FN=35 TP=20 | M75 BA=57.68 MF1=51.30 AUC=0.648 | worn= 40% dep= 47% art=  0% tN= 90% tF= 96%
+  V1_p99                  : BA=57.74 [47.9,66.3] | MF1=49.74 [38.9,60.3] | Acc= 50.0 Rec= 32.7 FPR=17.2 Prec= 78.3 | AUC=0.691 PR=0.827 | TN=24 FP=5 FN=37 TP=18 | M75 BA=56.60 MF1=49.77 AUC=0.648 | worn= 36% dep= 47% art=  0% tN= 87% tF= 91%
+  V2                      : BA=64.39 [53.8,74.8] | MF1=61.36 [50.1,71.3] | Acc= 61.9 Rec= 56.4 FPR=27.6 Prec= 79.5 | AUC=0.691 PR=0.827 | TN=21 FP=8 FN=24 TP=31 | M75 BA=61.21 MF1=58.64 AUC=0.648 | worn= 68% dep= 87% art= 10% tN=100% tF=100%
+  V3                      : BA=66.39 [55.7,76.9] | MF1=65.06 [54.1,75.0] | Acc= 66.7 Rec= 67.3 FPR=34.5 Prec= 78.7 | AUC=0.735 PR=0.818 | TN=19 FP=10 FN=18 TP=37 | M75 BA=64.28 MF1=63.35 AUC=0.705 | worn= 80% dep= 87% art= 20% tN=100% tF=100%
+  V3+DSI                  : BA=80.56 [71.4,88.8] | MF1=79.55 [70.0,87.8] | Acc= 81.0 Rec= 81.8 FPR=20.7 Prec= 88.2 | AUC=0.845 PR=0.892 | TN=23 FP=6 FN=10 TP=45 | M75 BA=80.96 MF1=80.56 AUC=0.843 | worn= 28% dep= 73% art= 40% tN=100% tF=100%
+
+--- exp11_trackC_sino_wedge_ae ---
+  V1_p95                  : BA=63.10 [54.0,71.9] | MF1=55.90 [45.1,66.4] | Acc= 56.0 Rec= 40.0 FPR=13.8 Prec= 84.6 | AUC=0.744 PR=0.850 | TN=25 FP=4 FN=33 TP=22 | M75 BA=58.32 MF1=50.94 AUC=0.717 | worn= 80% dep= 27% art=  0% tN= 97% tF= 91%
+  V1_p99                  : BA=63.01 [55.0,71.6] | MF1=54.53 [43.7,65.4] | Acc= 54.8 Rec= 36.4 FPR=10.3 Prec= 87.0 | AUC=0.744 PR=0.850 | TN=26 FP=3 FN=35 TP=20 | M75 BA=58.96 MF1=50.51 AUC=0.717 | worn= 72% dep= 27% art=  0% tN= 97% tF= 87%
+  V2                      : BA=64.48 [53.3,74.9] | MF1=62.19 [51.0,72.2] | Acc= 63.1 Rec= 60.0 FPR=31.0 Prec= 78.6 | AUC=0.744 PR=0.850 | TN=20 FP=9 FN=22 TP=33 | M75 BA=61.66 MF1=59.82 AUC=0.717 | worn= 84% dep= 87% art= 50% tN=100% tF= 96%
+  V3                      : BA=66.58 [55.9,76.9] | MF1=66.30 [55.4,76.2] | Acc= 69.0 Rec= 74.5 FPR=41.4 Prec= 77.4 | AUC=0.704 PR=0.809 | TN=17 FP=12 FN=14 TP=41 | M75 BA=65.18 MF1=65.08 AUC=0.663 | worn= 88% dep= 73% art= 60% tN= 97% tF= 95%
+  V3+DSI                  : BA=80.75 [71.2,89.3] | MF1=81.25 [71.5,89.6] | Acc= 83.3 Rec= 89.1 FPR=27.6 Prec= 86.0 | AUC=0.841 PR=0.890 | TN=21 FP=8 FN=6 TP=49 | M75 BA=80.77 MF1=81.34 AUC=0.837 | worn= 40% dep= 73% art= 40% tN=100% tF=100%
+
+--- exp12_trackD_patchcore_resnet50 ---
+  V1_p95                  : BA=61.29 [51.9,70.0] | MF1=53.41 [42.6,64.0] | Acc= 53.6 Rec= 36.4 FPR=13.8 Prec= 83.3 | AUC=0.702 PR=0.858 | TN=25 FP=4 FN=35 TP=20 | M75 BA=56.15 MF1=47.76 AUC=0.650 | worn= 64% dep= 47% art=  0% tN=100% tF= 98%
+  V1_p99                  : BA=61.29 [51.9,70.0] | MF1=53.41 [42.6,64.0] | Acc= 53.6 Rec= 36.4 FPR=13.8 Prec= 83.3 | AUC=0.702 PR=0.858 | TN=25 FP=4 FN=35 TP=20 | M75 BA=56.15 MF1=47.76 AUC=0.650 | worn= 64% dep= 40% art=  0% tN=100% tF= 95%
+  V2                      : BA=69.47 [60.2,78.7] | MF1=64.20 [53.5,74.2] | Acc= 64.3 Rec= 52.7 FPR=13.8 Prec= 87.9 | AUC=0.702 PR=0.858 | TN=25 FP=4 FN=26 TP=29 | M75 BA=64.84 MF1=59.82 AUC=0.650 | worn= 80% dep= 67% art=  0% tN=100% tF=100%
+  V3                      : BA=58.21 [47.2,68.8] | MF1=55.44 [44.5,65.4] | Acc= 56.0 Rec= 50.9 FPR=34.5 Prec= 73.7 | AUC=0.655 PR=0.786 | TN=19 FP=10 FN=27 TP=28 | M75 BA=55.58 MF1=53.30 AUC=0.638 | worn= 72% dep= 67% art= 35% tN= 80% tF= 80%
+  V3+DSI                  : BA=73.67 [63.3,83.3] | MF1=73.67 [63.1,82.9] | Acc= 76.2 Rec= 81.8 FPR=34.5 Prec= 81.8 | AUC=0.854 PR=0.891 | TN=19 FP=10 FN=10 TP=45 | M75 BA=74.06 MF1=74.35 AUC=0.846 | worn= 56% dep= 80% art= 60% tN= 83% tF= 98%
+
+--- exp13_trackD_patchcore_convnext ---
+  V1_p95                  : BA=71.19 [62.0,79.4] | MF1=65.43 [54.7,75.0] | Acc= 65.5 Rec= 52.7 FPR=10.3 Prec= 90.6 | AUC=0.816 PR=0.873 | TN=26 FP=3 FN=26 TP=29 | M75 BA=69.83 MF1=65.28 AUC=0.796 | worn= 84% dep= 53% art= 35% tN=100% tF= 98%
+  V1_p99                  : BA=68.46 [59.7,76.6] | MF1=61.90 [51.1,72.1] | Acc= 61.9 Rec= 47.3 FPR=10.3 Prec= 89.7 | AUC=0.816 PR=0.873 | TN=26 FP=3 FN=29 TP=26 | M75 BA=68.74 MF1=63.90 AUC=0.796 | worn= 76% dep= 53% art= 35% tN=100% tF= 98%
+  V2                      : BA=71.66 [61.3,82.0] | MF1=70.05 [59.7,79.7] | Acc= 71.4 Rec= 70.9 FPR=27.6 Prec= 83.0 | AUC=0.816 PR=0.873 | TN=21 FP=8 FN=16 TP=39 | M75 BA=69.90 MF1=68.78 AUC=0.796 | worn=100% dep= 93% art= 65% tN=100% tF=100%
+  V3                      : BA=74.11 [64.3,83.2] | MF1=70.83 [60.5,80.2] | Acc= 71.4 Rec= 65.5 FPR=17.2 Prec= 87.8 | AUC=0.827 PR=0.866 | TN=24 FP=5 FN=19 TP=36 | M75 BA=70.73 MF1=67.95 AUC=0.807 | worn=100% dep= 80% art= 55% tN=100% tF=100%
+  V3+DSI                  : BA=87.46 [79.7,93.9] | MF1=85.03 [76.4,92.5] | Acc= 85.7 Rec= 81.8 FPR= 6.9 Prec= 95.7 | AUC=0.945 PR=0.967 | TN=27 FP=2 FN=10 TP=45 | M75 BA=87.86 MF1=86.37 AUC=0.942 | worn= 52% dep= 67% art= 25% tN=100% tF=100%
+
+--- exp14_trackA_convae256_std_z64 ---
+  V1_p95                  : BA=55.74 [47.8,63.4] | MF1=43.67 [33.3,54.3] | Acc= 45.2 Rec= 21.8 FPR=10.3 Prec= 80.0 | AUC=0.682 PR=0.789 | TN=26 FP=3 FN=43 TP=12 | M75 BA=55.70 MF1=45.52 AUC=0.658 | worn= 32% dep=  0% art=  5% tN= 83% tF= 93%
+  V1_p99                  : BA=58.28 [52.2,64.4] | MF1=44.14 [33.8,54.5] | Acc= 46.4 Rec= 20.0 FPR= 3.4 Prec= 91.7 | AUC=0.682 PR=0.789 | TN=28 FP=1 FN=44 TP=11 | M75 BA=58.06 MF1=45.86 AUC=0.658 | worn= 24% dep=  0% art=  5% tN= 80% tF= 85%
+  V2                      : BA=64.86 [53.3,75.5] | MF1=64.73 [52.9,74.8] | Acc= 67.9 Rec= 74.5 FPR=44.8 Prec= 75.9 | AUC=0.682 PR=0.789 | TN=16 FP=13 FN=14 TP=41 | M75 BA=64.54 MF1=64.63 AUC=0.658 | worn= 84% dep= 73% art= 55% tN=100% tF=100%
+  V3                      : BA=61.85 [50.8,72.7] | MF1=59.75 [48.6,69.9] | Acc= 60.7 Rec= 58.2 FPR=34.5 Prec= 76.2 | AUC=0.666 PR=0.766 | TN=19 FP=10 FN=23 TP=32 | M75 BA=59.93 MF1=58.40 AUC=0.645 | worn= 76% dep= 53% art= 60% tN= 93% tF=100%
+  V3+DSI                  : BA=83.01 [74.4,90.4] | MF1=80.24 [71.2,88.6] | Acc= 81.0 Rec= 76.4 FPR=10.3 Prec= 93.3 | AUC=0.887 PR=0.934 | TN=26 FP=3 FN=13 TP=42 | M75 BA=81.78 MF1=79.77 AUC=0.886 | worn= 32% dep= 67% art= 35% tN= 97% tF=100%
+  [score_ablations]:
+    e_std_p95               : V1_p95: BA=55.74 MF1=43.67 Rec=21.8 FPR=10.3 AUC=0.682 || V1_p99: BA=58.28 MF1=44.14 Rec=20.0 FPR=3.4 AUC=0.682 || V2: BA=64.86 MF1=64.73 Rec=74.5 FPR=44.8 AUC=0.682
+    e_std_top5              : V1_p95: BA=55.74 MF1=43.67 Rec=21.8 FPR=10.3 AUC=0.683 || V1_p99: BA=58.28 MF1=44.14 Rec=20.0 FPR=3.4 AUC=0.683 || V2: BA=69.94 MF1=68.63 Rec=70.9 FPR=31.0 AUC=0.683
+    e_bnd_p95               : V1_p95: BA=59.47 MF1=50.85 Rec=32.7 FPR=13.8 AUC=0.687 || V1_p99: BA=61.19 MF1=51.95 Rec=32.7 FPR=10.3 AUC=0.687 || V2: BA=68.93 MF1=66.80 Rec=65.5 FPR=27.6 AUC=0.687
+    e_bnd_top5              : V1_p95: BA=59.47 MF1=50.85 Rec=32.7 FPR=13.8 AUC=0.684 || V1_p99: BA=59.47 MF1=50.85 Rec=32.7 FPR=13.8 AUC=0.684 || V2: BA=68.93 MF1=66.80 Rec=65.5 FPR=27.6 AUC=0.684
+    e_tip_l1_p95            : V1_p95: BA=63.01 MF1=54.53 Rec=36.4 FPR=10.3 AUC=0.686 || V1_p99: BA=63.01 MF1=54.53 Rec=36.4 FPR=10.3 AUC=0.686 || V2: BA=61.03 MF1=59.42 Rec=60.0 FPR=37.9 AUC=0.686
+    e_tip_l1_top5           : V1_p95: BA=63.92 MF1=55.80 Rec=38.2 FPR=10.3 AUC=0.681 || V1_p99: BA=63.01 MF1=54.53 Rec=36.4 FPR=10.3 AUC=0.681 || V2: BA=62.76 MF1=60.82 Rec=60.0 FPR=34.5 AUC=0.681
+    e_tip_patch_max_p95     : V1_p95: BA=63.92 MF1=55.80 Rec=38.2 FPR=10.3 AUC=0.680 || V1_p99: BA=65.64 MF1=56.92 Rec=38.2 FPR=6.9 AUC=0.680 || V2: BA=59.75 MF1=54.74 Rec=43.6 FPR=24.1 AUC=0.680
+    e_tip_patch_max_top5    : V1_p95: BA=63.92 MF1=55.80 Rec=38.2 FPR=10.3 AUC=0.670 || V1_p99: BA=65.64 MF1=56.92 Rec=38.2 FPR=6.9 AUC=0.670 || V2: BA=63.20 MF1=57.14 Rec=43.6 FPR=17.2 AUC=0.670
+    e_tip_bnd_l1_p95        : V1_p95: BA=62.19 MF1=54.66 Rec=38.2 FPR=13.8 AUC=0.686 || V1_p99: BA=62.19 MF1=54.66 Rec=38.2 FPR=13.8 AUC=0.686 || V2: BA=64.48 MF1=62.19 Rec=60.0 FPR=31.0 AUC=0.686
+    e_tip_bnd_l1_top5       : V1_p95: BA=63.10 MF1=55.90 Rec=40.0 FPR=13.8 AUC=0.685 || V1_p99: BA=63.10 MF1=55.90 Rec=40.0 FPR=13.8 AUC=0.685 || V2: BA=66.21 MF1=63.54 Rec=60.0 FPR=27.6 AUC=0.685
+
+--- exp15_trackA_masked_ae256_bnd_z64 ---
+  V1_p95                  : BA=64.83 [55.7,73.0] | MF1=57.05 [46.1,67.5] | Acc= 57.1 Rec= 40.0 FPR=10.3 Prec= 88.0 | AUC=0.685 PR=0.838 | TN=26 FP=3 FN=33 TP=22 | M75 BA=62.22 MF1=55.20 AUC=0.639 | worn= 76% dep= 27% art= 10% tN= 90% tF= 95%
+  V1_p99                  : BA=63.92 [54.7,72.0] | MF1=55.80 [44.7,66.2] | Acc= 56.0 Rec= 38.2 FPR=10.3 Prec= 87.5 | AUC=0.685 PR=0.838 | TN=26 FP=3 FN=34 TP=21 | M75 BA=62.22 MF1=55.20 AUC=0.639 | worn= 76% dep= 27% art=  5% tN= 90% tF= 95%
+  V2                      : BA=64.39 [52.9,74.2] | MF1=61.36 [50.0,71.1] | Acc= 61.9 Rec= 56.4 FPR=27.6 Prec= 79.5 | AUC=0.685 PR=0.838 | TN=21 FP=8 FN=24 TP=31 | M75 BA=62.29 MF1=59.94 AUC=0.639 | worn= 84% dep= 47% art= 20% tN=100% tF=100%
+  V3                      : BA=67.84 [57.4,77.5] | MF1=63.96 [53.6,73.8] | Acc= 64.3 Rec= 56.4 FPR=20.7 Prec= 83.8 | AUC=0.633 PR=0.768 | TN=23 FP=6 FN=24 TP=31 | M75 BA=65.74 MF1=62.66 AUC=0.603 | worn= 80% dep= 53% art= 35% tN= 97% tF= 98%
+  V3+DSI                  : BA=83.10 [74.6,90.6] | MF1=81.18 [71.9,89.2] | Acc= 82.1 Rec= 80.0 FPR=13.8 Prec= 91.7 | AUC=0.912 PR=0.954 | TN=25 FP=4 FN=11 TP=44 | M75 BA=82.23 MF1=80.92 AUC=0.909 | worn= 52% dep= 67% art= 25% tN=100% tF=100%
+  [score_ablations]:
+    e_std_p95               : V1_p95: BA=57.65 MF1=48.22 Rec=29.1 FPR=13.8 AUC=0.722 || V1_p99: BA=60.19 MF1=48.96 Rec=27.3 FPR=6.9 AUC=0.722 || V2: BA=64.20 MF1=59.43 Rec=49.1 FPR=20.7 AUC=0.722
+    e_std_top5              : V1_p95: BA=59.37 MF1=49.28 Rec=29.1 FPR=10.3 AUC=0.717 || V1_p99: BA=61.91 MF1=49.99 Rec=27.3 FPR=3.4 AUC=0.717 || V2: BA=66.93 MF1=62.84 Rec=54.5 FPR=20.7 AUC=0.717
+    e_bnd_p95               : V1_p95: BA=61.38 MF1=54.74 Rec=40.0 FPR=17.2 AUC=0.716 || V1_p99: BA=61.29 MF1=53.41 Rec=36.4 FPR=13.8 AUC=0.716 || V2: BA=62.76 MF1=60.82 Rec=60.0 FPR=34.5 AUC=0.716
+    e_bnd_top5              : V1_p95: BA=59.56 MF1=52.27 Rec=36.4 FPR=17.2 AUC=0.713 || V1_p99: BA=60.38 MF1=52.14 Rec=34.5 FPR=13.8 AUC=0.713 || V2: BA=62.76 MF1=60.82 Rec=60.0 FPR=34.5 AUC=0.713
+    e_tip_l1_p95            : V1_p95: BA=61.47 MF1=55.95 Rec=43.6 FPR=20.7 AUC=0.694 || V1_p99: BA=63.20 MF1=57.14 Rec=43.6 FPR=17.2 AUC=0.694 || V2: BA=65.20 MF1=61.56 Rec=54.5 FPR=24.1 AUC=0.694
+    e_tip_l1_top5           : V1_p95: BA=61.47 MF1=55.95 Rec=43.6 FPR=20.7 AUC=0.703 || V1_p99: BA=60.56 MF1=54.76 Rec=41.8 FPR=20.7 AUC=0.703 || V2: BA=64.39 MF1=61.36 Rec=56.4 FPR=27.6 AUC=0.703
+    e_tip_patch_max_p95     : V1_p95: BA=64.11 MF1=58.33 Rec=45.5 FPR=17.2 AUC=0.690 || V1_p99: BA=63.20 MF1=57.14 Rec=43.6 FPR=17.2 AUC=0.690 || V2: BA=66.65 MF1=59.50 Rec=43.6 FPR=10.3 AUC=0.690
+    e_tip_patch_max_top5    : V1_p95: BA=62.38 MF1=57.12 Rec=45.5 FPR=20.7 AUC=0.683 || V1_p99: BA=63.20 MF1=57.14 Rec=43.6 FPR=17.2 AUC=0.683 || V2: BA=64.92 MF1=58.33 Rec=43.6 FPR=13.8 AUC=0.683
+    e_tip_bnd_l1_p95        : V1_p95: BA=64.83 MF1=57.05 Rec=40.0 FPR=10.3 AUC=0.685 || V1_p99: BA=63.92 MF1=55.80 Rec=38.2 FPR=10.3 AUC=0.685 || V2: BA=64.39 MF1=61.36 Rec=56.4 FPR=27.6 AUC=0.685
+    e_tip_bnd_l1_top5       : V1_p95: BA=63.92 MF1=55.80 Rec=38.2 FPR=10.3 AUC=0.690 || V1_p99: BA=63.92 MF1=55.80 Rec=38.2 FPR=10.3 AUC=0.690 || V2: BA=67.02 MF1=63.77 Rec=58.2 FPR=24.1 AUC=0.690
+
+--- exp16_trackB_cross_angle_mv256 ---
+  V1_p95                  : BA=62.19 [52.6,71.0] | MF1=54.66 [43.5,65.4] | Acc= 54.8 Rec= 38.2 FPR=13.8 Prec= 84.0 | AUC=0.685 PR=0.815 | TN=25 FP=4 FN=34 TP=21 | M75 BA=58.32 MF1=50.94 AUC=0.632 | worn= 88% dep= 27% art=  0% tN= 83% tF= 89%
+  V1_p99                  : BA=61.29 [51.8,69.8] | MF1=53.41 [42.3,64.2] | Acc= 53.6 Rec= 36.4 FPR=13.8 Prec= 83.3 | AUC=0.685 PR=0.815 | TN=25 FP=4 FN=35 TP=20 | M75 BA=58.32 MF1=50.94 AUC=0.632 | worn= 84% dep= 27% art=  0% tN= 77% tF= 87%
+  V2                      : BA=66.21 [55.6,76.2] | MF1=63.54 [52.8,73.6] | Acc= 64.3 Rec= 60.0 FPR=27.6 Prec= 80.5 | AUC=0.685 PR=0.815 | TN=21 FP=8 FN=22 TP=33 | M75 BA=63.38 MF1=61.22 AUC=0.632 | worn= 92% dep= 53% art= 35% tN= 90% tF= 96%
+  V3                      : BA=64.14 [53.9,74.6] | MF1=64.52 [53.5,74.9] | Acc= 69.0 Rec= 80.0 FPR=51.7 Prec= 74.6 | AUC=0.697 PR=0.771 | TN=14 FP=15 FN=11 TP=44 | M75 BA=62.18 MF1=62.38 AUC=0.666 | worn= 88% dep= 73% art= 75% tN= 93% tF= 98%
+  V3+DSI                  : BA=70.47 [60.7,79.5] | MF1=66.36 [55.8,76.1] | Acc= 66.7 Rec= 58.2 FPR=17.2 Prec= 86.5 | AUC=0.854 PR=0.916 | TN=24 FP=5 FN=23 TP=32 | M75 BA=69.64 MF1=66.64 AUC=0.852 | worn= 40% dep= 60% art= 20% tN= 97% tF=100%
+  [score_ablations]:
+    e_std_p95               : V1_p95: BA=48.12 MF1=41.46 Rec=27.3 FPR=31.0 AUC=0.650 || V1_p99: BA=50.66 MF1=42.33 Rec=25.5 FPR=24.1 AUC=0.650 || V2: BA=58.59 MF1=58.10 Rec=65.5 FPR=48.3 AUC=0.650
+    e_std_top5              : V1_p95: BA=47.21 MF1=40.17 Rec=25.5 FPR=31.0 AUC=0.650 || V1_p99: BA=49.75 MF1=40.99 Rec=23.6 FPR=24.1 AUC=0.650 || V2: BA=56.87 MF1=56.54 Rec=65.5 FPR=51.7 AUC=0.650
+    e_bnd_p95               : V1_p95: BA=59.66 MF1=53.56 Rec=40.0 FPR=20.7 AUC=0.694 || V1_p99: BA=60.47 MF1=53.51 Rec=38.2 FPR=17.2 AUC=0.694 || V2: BA=60.75 MF1=56.92 Rec=49.1 FPR=27.6 AUC=0.694
+    e_bnd_top5              : V1_p95: BA=60.56 MF1=54.76 Rec=41.8 FPR=20.7 AUC=0.697 || V1_p99: BA=60.47 MF1=53.51 Rec=38.2 FPR=17.2 AUC=0.697 || V2: BA=63.76 MF1=62.57 Rec=65.5 FPR=37.9 AUC=0.697
+    e_tip_l1_p95            : V1_p95: BA=63.20 MF1=57.14 Rec=43.6 FPR=17.2 AUC=0.690 || V1_p99: BA=61.38 MF1=54.74 Rec=40.0 FPR=17.2 AUC=0.690 || V2: BA=66.11 MF1=62.67 Rec=56.4 FPR=24.1 AUC=0.690
+    e_tip_l1_top5           : V1_p95: BA=63.20 MF1=57.14 Rec=43.6 FPR=17.2 AUC=0.687 || V1_p99: BA=63.20 MF1=57.14 Rec=43.6 FPR=17.2 AUC=0.687 || V2: BA=62.48 MF1=58.19 Rec=49.1 FPR=24.1 AUC=0.687
+    e_tip_patch_max_p95     : V1_p95: BA=65.02 MF1=59.50 Rec=47.3 FPR=17.2 AUC=0.723 || V1_p99: BA=65.83 MF1=59.52 Rec=45.5 FPR=13.8 AUC=0.723 || V2: BA=69.47 MF1=64.20 Rec=52.7 FPR=13.8 AUC=0.723
+    e_tip_patch_max_top5    : V1_p95: BA=66.74 MF1=60.71 Rec=47.3 FPR=13.8 AUC=0.719 || V1_p99: BA=64.92 MF1=58.33 Rec=43.6 FPR=13.8 AUC=0.719 || V2: BA=69.47 MF1=64.20 Rec=52.7 FPR=13.8 AUC=0.719
+    e_tip_bnd_l1_p95        : V1_p95: BA=62.19 MF1=54.66 Rec=38.2 FPR=13.8 AUC=0.685 || V1_p99: BA=61.29 MF1=53.41 Rec=36.4 FPR=13.8 AUC=0.685 || V2: BA=66.21 MF1=63.54 Rec=60.0 FPR=27.6 AUC=0.685
+    e_tip_bnd_l1_top5       : V1_p95: BA=62.19 MF1=54.66 Rec=38.2 FPR=13.8 AUC=0.694 || V1_p99: BA=62.19 MF1=54.66 Rec=38.2 FPR=13.8 AUC=0.694 || V2: BA=65.30 MF1=62.45 Rec=58.2 FPR=27.6 AUC=0.694
+
+--- exp17a_trackG2_aligned_full_dsi ---
+  V1_p95                  : BA=88.46 [80.7,94.9] | MF1=87.22 [78.9,93.9] | Acc= 88.1 Rec= 87.3 FPR=10.3 Prec= 94.1 | AUC=0.944 PR=0.971 | TN=26 FP=3 FN=7 TP=48 | M75 BA=88.31 MF1=87.57 AUC=0.940 | worn= 12% dep= 67% art= 40% tN=100% tF=100%
+  V1_p99                  : BA=86.65 [78.6,93.7] | MF1=84.86 [75.9,92.6] | Acc= 85.7 Rec= 83.6 FPR=10.3 Prec= 93.9 | AUC=0.944 PR=0.971 | TN=26 FP=3 FN=9 TP=46 | M75 BA=86.13 MF1=84.95 AUC=0.940 | worn= 12% dep= 67% art= 40% tN=100% tF=100%
+  V2                      : BA=87.74 [79.8,94.7] | MF1=88.05 [80.1,94.7] | Acc= 89.3 Rec= 92.7 FPR=17.2 Prec= 91.1 | AUC=0.944 PR=0.971 | TN=24 FP=5 FN=4 TP=51 | M75 BA=87.03 MF1=87.27 AUC=0.940 | worn= 16% dep= 67% art= 50% tN=100% tF=100%
+  V3                      : BA=84.20 [75.2,92.1] | MF1=84.20 [75.4,91.8] | Acc= 85.7 Rec= 89.1 FPR=20.7 Prec= 89.1 | AUC=0.908 PR=0.935 | TN=23 FP=6 FN=6 TP=49 | M75 BA=83.13 MF1=83.13 AUC=0.903 | worn= 12% dep= 87% art= 65% tN=100% tF=100%
+
+--- exp17b_trackG2_multiband_blend ---
+  V1_p95                  : BA=90.28 [82.8,96.5] | MF1=89.63 [81.9,96.1] | Acc= 90.5 Rec= 90.9 FPR=10.3 Prec= 94.3 | AUC=0.966 PR=0.983 | TN=26 FP=3 FN=5 TP=50 | M75 BA=89.39 MF1=88.89 AUC=0.960 | worn= 28% dep= 93% art= 65% tN=100% tF=100%
+  V1_p99                  : BA=90.28 [82.8,96.5] | MF1=89.63 [81.9,96.1] | Acc= 90.5 Rec= 90.9 FPR=10.3 Prec= 94.3 | AUC=0.966 PR=0.983 | TN=26 FP=3 FN=5 TP=50 | M75 BA=89.39 MF1=88.89 AUC=0.960 | worn= 20% dep= 93% art= 65% tN=100% tF=100%
+  V2                      : BA=89.56 [81.8,96.4] | MF1=90.54 [83.3,96.9] | Acc= 91.7 Rec= 96.4 FPR=17.2 Prec= 91.4 | AUC=0.966 PR=0.983 | TN=24 FP=5 FN=2 TP=53 | M75 BA=89.21 MF1=89.95 AUC=0.960 | worn= 24% dep=100% art= 75% tN=100% tF=100%
+  V3                      : BA=84.20 [75.2,92.1] | MF1=84.20 [75.4,91.8] | Acc= 85.7 Rec= 89.1 FPR=20.7 Prec= 89.1 | AUC=0.908 PR=0.935 | TN=23 FP=6 FN=6 TP=49 | M75 BA=83.13 MF1=83.13 AUC=0.903 | worn= 12% dep= 87% art= 65% tN=100% tF=100%
+
+--- exp17c_trackG2_multiband_max_norm ---
+  V1_p95                  : BA=85.11 [76.3,93.3] | MF1=85.40 [76.7,93.1] | Acc= 86.9 Rec= 90.9 FPR=20.7 Prec= 89.3 | AUC=0.924 PR=0.960 | TN=23 FP=6 FN=5 TP=50 | M75 BA=84.22 MF1=84.44 AUC=0.912 | worn= 36% dep=100% art= 70% tN=100% tF=100%
+  V1_p99                  : BA=83.29 [74.4,91.9] | MF1=83.02 [73.8,91.0] | Acc= 84.5 Rec= 87.3 FPR=20.7 Prec= 88.9 | AUC=0.924 PR=0.960 | TN=23 FP=6 FN=7 TP=48 | M75 BA=82.05 MF1=81.84 AUC=0.912 | worn= 32% dep=100% art= 60% tN=100% tF=100%
+  V2                      : BA=85.20 [76.6,93.3] | MF1=86.35 [77.9,93.6] | Acc= 88.1 Rec= 94.5 FPR=24.1 Prec= 88.1 | AUC=0.924 PR=0.960 | TN=22 FP=7 FN=3 TP=52 | M75 BA=84.67 MF1=85.53 AUC=0.912 | worn= 36% dep=100% art= 65% tN=100% tF=100%
+  V3                      : BA=84.20 [75.2,92.1] | MF1=84.20 [75.4,91.8] | Acc= 85.7 Rec= 89.1 FPR=20.7 Prec= 89.1 | AUC=0.908 PR=0.935 | TN=23 FP=6 FN=6 TP=49 | M75 BA=83.13 MF1=83.13 AUC=0.903 | worn= 12% dep= 87% art= 65% tN=100% tF=100%
+
+--- exp17d_trackG2_tip_excess_hybrid ---
+  V1_p95                  : BA=83.39 [74.3,91.6] | MF1=83.93 [74.9,91.6] | Acc= 85.7 Rec= 90.9 FPR=24.1 Prec= 87.7 | AUC=0.935 PR=0.968 | TN=22 FP=7 FN=5 TP=50 | M75 BA=82.50 MF1=82.90 AUC=0.927 | worn= 24% dep=100% art= 35% tN=100% tF=100%
+  V1_p99                  : BA=85.92 [77.2,93.7] | MF1=85.63 [77.0,93.2] | Acc= 86.9 Rec= 89.1 FPR=17.2 Prec= 90.7 | AUC=0.935 PR=0.968 | TN=24 FP=5 FN=6 TP=49 | M75 BA=84.86 MF1=84.63 AUC=0.927 | worn= 20% dep=100% art= 35% tN=100% tF=100%
+  V2                      : BA=81.76 [72.8,90.6] | MF1=83.29 [73.8,91.5] | Acc= 85.7 Rec= 94.5 FPR=31.0 Prec= 85.2 | AUC=0.935 PR=0.968 | TN=20 FP=9 FN=3 TP=52 | M75 BA=81.22 MF1=82.34 AUC=0.927 | worn= 24% dep=100% art= 75% tN=100% tF=100%
+  V3                      : BA=84.20 [75.2,92.1] | MF1=84.20 [75.4,91.8] | Acc= 85.7 Rec= 89.1 FPR=20.7 Prec= 89.1 | AUC=0.908 PR=0.935 | TN=23 FP=6 FN=6 TP=49 | M75 BA=83.13 MF1=83.13 AUC=0.903 | worn= 12% dep= 87% art= 65% tN=100% tF=100%
+
+--- exp18_trackD_sr_patchcore_convnext_512 ---
+  V1_p95                  : BA=52.19 [43.8,60.3] | MF1=39.75 [29.5,50.1] | Acc= 41.7 Rec= 18.2 FPR=13.8 Prec= 71.4 | AUC=0.562 PR=0.724 | TN=25 FP=4 FN=45 TP=10 | M75 BA=53.97 MF1=44.44 AUC=0.604 | worn= 12% dep= 13% art=  0% tN= 23% tF= 31%
+  V1_p99                  : BA=53.01 [45.6,60.3] | MF1=39.18 [29.2,49.8] | Acc= 41.7 Rec= 16.4 FPR=10.3 Prec= 75.0 | AUC=0.562 PR=0.724 | TN=26 FP=3 FN=46 TP=9 | M75 BA=54.61 MF1=43.78 AUC=0.604 | worn=  8% dep= 13% art=  0% tN= 23% tF= 22%
+  V2                      : BA=49.69 [37.8,60.8] | MF1=49.11 [37.6,59.5] | Acc= 51.2 Rec= 54.5 FPR=55.2 Prec= 65.2 | AUC=0.562 PR=0.724 | TN=13 FP=16 FN=25 TP=30 | M75 BA=52.85 MF1=52.78 AUC=0.604 | worn= 40% dep= 73% art= 15% tN= 63% tF= 80%
+  V3                      : BA=58.12 [46.4,68.8] | MF1=54.53 [42.9,65.1] | Acc= 54.8 Rec= 47.3 FPR=31.0 Prec= 74.3 | AUC=0.609 PR=0.779 | TN=20 FP=9 FN=29 TP=26 | M75 BA=60.57 MF1=58.55 AUC=0.654 | worn= 32% dep= 53% art= 10% tN= 60% tF= 75%
+  Cross:V1_p95            : BA=59.28 [51.7,66.4] | MF1=47.55 [36.9,57.9] | Acc= 48.8 Rec= 25.5 FPR= 6.9 Prec= 87.5 | AUC=0.633 PR=0.782 | TN=27 FP=2 FN=41 TP=14 | M75 BA=58.51 MF1=48.31 AUC=0.594 | worn= 24% dep= 20% art=  0% tN= 87% tF= 84%
+  Cross:V1_p99            : BA=56.55 [49.1,63.5] | MF1=43.18 [32.6,54.1] | Acc= 45.2 Rec= 20.0 FPR= 6.9 Prec= 84.6 | AUC=0.633 PR=0.782 | TN=27 FP=2 FN=44 TP=11 | M75 BA=55.25 MF1=43.01 AUC=0.594 | worn= 24% dep= 20% art=  0% tN= 83% tF= 80%
+  Cross:V2                : BA=55.49 [44.6,66.5] | MF1=52.14 [41.5,62.8] | Acc= 52.4 Rec= 45.5 FPR=34.5 Prec= 71.4 | AUC=0.633 PR=0.782 | TN=19 FP=10 FN=30 TP=25 | M75 BA=53.41 MF1=50.67 AUC=0.594 | worn= 40% dep= 60% art=  0% tN=100% tF=100%
+  Cross:V3                : BA=56.68 [45.3,68.1] | MF1=55.53 [44.7,66.0] | Acc= 57.1 Rec= 58.2 FPR=44.8 Prec= 71.1 | AUC=0.626 PR=0.783 | TN=16 FP=13 FN=23 TP=32 | M75 BA=55.85 MF1=55.20 AUC=0.617 | worn= 76% dep= 67% art= 20% tN=100% tF=100%
+  DualBank:V3             : BA=54.04 [42.5,65.8] | MF1=53.06 [41.7,63.7] | Acc= 54.8 Rec= 56.4 FPR=48.3 Prec= 68.9 | AUC=0.589 PR=0.761 | TN=15 FP=14 FN=24 TP=31 | M75 BA=55.21 MF1=54.84 AUC=0.597 | worn= 64% dep= 67% art= 15% tN= 77% tF= 89%
+  V3+DSI                  : BA=77.21 [66.7,86.7] | MF1=77.43 [67.1,86.6] | Acc= 79.8 Rec= 85.5 FPR=31.0 Prec= 83.9 | AUC=0.882 PR=0.936 | TN=20 FP=9 FN=8 TP=47 | M75 BA=79.05 MF1=79.75 AUC=0.895 | worn= 36% dep= 73% art= 60% tN= 97% tF= 98%
+
+--- exp19_trackD_sr_patchcore_dinov2_518 ---
+  V1_p95                  : BA=49.37 [42.5,55.8] | MF1=32.70 [24.1,42.1] | Acc= 36.9 Rec=  9.1 FPR=10.3 Prec= 62.5 | AUC=0.559 PR=0.673 | TN=26 FP=3 FN=50 TP=5 | M75 BA=50.26 MF1=36.34 AUC=0.606 | worn=  4% dep=  7% art=  5% tN=  7% tF=  9%
+  V1_p99                  : BA=50.19 [44.3,55.7] | MF1=31.79 [23.4,40.7] | Acc= 36.9 Rec=  7.3 FPR= 6.9 Prec= 66.7 | AUC=0.559 PR=0.673 | TN=27 FP=2 FN=51 TP=4 | M75 BA=50.90 MF1=35.24 AUC=0.606 | worn=  4% dep=  7% art=  5% tN=  7% tF=  9%
+  V2                      : BA=50.34 [41.4,59.5] | MF1=49.11 [38.8,59.7] | Acc= 59.5 Rec= 80.0 FPR=79.3 Prec= 65.7 | AUC=0.559 PR=0.673 | TN=6 FP=23 FN=11 TP=44 | M75 BA=54.91 MF1=52.27 AUC=0.606 | worn= 52% dep=100% art= 60% tN= 83% tF= 93%
+  V3                      : BA=62.85 [51.2,73.9] | MF1=61.52 [50.0,72.3] | Acc= 63.1 Rec= 63.6 FPR=37.9 Prec= 76.1 | AUC=0.668 PR=0.812 | TN=18 FP=11 FN=20 TP=35 | M75 BA=62.56 MF1=61.85 AUC=0.663 | worn= 60% dep= 67% art= 30% tN= 53% tF= 87%
+  Cross:V1_p95            : BA=54.01 [45.5,61.7] | MF1=42.67 [32.1,52.8] | Acc= 44.0 Rec= 21.8 FPR=13.8 Prec= 75.0 | AUC=0.675 PR=0.764 | TN=25 FP=4 FN=43 TP=12 | M75 BA=52.89 MF1=42.73 AUC=0.650 | worn= 24% dep= 27% art=  0% tN= 90% tF= 93%
+  Cross:V1_p99            : BA=53.01 [45.5,60.0] | MF1=39.18 [29.0,49.5] | Acc= 41.7 Rec= 16.4 FPR=10.3 Prec= 75.0 | AUC=0.675 PR=0.764 | TN=26 FP=3 FN=46 TP=9 | M75 BA=52.44 MF1=40.16 AUC=0.650 | worn= 24% dep= 27% art=  0% tN= 83% tF= 82%
+  Cross:V2                : BA=65.30 [54.3,75.5] | MF1=62.45 [51.6,72.5] | Acc= 63.1 Rec= 58.2 FPR=27.6 Prec= 80.0 | AUC=0.675 PR=0.764 | TN=21 FP=8 FN=23 TP=32 | M75 BA=62.29 MF1=59.94 AUC=0.650 | worn= 52% dep= 87% art= 25% tN=100% tF=100%
+  Cross:V3                : BA=56.05 [44.7,67.3] | MF1=55.93 [44.6,66.6] | Acc= 59.5 Rec= 67.3 FPR=55.2 Prec= 69.8 | AUC=0.590 PR=0.721 | TN=13 FP=16 FN=18 TP=37 | M75 BA=55.02 MF1=55.02 AUC=0.563 | worn= 84% dep= 53% art= 70% tN=100% tF=100%
+  DualBank:V3             : BA=59.94 [49.1,71.4] | MF1=56.75 [46.1,67.3] | Acc= 57.1 Rec= 50.9 FPR=31.0 Prec= 75.7 | AUC=0.634 PR=0.790 | TN=20 FP=9 FN=27 TP=28 | M75 BA=57.31 MF1=54.66 AUC=0.607 | worn= 68% dep= 67% art= 30% tN= 77% tF= 84%
+  V3+DSI                  : BA=78.12 [68.0,87.5] | MF1=78.57 [68.4,87.4] | Acc= 81.0 Rec= 87.3 FPR=31.0 Prec= 84.2 | AUC=0.838 PR=0.909 | TN=20 FP=9 FN=7 TP=48 | M75 BA=77.96 MF1=78.47 AUC=0.844 | worn= 40% dep= 73% art= 65% tN= 93% tF= 98%
+
+--- exp20_trackB_per_tool_periodic_nf ---
+  V1_p95                  : BA=63.10 [53.8,72.0] | MF1=55.90 [45.1,66.2] | Acc= 56.0 Rec= 40.0 FPR=13.8 Prec= 84.6 | AUC=0.698 PR=0.818 | TN=25 FP=4 FN=33 TP=22 | M75 BA=63.76 MF1=58.40 AUC=0.720 | worn=  0% dep= 80% art=  0% tN= 63% tF= 95%
+  V1_p99                  : BA=63.10 [53.8,72.0] | MF1=55.90 [45.1,66.2] | Acc= 56.0 Rec= 40.0 FPR=13.8 Prec= 84.6 | AUC=0.698 PR=0.818 | TN=25 FP=4 FN=33 TP=22 | M75 BA=63.76 MF1=58.40 AUC=0.720 | worn=  0% dep= 60% art=  0% tN= 60% tF= 93%
+  V2                      : BA=61.76 [50.0,72.5] | MF1=58.94 [47.4,69.0] | Acc= 59.5 Rec= 54.5 FPR=31.0 Prec= 76.9 | AUC=0.698 PR=0.818 | TN=20 FP=9 FN=25 TP=30 | M75 BA=62.74 MF1=61.08 AUC=0.720 | worn=  0% dep= 87% art= 30% tN= 77% tF=100%
+  V3                      : BA=59.94 [48.7,70.8] | MF1=56.75 [46.0,66.8] | Acc= 57.1 Rec= 50.9 FPR=31.0 Prec= 75.7 | AUC=0.695 PR=0.791 | TN=20 FP=9 FN=27 TP=28 | M75 BA=60.57 MF1=58.55 AUC=0.706 | worn=  8% dep= 73% art= 35% tN= 83% tF= 87%
+  V3+DSI                  : BA=77.21 [67.2,86.3] | MF1=77.43 [67.2,86.0] | Acc= 79.8 Rec= 85.5 FPR=31.0 Prec= 83.9 | AUC=0.863 PR=0.914 | TN=20 FP=9 FN=8 TP=47 | M75 BA=76.87 MF1=77.20 AUC=0.854 | worn= 16% dep= 67% art= 50% tN= 97% tF= 98%
+
+================ ARCHIVE ALL-105 COHORT (10 experiments) ================
+
+--- exp00_dsi_baseline_csv_max ---
+  V1_p95                  : BA=61.77 [53.7,69.4] | MF1=54.83 [45.2,64.0] | Acc= 55.2 Rec= 36.4 FPR=12.8 Prec= 82.8 | AUC=0.841 PR=0.855 | TN=34 FP=5 FN=42 TP=24 | M75 BA=62.01 MF1=56.49 AUC=0.845 | worn= 30% dep= 30% art=nan% tN=nan% tF=nan%
+  V1_p99                  : BA=58.74 [51.1,66.2] | MF1=50.55 [41.1,60.0] | Acc= 51.4 Rec= 30.3 FPR=12.8 Prec= 80.0 | AUC=0.841 PR=0.855 | TN=34 FP=5 FN=46 TP=20 | M75 BA=59.38 MF1=52.86 AUC=0.845 | worn= 27% dep= 25% art=nan% tN=nan% tF=nan%
+  V2                      : BA=76.81 [68.6,84.7] | MF1=76.66 [68.2,84.0] | Acc= 78.1 Rec= 81.8 FPR=28.2 Prec= 83.1 | AUC=0.841 PR=0.855 | TN=28 FP=11 FN=12 TP=54 | M75 BA=77.13 MF1=77.23 AUC=0.845 | worn= 33% dep= 75% art=nan% tN=nan% tF=nan%
+  V3                      : BA=72.03 [63.2,81.0] | MF1=70.66 [61.5,79.4] | Acc= 71.4 Rec= 69.7 FPR=25.6 Prec= 82.1 | AUC=0.777 PR=0.831 | TN=29 FP=10 FN=20 TP=46 | M75 BA=71.39 MF1=70.51 AUC=0.775 | worn= 23% dep= 85% art=nan% tN=nan% tF=nan%
+
+--- exp01_dsi_refined_masks_b10 ---
+  V1_p95                  : BA=61.01 [53.2,68.7] | MF1=53.78 [44.4,63.2] | Acc= 54.3 Rec= 34.8 FPR=12.8 Prec= 82.1 | AUC=0.825 PR=0.867 | TN=34 FP=5 FN=43 TP=23 | M75 BA=61.13 MF1=55.30 AUC=0.830 | worn= 13% dep= 35% art=nan% tN=nan% tF=nan%
+  V1_p99                  : BA=58.74 [51.2,66.2] | MF1=50.55 [40.9,59.9] | Acc= 51.4 Rec= 30.3 FPR=12.8 Prec= 80.0 | AUC=0.825 PR=0.867 | TN=34 FP=5 FN=46 TP=20 | M75 BA=59.38 MF1=52.86 AUC=0.830 | worn= 13% dep= 30% art=nan% tN=nan% tF=nan%
+  V2                      : BA=77.80 [69.4,85.6] | MF1=78.22 [69.6,85.7] | Acc= 80.0 Rec= 86.4 FPR=30.8 Prec= 82.6 | AUC=0.825 PR=0.867 | TN=27 FP=12 FN=9 TP=57 | M75 BA=78.48 MF1=79.00 AUC=0.830 | worn= 17% dep= 75% art=nan% tN=nan% tF=nan%
+  V3                      : BA=72.03 [63.2,81.0] | MF1=70.66 [61.5,79.4] | Acc= 71.4 Rec= 69.7 FPR=25.6 Prec= 82.1 | AUC=0.777 PR=0.831 | TN=29 FP=10 FN=20 TP=46 | M75 BA=71.39 MF1=70.51 AUC=0.775 | worn= 23% dep= 85% art=nan% tN=nan% tF=nan%
+
+--- exp02_sino_2d_periodicity_metadata_free ---
+  V1_p95                  : BA=54.90 [46.9,63.4] | MF1=48.00 [38.9,57.6] | Acc= 48.6 Rec= 30.3 FPR=20.5 Prec= 71.4 | AUC=0.646 PR=0.766 | TN=31 FP=8 FN=46 TP=20 | M75 BA=55.53 MF1=50.13 AUC=0.647 | worn= 10% dep= 20% art=nan% tN=nan% tF=nan%
+  V1_p99                  : BA=58.51 [51.6,65.9] | MF1=49.14 [40.0,58.7] | Acc= 50.5 Rec= 27.3 FPR=10.3 Prec= 81.8 | AUC=0.646 PR=0.766 | TN=35 FP=4 FN=48 TP=18 | M75 BA=58.91 MF1=51.21 AUC=0.647 | worn=  7% dep= 15% art=nan% tN=nan% tF=nan%
+  V2                      : BA=61.54 [52.3,70.7] | MF1=61.15 [51.9,70.0] | Acc= 62.9 Rec= 66.7 FPR=43.6 Prec= 72.1 | AUC=0.646 PR=0.766 | TN=22 FP=17 FN=22 TP=44 | M75 BA=60.66 MF1=60.49 AUC=0.647 | worn= 57% dep=100% art=nan% tN=nan% tF=nan%
+  V3                      : BA=54.49 [44.9,64.7] | MF1=52.91 [43.5,62.5] | Acc= 53.3 Rec= 50.0 FPR=41.0 Prec= 67.3 | AUC=0.585 PR=0.733 | TN=23 FP=16 FN=33 TP=33 | M75 BA=54.05 MF1=53.00 AUC=0.581 | worn= 40% dep= 50% art=nan% tN=nan% tF=nan%
+
+--- exp03_sino_2d_periodicity_flute_aware ---
+  V1_p95                  : BA=54.90 [46.9,63.4] | MF1=48.00 [38.9,57.6] | Acc= 48.6 Rec= 30.3 FPR=20.5 Prec= 71.4 | AUC=0.646 PR=0.764 | TN=31 FP=8 FN=46 TP=20 | M75 BA=55.53 MF1=50.13 AUC=0.647 | worn=  7% dep= 20% art=nan% tN=nan% tF=nan%
+  V1_p99                  : BA=58.51 [51.6,65.9] | MF1=49.14 [40.0,58.7] | Acc= 50.5 Rec= 27.3 FPR=10.3 Prec= 81.8 | AUC=0.646 PR=0.764 | TN=35 FP=4 FN=48 TP=18 | M75 BA=58.91 MF1=51.21 AUC=0.647 | worn=  7% dep= 15% art=nan% tN=nan% tF=nan%
+  V2                      : BA=61.54 [52.3,70.7] | MF1=61.15 [51.9,70.0] | Acc= 62.9 Rec= 66.7 FPR=43.6 Prec= 72.1 | AUC=0.646 PR=0.764 | TN=22 FP=17 FN=22 TP=44 | M75 BA=60.66 MF1=60.49 AUC=0.647 | worn= 57% dep=100% art=nan% tN=nan% tF=nan%
+  V3                      : BA=53.73 [44.3,63.7] | MF1=52.03 [42.6,61.3] | Acc= 52.4 Rec= 48.5 FPR=41.0 Prec= 66.7 | AUC=0.582 PR=0.732 | TN=23 FP=16 FN=34 TP=32 | M75 BA=53.17 MF1=52.00 AUC=0.580 | worn= 40% dep= 45% art=nan% tN=nan% tF=nan%
+
+--- exp04_sino_pca_ae_normal_only ---
+  V1_p95                  : BA=51.69 [45.0,57.9] | MF1=38.11 [29.3,47.1] | Acc= 41.9 Rec= 13.6 FPR=10.3 Prec= 69.2 | AUC=0.494 PR=0.654 | TN=35 FP=4 FN=57 TP=9 | M75 BA=51.01 MF1=38.52 AUC=0.504 | worn= 20% dep=  0% art=nan% tN=nan% tF=nan%
+  V1_p99                  : BA=49.94 [44.4,55.2] | MF1=33.23 [25.9,41.5] | Acc= 39.0 Rec=  7.6 FPR= 7.7 Prec= 62.5 | AUC=0.494 PR=0.654 | TN=36 FP=3 FN=61 TP=5 | M75 BA=49.66 MF1=34.38 AUC=0.504 | worn= 17% dep=  0% art=nan% tN=nan% tF=nan%
+  V2                      : BA=46.97 [37.4,56.5] | MF1=46.97 [37.4,56.3] | Acc= 50.5 Rec= 60.6 FPR=66.7 Prec= 60.6 | AUC=0.494 PR=0.654 | TN=13 FP=26 FN=26 TP=40 | M75 BA=47.37 MF1=47.23 AUC=0.504 | worn= 77% dep= 70% art=nan% tN=nan% tF=nan%
+  V3                      : BA=54.49 [44.8,64.7] | MF1=52.91 [43.3,62.2] | Acc= 53.3 Rec= 50.0 FPR=41.0 Prec= 67.3 | AUC=0.634 PR=0.762 | TN=23 FP=16 FN=33 TP=33 | M75 BA=54.93 MF1=53.99 AUC=0.644 | worn= 37% dep= 60% art=nan% tN=nan% tF=nan%
+
+--- exp05_sino_pca_plus_periodicity_hybrid ---
+  V1_p95                  : BA=54.90 [46.9,63.4] | MF1=48.00 [38.9,57.6] | Acc= 48.6 Rec= 30.3 FPR=20.5 Prec= 71.4 | AUC=0.646 PR=0.766 | TN=31 FP=8 FN=46 TP=20 | M75 BA=55.53 MF1=50.13 AUC=0.647 | worn= 10% dep= 20% art=nan% tN=nan% tF=nan%
+  V1_p99                  : BA=58.51 [51.6,65.9] | MF1=49.14 [40.0,58.7] | Acc= 50.5 Rec= 27.3 FPR=10.3 Prec= 81.8 | AUC=0.646 PR=0.766 | TN=35 FP=4 FN=48 TP=18 | M75 BA=58.91 MF1=51.21 AUC=0.647 | worn=  7% dep= 15% art=nan% tN=nan% tF=nan%
+  V2                      : BA=61.54 [52.3,70.7] | MF1=61.15 [51.9,70.0] | Acc= 62.9 Rec= 66.7 FPR=43.6 Prec= 72.1 | AUC=0.646 PR=0.766 | TN=22 FP=17 FN=22 TP=44 | M75 BA=60.66 MF1=60.49 AUC=0.647 | worn= 57% dep=100% art=nan% tN=nan% tF=nan%
+  V3                      : BA=59.85 [50.4,69.5] | MF1=57.79 [48.2,67.1] | Acc= 58.1 Rec= 53.0 FPR=33.3 Prec= 72.9 | AUC=0.616 PR=0.745 | TN=26 FP=13 FN=31 TP=35 | M75 BA=59.65 MF1=58.26 AUC=0.625 | worn= 40% dep= 65% art=nan% tN=nan% tF=nan%
+
+--- exp06_trackE_2d_self_consistency_metadata_free ---
+  V1_p95                  : BA=67.60 [59.6,75.1] | MF1=61.82 [52.0,70.5] | Acc= 61.9 Rec= 45.5 FPR=10.3 Prec= 88.2 | AUC=0.754 PR=0.849 | TN=35 FP=4 FN=36 TP=30 | M75 BA=66.80 MF1=62.09 AUC=0.750 | worn= 20% dep= 60% art=nan% tN=nan% tF=nan%
+  V1_p99                  : BA=66.84 [58.8,74.1] | MF1=60.82 [51.0,69.5] | Acc= 61.0 Rec= 43.9 FPR=10.3 Prec= 87.9 | AUC=0.754 PR=0.849 | TN=35 FP=4 FN=37 TP=29 | M75 BA=65.92 MF1=60.95 AUC=0.750 | worn= 17% dep= 50% art=nan% tN=nan% tF=nan%
+  V2                      : BA=60.66 [51.6,69.9] | MF1=60.85 [50.6,70.4] | Acc= 65.7 Rec= 80.3 FPR=59.0 Prec= 69.7 | AUC=0.754 PR=0.849 | TN=16 FP=23 FN=13 TP=53 | M75 BA=60.86 MF1=60.75 AUC=0.750 | worn= 60% dep=100% art=nan% tN=nan% tF=nan%
+  V3                      : BA=66.90 [57.1,75.8] | MF1=66.27 [56.4,74.6] | Acc= 67.6 Rec= 69.7 FPR=35.9 Prec= 76.7 | AUC=0.726 PR=0.836 | TN=25 FP=14 FN=20 TP=46 | M75 BA=67.14 MF1=66.90 AUC=0.718 | worn= 47% dep= 95% art=nan% tN=nan% tF=nan%
+
+--- exp07_trackE_2d_self_consistency_flute_aware ---
+  V1_p95                  : BA=68.36 [60.4,76.1] | MF1=62.80 [53.2,71.4] | Acc= 62.9 Rec= 47.0 FPR=10.3 Prec= 88.6 | AUC=0.755 PR=0.850 | TN=35 FP=4 FN=35 TP=31 | M75 BA=67.68 MF1=63.22 AUC=0.751 | worn= 20% dep= 60% art=nan% tN=nan% tF=nan%
+  V1_p99                  : BA=66.84 [58.8,74.1] | MF1=60.82 [51.0,69.5] | Acc= 61.0 Rec= 43.9 FPR=10.3 Prec= 87.9 | AUC=0.755 PR=0.850 | TN=35 FP=4 FN=37 TP=29 | M75 BA=65.92 MF1=60.95 AUC=0.751 | worn= 17% dep= 50% art=nan% tN=nan% tF=nan%
+  V2                      : BA=60.66 [51.6,69.9] | MF1=60.85 [50.6,70.4] | Acc= 65.7 Rec= 80.3 FPR=59.0 Prec= 69.7 | AUC=0.755 PR=0.850 | TN=16 FP=23 FN=13 TP=53 | M75 BA=60.86 MF1=60.75 AUC=0.751 | worn= 60% dep=100% art=nan% tN=nan% tF=nan%
+  V3                      : BA=72.03 [63.3,80.3] | MF1=70.66 [61.7,78.9] | Acc= 71.4 Rec= 69.7 FPR=25.6 Prec= 82.1 | AUC=0.738 PR=0.848 | TN=29 FP=10 FN=20 TP=46 | M75 BA=72.27 MF1=71.50 AUC=0.734 | worn= 47% dep= 95% art=nan% tN=nan% tF=nan%
+
+--- exp08_trackF_native_harmonic_dsi_metadata_free ---
+  V1_p95                  : BA=58.74 [51.1,66.6] | MF1=50.55 [40.9,60.0] | Acc= 51.4 Rec= 30.3 FPR=12.8 Prec= 80.0 | AUC=0.751 PR=0.825 | TN=34 FP=5 FN=46 TP=20 | M75 BA=57.62 MF1=50.34 AUC=0.743 | worn= 10% dep= 30% art=nan% tN=nan% tF=nan%
+  V1_p99                  : BA=58.51 [51.4,65.4] | MF1=49.14 [39.7,58.7] | Acc= 50.5 Rec= 27.3 FPR=10.3 Prec= 81.8 | AUC=0.751 PR=0.825 | TN=35 FP=4 FN=48 TP=18 | M75 BA=58.91 MF1=51.21 AUC=0.743 | worn= 10% dep= 25% art=nan% tN=nan% tF=nan%
+  V2                      : BA=65.73 [56.5,74.4] | MF1=66.29 [55.8,75.7] | Acc= 71.4 Rec= 87.9 FPR=56.4 Prec= 72.5 | AUC=0.751 PR=0.825 | TN=17 FP=22 FN=8 TP=58 | M75 BA=65.65 MF1=65.74 AUC=0.743 | worn= 77% dep=100% art=nan% tN=nan% tF=nan%
+  V3                      : BA=64.69 [56.2,73.2] | MF1=65.00 [54.3,74.4] | Acc= 71.4 Rec= 90.9 FPR=61.5 Prec= 71.4 | AUC=0.740 PR=0.825 | TN=15 FP=24 FN=6 TP=60 | M75 BA=64.84 MF1=64.52 AUC=0.728 | worn= 77% dep=100% art=nan% tN=nan% tF=nan%
+
+--- exp09_trackF_native_harmonic_dsi_flute_aware ---
+  V1_p95                  : BA=55.94 [48.1,63.9] | MF1=47.50 [37.8,57.0] | Acc= 48.6 Rec= 27.3 FPR=15.4 Prec= 75.0 | AUC=0.757 PR=0.838 | TN=33 FP=6 FN=48 TP=18 | M75 BA=56.34 MF1=49.46 AUC=0.749 | worn= 13% dep= 35% art=nan% tN=nan% tF=nan%
+  V1_p99                  : BA=56.47 [49.1,63.9] | MF1=47.19 [37.4,56.8] | Acc= 48.6 Rec= 25.8 FPR=12.8 Prec= 77.3 | AUC=0.757 PR=0.838 | TN=34 FP=5 FN=49 TP=17 | M75 BA=57.62 MF1=50.34 AUC=0.749 | worn= 10% dep= 15% art=nan% tN=nan% tF=nan%
+  V2                      : BA=65.73 [56.5,74.4] | MF1=66.29 [55.8,75.7] | Acc= 71.4 Rec= 87.9 FPR=56.4 Prec= 72.5 | AUC=0.757 PR=0.838 | TN=17 FP=22 FN=8 TP=58 | M75 BA=65.65 MF1=65.74 AUC=0.749 | worn= 77% dep=100% art=nan% tN=nan% tF=nan%
+  V3                      : BA=61.66 [52.6,71.0] | MF1=61.79 [51.2,71.7] | Acc= 67.6 Rec= 84.8 FPR=61.5 Prec= 70.0 | AUC=0.754 PR=0.837 | TN=15 FP=24 FN=10 TP=56 | M75 BA=61.34 MF1=61.02 AUC=0.747 | worn= 67% dep=100% art=nan% tN=nan% tF=nan%
+
+================ PER-TOOL ERROR ANALYSIS (KEY MODELS) ================
+
+exp17b_trackG2_multiband_blend [primary_recon_latent:V1_p95]: FP(3)=[tool003(endmill,new,D10.0), tool068(drill,used,D3.5), tool007(endmill,new,D8.0)] | FN(5)=[tool092(endmill,D12.0), tool030(endmill,D10.0), tool034(endmill,D10.0), tool083(endmill,D8.0), tool096(endmill,D10.0)]
+
+exp17b_trackG2_multiband_blend [primary_recon_latent:V2]: FP(5)=[tool003(endmill,new,D10.0), tool068(drill,used,D3.5), tool008(endmill,new,D4.0), tool013(endmill,used,D10.0), tool073(drill,used,D2.8)] | FN(2)=[tool092(endmill,D12.0), tool034(endmill,D10.0)]
+
+exp00_dsi_baseline_csv_max [main:V1_p95]: FP(5)=[tool003(endmill,new,D10.0), tool004(endmill,new,D10.0), tool089(endmill,used,D12.0), tool031(endmill,used,D4.0), tool008(endmill,new,D4.0)] | FN(6)=[tool075(reamer,D8.0), tool009(endmill,D10.0), tool084(endmill,D8.0), tool092(endmill,D12.0), tool030(endmill,D10.0), tool034(endmill,D10.0)]
+
+exp00_dsi_baseline_csv_max [main:V2]: FP(4)=[tool003(endmill,new,D10.0), tool004(endmill,new,D10.0), tool089(endmill,used,D12.0), tool008(endmill,new,D4.0)] | FN(6)=[tool075(reamer,D8.0), tool009(endmill,D10.0), tool084(endmill,D8.0), tool092(endmill,D12.0), tool030(endmill,D10.0), tool034(endmill,D10.0)]
+
+exp01_dsi_refined_masks_b10 [main:V1_p95]: FP(2)=[tool008(endmill,new,D4.0), tool073(drill,used,D2.8)] | FN(10)=[tool075(reamer,D8.0), tool079(endmill,D8.0), tool091(endmill,D12.0), tool109(endmill,D12.0), tool009(endmill,D10.0), tool084(endmill,D8.0), tool092(endmill,D12.0), tool030(endmill,D10.0), tool034(endmill,D10.0), tool083(endmill,D8.0)]
+
+exp01_dsi_refined_masks_b10 [main:V2]: FP(5)=[tool003(endmill,new,D10.0), tool004(endmill,new,D10.0), tool089(endmill,used,D12.0), tool008(endmill,new,D4.0), tool073(drill,used,D2.8)] | FN(7)=[tool075(reamer,D8.0), tool091(endmill,D12.0), tool109(endmill,D12.0), tool009(endmill,D10.0), tool084(endmill,D8.0), tool092(endmill,D12.0), tool034(endmill,D10.0)]
+
+exp13_trackD_patchcore_convnext [primary_recon_latent:V1_p95]: FP(3)=[tool089(endmill,used,D12.0), tool111(endmill,used,D14.0), tool005(endmill,new,D10.0)] | FN(26)=[tool006(endmill,D7.0), tool025(endmill,D12.0), tool036(endmill,D8.0), tool037(endmill,D4.0), tool061(chamfer,D6.0), tool075(reamer,D8.0), tool079(endmill,D8.0), tool104(endmill,D10.0), tool009(endmill,D10.0), tool063(drill,D8.4), tool084(endmill,D8.0), tool092(endmill,D12.0), tool098(endmill,D10.0), tool019(endmill,D10.0), tool059(chamfer,D8.0), tool095(endmill,D10.0), tool100(endmill,D10.0), tool101(endmill,D10.0), tool102(endmill,D10.0), tool030(endmill,D10.0), tool034(endmill,D10.0), tool072(drill,D2.8), tool080(endmill,D8.0), tool082(endmill,D8.0), tool083(endmill,D8.0), tool096(endmill,D10.0)]
+
+exp13_trackD_patchcore_convnext [primary_recon_latent:V3]: FP(5)=[tool001(endmill,new,D10.0), tool107(endmill,used,D6.0), tool089(endmill,used,D12.0), tool111(endmill,used,D14.0), tool005(endmill,new,D10.0)] | FN(19)=[tool079(endmill,D8.0), tool104(endmill,D10.0), tool009(endmill,D10.0), tool063(drill,D8.4), tool084(endmill,D8.0), tool092(endmill,D12.0), tool098(endmill,D10.0), tool103(endmill,D9.0), tool019(endmill,D10.0), tool066(drill,D5.0), tool095(endmill,D10.0), tool100(endmill,D10.0), tool101(endmill,D10.0), tool102(endmill,D10.0), tool030(endmill,D10.0), tool080(endmill,D8.0), tool082(endmill,D8.0), tool083(endmill,D8.0), tool096(endmill,D10.0)]
+
+exp15_trackA_masked_ae256_bnd_z64 [primary_recon_latent:V1_p95]: FP(3)=[tool004(endmill,new,D10.0), tool028(drill,new,D8.5), tool071(drill,used,D2.8)] | FN(33)=[tool006(endmill,D7.0), tool025(endmill,D12.0), tool037(endmill,D4.0), tool075(reamer,D8.0), tool081(endmill,D8.0), tool094(endmill,D12.0), tool079(endmill,D8.0), tool091(endmill,D12.0), tool104(endmill,D10.0), tool110(endmill,D12.0), tool009(endmill,D10.0), tool017(endmill,D14.0), tool026(endmill,D10.0), tool032(endmill,D12.0), tool060(chamfer,D6.0), tool084(endmill,D8.0), tool092(endmill,D12.0), tool098(endmill,D10.0), tool103(endmill,D9.0), tool015(endmill,D12.0), tool019(endmill,D10.0), tool059(chamfer,D8.0), tool066(drill,D5.0), tool088(endmill,D11.6), tool095(endmill,D10.0), tool097(endmill,D10.0), tool100(endmill,D10.0), tool101(endmill,D10.0), tool102(endmill,D10.0), tool030(endmill,D10.0), tool080(endmill,D8.0), tool082(endmill,D8.0), tool096(endmill,D10.0)]
+
+exp15_trackA_masked_ae256_bnd_z64 [primary_recon_latent:V3]: FP(6)=[tool003(endmill,new,D10.0), tool028(drill,new,D8.5), tool089(endmill,used,D12.0), tool111(endmill,used,D14.0), tool005(endmill,new,D10.0), tool106(endmill,used,D10.0)] | FN(24)=[tool006(endmill,D7.0), tool025(endmill,D12.0), tool036(endmill,D8.0), tool037(endmill,D4.0), tool061(chamfer,D6.0), tool075(reamer,D8.0), tool081(endmill,D8.0), tool094(endmill,D12.0), tool104(endmill,D10.0), tool110(endmill,D12.0), tool009(endmill,D10.0), tool026(endmill,D10.0), tool032(endmill,D12.0), tool084(endmill,D8.0), tool092(endmill,D12.0), tool098(endmill,D10.0), tool103(endmill,D9.0), tool066(drill,D5.0), tool100(endmill,D10.0), tool101(endmill,D10.0), tool030(endmill,D10.0), tool080(endmill,D8.0), tool082(endmill,D8.0), tool096(endmill,D10.0)]
+
+exp14_trackA_convae256_std_z64 [primary_recon_latent:V2]: FP(13)=[tool001(endmill,new,D10.0), tool003(endmill,new,D10.0), tool004(endmill,new,D10.0), tool011(endmill,new,D4.8), tool028(drill,new,D8.5), tool071(drill,used,D2.8), tool089(endmill,used,D12.0), tool111(endmill,used,D14.0), tool005(endmill,new,D10.0), tool007(endmill,new,D8.0), tool010(drill,used,D5.5), tool106(endmill,used,D10.0), tool027(endmill,used,D16.0)] | FN(14)=[tool006(endmill,D7.0), tool025(endmill,D12.0), tool037(endmill,D4.0), tool075(reamer,D8.0), tool081(endmill,D8.0), tool009(endmill,D10.0), tool060(chamfer,D6.0), tool084(endmill,D8.0), tool098(endmill,D10.0), tool030(endmill,D10.0), tool080(endmill,D8.0), tool082(endmill,D8.0), tool083(endmill,D8.0), tool096(endmill,D10.0)]
+
+exp16_trackB_cross_angle_mv256 [primary_recon_latent:V2]: FP(8)=[tool107(endmill,used,D6.0), tool028(drill,new,D8.5), tool071(drill,used,D2.8), tool089(endmill,used,D12.0), tool005(endmill,new,D10.0), tool007(endmill,new,D8.0), tool010(drill,used,D5.5), tool106(endmill,used,D10.0)] | FN(22)=[tool006(endmill,D7.0), tool025(endmill,D12.0), tool037(endmill,D4.0), tool079(endmill,D8.0), tool091(endmill,D12.0), tool104(endmill,D10.0), tool109(endmill,D12.0), tool110(endmill,D12.0), tool009(endmill,D10.0), tool026(endmill,D10.0), tool032(endmill,D12.0), tool060(chamfer,D6.0), tool084(endmill,D8.0), tool092(endmill,D12.0), tool098(endmill,D10.0), tool103(endmill,D9.0), tool030(endmill,D10.0), tool034(endmill,D10.0), tool080(endmill,D8.0), tool082(endmill,D8.0), tool083(endmill,D8.0), tool096(endmill,D10.0)]
+
+exp20_trackB_per_tool_periodic_nf [primary_recon_latent:V1_p95]: FP(4)=[tool068(drill,used,D3.5), tool007(endmill,new,D8.0), tool008(endmill,new,D4.0), tool073(drill,used,D2.8)] | FN(33)=[tool006(endmill,D7.0), tool037(endmill,D4.0), tool061(chamfer,D6.0), tool075(reamer,D8.0), tool081(endmill,D8.0), tool094(endmill,D12.0), tool022(endmill,D10.0), tool062(drill,D9.0), tool064(central_drill,D8.0), tool079(endmill,D8.0), tool091(endmill,D12.0), tool104(endmill,D10.0), tool109(endmill,D12.0), tool110(endmill,D12.0), tool009(endmill,D10.0), tool032(endmill,D12.0), tool060(chamfer,D6.0), tool065(central_drill,D10.0), tool084(endmill,D8.0), tool092(endmill,D12.0), tool098(endmill,D10.0), tool019(endmill,D10.0), tool066(drill,D5.0), tool088(endmill,D11.6), tool097(endmill,D10.0), tool100(endmill,D10.0), tool101(endmill,D10.0), tool030(endmill,D10.0), tool034(endmill,D10.0), tool055(chamfer,D10.0), tool080(endmill,D8.0), tool082(endmill,D8.0), tool096(endmill,D10.0)]
