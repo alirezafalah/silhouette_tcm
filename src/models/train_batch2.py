@@ -519,18 +519,61 @@ class GatedAttentionMIL(nn.Module):
         return logit, alpha
 
 
+def _extract_embeddings_on_the_fly(backbone_name: str, img_size: int, eval_stride: int, all_tids: list, device: torch.device) -> dict:
+    """Fast standalone global embedding extractor when emb cache is not on disk."""
+    import timm
+    is_vit = "vit" in backbone_name.lower() or "dinov2" in backbone_name.lower()
+    in_size = 518 if ("dinov2" in backbone_name.lower() and img_size >= 500) else img_size
+    if is_vit:
+        backbone = timm.create_model(backbone_name, pretrained=True, num_classes=0, img_size=in_size).to(device).eval()
+    else:
+        backbone = timm.create_model(backbone_name, pretrained=True, features_only=True, out_indices=(-1,)).to(device).eval()
+
+    mean_t = torch.tensor([0.485, 0.456, 0.406], device=device).view(1, 3, 1, 1)
+    std_t = torch.tensor([0.229, 0.224, 0.225], device=device).view(1, 3, 1, 1)
+    t0 = time.time()
+    embs = {}
+    with torch.no_grad():
+        for idx_t, tid in enumerate(all_tids, 1):
+            frames, _ = load_tool_frames_512(tid, stride=eval_stride)
+            n_k = len(frames)
+            imgs = np.empty((n_k, 3, in_size, in_size), dtype=np.float32)
+            for k in range(n_k):
+                imgs[k], _ = mask_to_3ch_geom_and_bnd(frames[k], in_size)
+            g_list = []
+            bs = 16 if in_size >= 512 else 64
+            for b0 in range(0, n_k, bs):
+                xb = torch.from_numpy(imgs[b0:b0 + bs]).to(device)
+                xb = (xb - mean_t) / std_t
+                with torch.amp.autocast("cuda", enabled=(device.type == "cuda")):
+                    _, g_emb = extract_backbone_patch_maps(backbone, is_vit, xb)
+                g_list.append(g_emb.float().cpu().numpy())
+            embs[tid] = np.concatenate(g_list, axis=0).astype(np.float32)
+            if idx_t % 25 == 0 or idx_t == len(all_tids):
+                print(f"  [MIL Emb Extract {idx_t:3d}/{len(all_tids)}] {tid} ({time.time() - t0:.1f}s)", flush=True)
+    return embs
+
+
 def run_attention_mil(args, splits: dict, meta: pd.DataFrame, qa: pd.DataFrame):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    emb_path = os.path.join(ROOT, f"data/processed/emb_{args.emb_source}.npz")
-    print(f"[{args.exp_name}] Track H Gated Attention-MIL using {emb_path} | device={device}", flush=True)
-    emb_npz = np.load(emb_path)
     all_tids = meta.index.tolist()
-    embs = {tid: emb_npz[tid].astype(np.float32) for tid in all_tids}
+    emb_path = os.path.join(ROOT, f"data/processed/emb_{args.emb_source}.npz")
+    if os.path.exists(emb_path):
+        print(f"[{args.exp_name}] Track H Gated Attention-MIL loading cached {emb_path} | device={device}", flush=True)
+        emb_npz = np.load(emb_path)
+        embs = {tid: emb_npz[tid].astype(np.float32) for tid in all_tids}
+    else:
+        print(f"[{args.exp_name}] Cache not found; extracting embeddings on-the-fly with {args.backbone} @ {args.img_size}px (stride={args.eval_stride})...", flush=True)
+        embs = _extract_embeddings_on_the_fly(args.backbone, args.img_size, args.eval_stride, all_tids, device)
+        os.makedirs(os.path.dirname(emb_path), exist_ok=True)
+        np.savez_compressed(emb_path, **embs)
+        print(f"Saved frame embeddings cache -> {emb_path}", flush=True)
     in_dim = next(iter(embs.values())).shape[1]
 
     # Note: Attention-MIL is supervised at the tool level on the outer-dev set
     # (ae_train_normal + val_normal vs val_fractured) with inner validation threshold calibration!
     fold_probs = []
+    fold_feats_pure = []
     fold_feats_dsi = []
 
     for fold_obj in splits["folds"]:
@@ -560,7 +603,7 @@ def run_attention_mil(args, splits: dict, meta: pd.DataFrame, qa: pd.DataFrame):
 
         model = GatedAttentionMIL(in_dim=in_dim * 2, hid_dim=128, dropout=0.3).to(device)
         opt = torch.optim.AdamW(model.parameters(), lr=5e-4, weight_decay=1e-2)
-        pos_weight = torch.tensor([len(dev_n_train) / max(1, len(dev_f_train))], device=device)
+        pos_weight = torch.tensor([len(dev_n_train) / max(1, len(dev_f_train))], dtype=torch.float32, device=device)
 
         best_auc = -1.0
         best_state = None
@@ -578,8 +621,8 @@ def run_attention_mil(args, splits: dict, meta: pd.DataFrame, qa: pd.DataFrame):
                     idx = torch.randperm(bag.shape[0], device=device)[:max(32, int(0.75 * bag.shape[0]))]
                     bag = bag[idx]
                 logit, _ = model(bag)
-                yt = torch.tensor(y, device=device)
-                loss = F.binary_cross_entropy_with_logits(logit, yt, pos_weight=pos_weight)
+                yt = torch.tensor([y], dtype=torch.float32, device=device)
+                loss = F.binary_cross_entropy_with_logits(logit.reshape(1), yt, pos_weight=pos_weight)
                 loss.backward()
                 opt.step()
 
@@ -595,38 +638,50 @@ def run_attention_mil(args, splits: dict, meta: pd.DataFrame, qa: pd.DataFrame):
 
         model.load_state_dict(best_state)
         model.eval()
-        s_fold, f_dsi_fold = {}, {}
+        s_fold, f_pure_fold, f_dsi_fold = {}, {}, {}
         with torch.no_grad():
             for tid in all_tids:
                 logit, alpha = model(get_bag(tid))
                 p = float(torch.sigmoid(logit).item())
                 s_fold[tid] = p
-                # Attention entropy / concentration + logit + DSI
                 a_np = alpha.cpu().numpy()
                 att_max = float(np.max(a_np))
+                att_std = float(np.std(a_np))
+                f_pure_fold[tid] = np.array([float(logit.item()), p, att_max, att_std], dtype=float)
                 f_dsi_fold[tid] = np.array([
                     float(logit.item()), p, att_max,
                     np.log1p(max(0.0, float(qa.loc[tid, "dsi_b10_mean"]))),
                     np.log1p(max(0.0, float(qa.loc[tid, "dsi_b10_max"]))),
                 ], dtype=float)
         fold_probs.append(s_fold)
+        fold_feats_pure.append(f_pure_fold)
         fold_feats_dsi.append(f_dsi_fold)
         print(f"  Fold {fidx} done (best inner-val AUC={best_auc:.3f})", flush=True)
 
-    res = evaluate_outer_5fold(SPLITS_PATH, META_CSV, fold_probs, fold_feats_dsi)
+    res_pure = evaluate_outer_5fold(SPLITS_PATH, META_CSV, fold_probs, fold_feats_pure)
+    res_dsi = evaluate_outer_5fold(SPLITS_PATH, META_CSV, fold_probs, fold_feats_dsi)
     print(f"\n================ SUMMARY: {args.exp_name} ================")
-    for v, vd in res["summary"].items():
+    for v, vd in res_pure["summary"].items():
         m = vd["all_primary"]
         m75 = vd["geometry_matched"]
+        sup = vd["supplementary"]
         print(
             f"  [{v:6s}] CLEAN-84: BalAcc={m['balanced_accuracy']*100:5.2f}% | MF1={m['macro_f1']*100:5.2f}% | "
             f"Rec={m['recall']*100:5.1f}% | FPR={m['fpr']*100:5.1f}% | AUC={m['roc_auc']:.3f} | PR={m['pr_auc']:.3f} || "
-            f"MATCH-75: BalAcc={m75['balanced_accuracy']*100:5.2f}%"
+            f"MATCH-75: BalAcc={m75['balanced_accuracy']*100:5.2f}% || worn={sup['worn']['mean_flagged_rate']*100:3.0f}% dep={sup['deposit']['mean_flagged_rate']*100:3.0f}%"
         )
+    md = res_dsi["summary"]["V3"]["all_primary"]
+    md75 = res_dsi["summary"]["V3"]["geometry_matched"]
+    print(
+        f"  [V3+DSI] CLEAN-84: BalAcc={md['balanced_accuracy']*100:5.2f}% | MF1={md['macro_f1']*100:5.2f}% | "
+        f"Rec={md['recall']*100:5.1f}% | FPR={md['fpr']*100:5.1f}% | AUC={md['roc_auc']:.3f} | PR={md['pr_auc']:.3f} || "
+        f"MATCH-75: BalAcc={md75['balanced_accuracy']*100:5.2f}%"
+    )
     return {
         "exp_name": args.exp_name,
         "config": vars(args),
-        "primary_recon_latent": res,
+        "primary_recon_latent": res_pure,
+        "primary_plus_dsi_v3": res_dsi["summary"]["V3"],
     }
 
 
