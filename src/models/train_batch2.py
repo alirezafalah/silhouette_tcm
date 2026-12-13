@@ -527,7 +527,7 @@ def _extract_embeddings_on_the_fly(backbone_name: str, img_size: int, eval_strid
     if is_vit:
         backbone = timm.create_model(backbone_name, pretrained=True, num_classes=0, img_size=in_size).to(device).eval()
     else:
-        backbone = timm.create_model(backbone_name, pretrained=True, features_only=True, out_indices=(-1,)).to(device).eval()
+        backbone = timm.create_model(backbone_name, pretrained=True, features_only=True, out_indices=(2, 3)).to(device).eval()
 
     mean_t = torch.tensor([0.485, 0.456, 0.406], device=device).view(1, 3, 1, 1)
     std_t = torch.tensor([0.229, 0.224, 0.225], device=device).view(1, 3, 1, 1)
